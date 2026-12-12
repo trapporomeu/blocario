@@ -2,6 +2,8 @@
 // que o navegador pergunta direto a cada servidor, do mesmo jeito que o jogo faz
 // na tela Multiplayer (abre o WebSocket e manda "Accept: MOTD").
 (function () {
+  // "Entrar" aqui é entrar no servidor (em inglês, "Join"), não entrar na conta
+  const ROTULO_ENTRAR = window.BlocarioIdioma && window.BlocarioIdioma.atual !== "pt" ? window.BlocarioIdioma.t("Entrar no servidor") : "Entrar";
   const B = window.Blocario;
   const $ = (s) => document.querySelector(s);
   const lista = $("#lista"), vazio = $("#vazio"), busca = $("#busca"), filtroVersao = $("#versao");
@@ -103,21 +105,21 @@
         <span class="srv-pos">${servidores.indexOf(s) + 1}</span>
         <img class="srv-icone" src="${iconePadrao(s)}" alt="" width="48" height="48">
         <div class="srv-texto">
-          <b>${B.esc(s.nome)} <span class="selo">${B.esc(s.versao)}</span></b>
-          <span class="srv-motd" hidden></span>
-          ${s.descricao ? `<small>${B.esc(s.descricao)}</small>` : ""}
+          <b><span translate="no">${B.esc(s.nome)}</span> <span class="selo">${B.esc(s.versao)}</span></b>
+          <span class="srv-motd" translate="no" hidden></span>
+          ${s.descricao ? `<small translate="no">${B.esc(s.descricao)}</small>` : ""}
           <span class="srv-info">
             <span class="srv-online" data-estado="carregando">Verificando…</span>
             <span>${s.votosMes} ${s.votosMes === 1 ? "voto" : "votos"} no mês</span>
-            <span class="srv-endereco">${B.esc(s.endereco)}</span>
+            <span class="srv-endereco" translate="no">${B.esc(s.endereco)}</span>
           </span>
         </div>
         <div class="srv-acoes">
-          ${s.meu ? `<button type="button" class="botao-icone" data-apagar title="Apagar o seu servidor" aria-label="Apagar ${B.esc(s.nome)}"><svg class="i"><use href="#i-trash"/></svg></button>` : ""}
+          ${s.meu ? `<button type="button" class="botao-icone" data-apagar title="Apagar o seu servidor" aria-label="Apagar o seu servidor"><svg class="i"><use href="#i-trash"/></svg></button>` : ""}
           <button type="button" class="btn btn-escuro" data-votar ${s.voteiHoje ? "disabled" : ""} title="${s.voteiHoje ? "Você já votou hoje" : "Votar neste servidor"}">
             <svg class="i"><use href="#i-thumb-up"/></svg><span>${s.voteiHoje ? "Votado" : "Votar"}</span>
           </button>
-          <button type="button" class="btn btn-laranja" data-entrar-srv><svg class="i"><use href="#i-play-filled"/></svg><span>Entrar</span></button>
+          <button type="button" class="btn btn-laranja" data-entrar-srv><svg class="i"><use href="#i-play-filled"/></svg><span translate="no">${ROTULO_ENTRAR}</span></button>
         </div>
       </li>`).join("");
     vazio.hidden = itens.length > 0;
@@ -153,7 +155,7 @@
     const s = servidores.find((x) => x.id === Number(li.dataset.id));
     if (e.target.closest("[data-entrar-srv]")) {
       try { await navigator.clipboard.writeText(s.endereco); B.aviso("Endereço copiado! No jogo: Multiplayer › Direct Connect › cole.", "ok", 5000); }
-      catch (err) { prompt("Copie o endereço do servidor:", s.endereco); }
+      catch (err) { prompt((window.BlocarioIdioma ? window.BlocarioIdioma.t : (x) => x)("Copie o endereço do servidor:"), s.endereco); }
       setTimeout(() => { location.href = "../play/jogo.html?id=" + encodeURIComponent(JOGO_DA_VERSAO[s.versao] || "26-3"); }, 1200);
       return;
     }
@@ -164,7 +166,7 @@
       return carregar();
     }
     if (e.target.closest("[data-apagar]")) {
-      if (!confirm(`Apagar "${s.nome}" da lista? Os votos dele também somem.`)) return;
+      if (!confirm((window.BlocarioIdioma ? window.BlocarioIdioma.t : (x) => x)("Apagar este servidor da lista? Os votos dele também somem.") + "\n\n" + s.nome)) return;
       try { await B.api("servidores", { metodo: "POST", corpo: { acao: "apagar", id: s.id } }); B.aviso("Servidor apagado.", "ok"); }
       catch (err) { B.aviso(err.message, "erro"); }
       carregar();

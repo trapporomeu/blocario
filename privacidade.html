@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacidade · Blocário</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/play.css?v=5">
+  <link rel="stylesheet" href="assets/css/play.css?v=12">
   <style>
     .texto { width: min(720px, calc(100% - 32px)); margin: 40px auto 60px; line-height: 1.65; }
     .texto h1 { font-family: var(--pixel); font-weight: 400; font-size: 28px; }
@@ -14,10 +14,13 @@
     .texto a { color: var(--verde-claro); }
   </style>
   <script>try { var t = localStorage.getItem("blocario.tema"); if (t === "claro") document.documentElement.dataset.tema = "claro"; } catch (e) {}</script>
+  <script src="assets/js/traducoes.js?v=1"></script>
+  <script src="assets/js/idioma.js?v=1"></script>
 </head>
 <body>
+  <script src="assets/js/icones.js?v=8"></script>
   <main class="texto">
-    <p><a href="play/">← Voltar para os jogos</a></p>
+    <p><a href="./">← Voltar para o Blocário</a></p>
     <h1>Política de privacidade</h1>
     <p>Última atualização: 12/12/2026. <!-- troque a data quando mudar o texto --></p>
 
@@ -38,10 +41,11 @@
     <p>Você pode pedir para ver, corrigir ou apagar seus dados a qualquer momento pelo contato abaixo.
       Ao apagar a conta, os backups e mensagens dela são apagados junto.</p>
 
-    <h2>Contato</h2>
+    <h2 id="contato">Contato</h2>
     <p><!-- coloque aqui o seu e-mail de contato -->E-mail: <i>seu-email@exemplo.com</i></p>
-
-    <p>O Blocário não é afiliado à Mojang ou à Microsoft.</p>
   </main>
+
+  <footer class="rodape">Blocário não é afiliado à Mojang ou à Microsoft. · Criado por <a href="https://github.com/trapporomeu" target="_blank" rel="noopener">Romeu Carvalho</a></footer>
+  <script src="assets/js/rodape.js?v=1"></script>
 </body>
 </html>

@@ -64,10 +64,10 @@
         <div class="conta-menu">
           <button type="button" class="conta-botao" aria-haspopup="menu" aria-expanded="false">
             <span class="avatar" style="--matiz:${matiz(conta.nome)}">${inicial}</span>
-            <span class="conta-nome">${esc(conta.nome)}</span>
+            <span class="conta-nome" translate="no">${esc(conta.nome)}</span>
           </button>
           <div class="conta-lista" role="menu" hidden>
-            <p class="conta-ola">Entrou como <b>${esc(conta.nome)}</b>${conta.email ? `<br><small>${esc(conta.email)}${conta.google ? " · Google" : ""}</small>` : ""}</p>
+            <p class="conta-ola">Entrou como <b translate="no">${esc(conta.nome)}</b>${conta.email ? `<br><small translate="no">${esc(conta.email)}${conta.google ? " · Google" : ""}</small>` : ""}</p>
             <button type="button" role="menuitem" data-trocar-nome><svg class="i"><use href="#i-user"/></svg> Trocar nome de jogador</button>
             <button type="button" role="menuitem" data-sair><svg class="i"><use href="#i-logout"/></svg> Sair</button>
           </div>
@@ -85,7 +85,7 @@
       dono.setAttribute("aria-expanded", String(abrir));
     });
     if (e.target.closest("[data-trocar-nome]")) {
-      const novo = prompt("Novo nome de jogador (3 a 16 letras, números ou _):", conta.nome);
+      const novo = prompt((window.BlocarioIdioma ? window.BlocarioIdioma.t : (x) => x)("Novo nome de jogador (3 a 16 letras, números ou _):"), conta.nome);
       if (novo && novo.trim() !== conta.nome) {
         try { const r = await api("conta", { metodo: "POST", corpo: { acao: "nome", nome: novo.trim() } }); definir(r.usuario); aviso("Nome trocado!", "ok"); }
         catch (err) { aviso(err.message, "erro", 5000); }

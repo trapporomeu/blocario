@@ -23,7 +23,8 @@
   function render() {
     const termo = fatia($("#busca").value.trim());
     grade.innerHTML = "";
-    const lista = skins.filter((s) => !termo || fatia(s.nome).includes(termo));
+    const traduzir = window.BlocarioIdioma ? window.BlocarioIdioma.t : (x) => x;
+    const lista = skins.filter((s) => !termo || fatia(s.nome).includes(termo) || fatia(traduzir(s.nome)).includes(termo));
     for (const s of lista) {
       const li = document.createElement("li");
       li.className = "skin";

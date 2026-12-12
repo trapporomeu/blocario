@@ -117,7 +117,7 @@
         <li>
           <span class="ranking-pos">${i + 1}</span>
           <span class="ranking-texto">
-            <b>${esc(s.nome)}</b>
+            <b translate="no">${esc(s.nome)}</b>
             <small>${esc(s.versao)} · ${s.votosMes} ${s.votosMes === 1 ? "voto" : "votos"} no mês</small>
           </span>
           <a class="btn btn-laranja" href="servidores/"><svg class="i"><use href="#i-server"/></svg> Ver</a>

@@ -287,7 +287,7 @@
     const arq = e.target.files[0];
     e.target.value = "";
     if (!arq) return;
-    if (!confirm("Isso troca os mundos deste navegador pelos do arquivo. Continuar?")) return;
+    if (!confirm((window.BlocarioIdioma ? window.BlocarioIdioma.t : (x) => x)("Isso troca os mundos deste navegador pelos do arquivo. Continuar?"))) return;
     $("#tela-capa").hidden = false;
     status("Importando backup…");
     await pararJogo();

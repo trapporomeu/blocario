@@ -24,6 +24,9 @@ assets/js/anuncios-config.js → ONDE VOCÊ LIGA OS ANÚNCIOS (veja ANUNCIOS.md)
 servidores/index.html      → página Servidores (lista, votos, cadastro; o "online" é perguntado pelo navegador)
 assets/js/servidores.js    → lógica dessa página
 noticias/noticias.js       → AS NOTÍCIAS: para publicar uma, coloque um bloco novo no topo deste arquivo
+assets/js/rodape.js        → o rodapé de todas as páginas (colunas e escolha de idioma)
+assets/js/idioma.js        → troca o idioma do site (português, inglês, espanhol)
+assets/js/traducoes.js     → AS TRADUÇÕES: texto em português → [inglês, espanhol]; acrescente aqui os textos novos
 noticias/index.html        → página Notícias
 api/                     → funções do servidor (Vercel): conta, google, amigos, mensagens, saves, stats, servidores
 api/_lib/migracoes.js    → cria sozinho as tabelas novas (servidores, votos, "jogando agora")
