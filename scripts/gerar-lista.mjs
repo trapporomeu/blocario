@@ -32,7 +32,7 @@ const GRUPOS = [
 // versões mais procuradas sobem em "Popular"
 const POPULARES = [[/1\.8\.8|eaglercraftx/i, 90], [/1\.12/i, 80], [/26\.\d/i, 85], [/1\.21|1\.20/i, 75], [/1\.16|1\.17/i, 65], [/1\.5\.2/i, 60]];
 
-const limpar = (n) => n.replace(/\.html$/i, "").replace(/_/g, " ").replace(/\s+/g, " ").trim();
+const limpar = (n) => n.replace(/\.html$/i, "").replace(/\s+/g, " ").trim();
 const slug = (n) => "l-" + n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const jogos = readdirSync(PASTA)
