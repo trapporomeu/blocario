@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Skins · Blocário</title>
+  <meta name="description" content="Skins para Minecraft e Eaglercraft: veja em 3D, gire com o mouse e baixe o PNG.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/pixel-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/play.css?v=6">
+  <link rel="stylesheet" href="../assets/css/skins.css?v=1">
+  <script>
+    (function () {
+      var t = "escuro";
+      try { t = localStorage.getItem("blocario.tema") || "escuro"; } catch (e) {}
+      var r = t === "sistema" ? (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro") : t;
+      document.documentElement.dataset.tema = r;
+      document.documentElement.dataset.temaEscolhido = t;
+    })();
+  </script>
+</head>
+<body>
+  <script src="../assets/js/icones.js?v=6"></script>
+
+  <header class="topo">
+    <div class="topo-barra">
+      <button type="button" class="botao-icone so-celular" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular">
+        <svg class="i abrir"><use href="#i-menu"/></svg>
+        <svg class="i fechar"><use href="#i-x"/></svg>
+      </button>
+      <a class="marca" href="../" aria-label="Blocário, página inicial">
+        <span>blocário</span>
+        <img src="../assets/favicon.svg" alt="" width="22" height="22">
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="../">Início</a>
+        <a href="../play/">Jogar</a>
+        <a href="./" aria-current="page">Skins</a>
+      </nav>
+      <div class="acoes">
+        <button type="button" class="botao-icone so-largo" id="tema" aria-label="Mudar tema">
+          <svg class="i tema-claro"><use href="#i-sun"/></svg>
+          <svg class="i tema-escuro"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-laranja so-largo" href="../play/">Jogar agora</a>
+        <div class="conta-area" data-conta-area></div>
+      </div>
+    </div>
+
+    <div class="menu-celular" id="menu-celular" hidden>
+      <a class="btn btn-laranja btn-cheio" href="../play/">
+        <svg class="i"><use href="#i-play-filled"/></svg> Jogar agora
+      </a>
+      <a class="item" href="../">
+        <span class="item-icone"><svg class="i"><use href="#i-home"/></svg></span>
+        <span><b>Início</b><small>Página inicial do Blocário</small></span>
+      </a>
+      <a class="item" href="../play/">
+        <span class="item-icone"><svg class="i"><use href="#i-play"/></svg></span>
+        <span><b>Jogar</b><small>Todos os jogos, direto no navegador</small></span>
+      </a>
+      <a class="item" href="./" aria-current="page">
+        <span class="item-icone"><svg class="i"><use href="#i-shirt"/></svg></span>
+        <span><b>Skins</b><small>Veja em 3D e baixe o PNG</small></span>
+      </a>
+      <div class="menu-rodape">
+        <span>Tema</span>
+        <div class="segmento" role="radiogroup" aria-label="Tema">
+          <button type="button" role="radio" data-tema="claro" aria-label="Claro"><svg class="i"><use href="#i-sun"/></svg></button>
+          <button type="button" role="radio" data-tema="escuro" aria-label="Escuro"><svg class="i"><use href="#i-moon"/></svg></button>
+          <button type="button" role="radio" data-tema="sistema" aria-label="Igual ao sistema"><svg class="i"><use href="#i-desktop"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="skins">
+    <aside class="visor" aria-label="Skin selecionada">
+      <div class="visor-palco" id="visor" title="Arraste para girar"></div>
+      <div class="visor-ferramentas">
+        <button type="button" class="botao-icone" id="b-girar" aria-pressed="true" title="Girar sozinho" aria-label="Girar sozinho"><svg class="i"><use href="#i-rotate"/></svg></button>
+        <button type="button" class="botao-icone" id="b-andar" aria-pressed="false" title="Andar" aria-label="Andar"><svg class="i"><use href="#i-walk"/></svg></button>
+        <span class="visor-dica">Arraste para girar</span>
+      </div>
+      <div class="visor-corpo">
+        <h1 id="visor-nome">—</h1>
+        <p id="visor-origem">Skin do Blocário</p>
+      </div>
+      <div class="visor-acoes">
+        <button type="button" class="btn btn-verde btn-grande" id="baixar">
+          <svg class="i"><use href="#i-download"/></svg> Baixar PNG
+        </button>
+      </div>
+      <p class="visor-ajuda">No jogo: <b>Opções › Editar perfil › Adicionar skin</b> e escolha o PNG baixado.</p>
+    </aside>
+
+    <section class="galeria" aria-label="Skins">
+      <div class="filtros">
+        <label class="busca">
+          <svg class="i"><use href="#i-search"/></svg>
+          <input type="search" id="busca" placeholder="Buscar skins..." autocomplete="off" aria-label="Buscar skins">
+        </label>
+        <label class="btn-arquivo botao-icone contorno" title="Abrir um PNG seu">
+          <input type="file" id="arquivo" accept="image/png" hidden>
+          <svg class="i"><use href="#i-upload"/></svg>
+          <span class="sr-only">Abrir um PNG seu</span>
+        </label>
+      </div>
+
+      <form class="jogador-busca" id="form-jogador">
+        <svg class="i"><use href="#i-user"/></svg>
+        <input type="text" id="jogador" placeholder="Skin de um jogador (nome do Minecraft)" maxlength="16" autocomplete="off" aria-label="Nome do jogador" pattern="[A-Za-z0-9_]{1,16}">
+        <button type="submit" class="btn btn-verde">Ver</button>
+      </form>
+
+      <ul class="skins-grade" id="grade" aria-label="Lista de skins"></ul>
+      <p class="vazio" id="vazio" hidden>Nenhuma skin encontrada.</p>
+      <div class="anuncio" data-slot="lista" hidden></div>
+    </section>
+  </main>
+
+  <footer class="rodape">Blocário não é afiliado à Mojang ou à Microsoft. · <a href="../privacidade.html">Privacidade</a></footer>
+
+  <script src="../assets/js/anuncios-config.js?v=5"></script>
+  <script src="../assets/js/anuncios.js?v=5"></script>
+  <script src="../assets/js/conta.js?v=7"></script>
+  <script src="../assets/js/skins-gerador.js?v=2"></script>
+  <script src="../assets/js/skin3d.js?v=1"></script>
+  <script src="../assets/js/skins.js?v=1"></script>
+</body>
+</html>

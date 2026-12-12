@@ -1,0 +1,1 @@
+Coloque aqui as imagens das capas (nomes em games/jogos.js).

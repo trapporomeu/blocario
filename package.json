@@ -1,0 +1,16 @@
+{
+  "name": "blocario",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "db:schema": "node scripts/aplicar-schema.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  },
+  "engines": { "node": ">=20" }
+}

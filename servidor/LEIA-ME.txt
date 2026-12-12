@@ -1,0 +1,123 @@
+SERVIDOR MULTIPLAYER DO BLOCÁRIO (Minecraft 26.3) — PASSO A PASSO
+====================================================================
+
+Testado em 12/12/2026: o Eaglercraft 26.3 do site entrou no mundo deste
+servidor ("Guest_1112297 joined the game").
+
+
+O QUE TEM NESTA PASTA
+---------------------
+  paper.jar           O servidor Minecraft (Paper 26.3). Guarda o mundo,
+                      e o inventário, a vida e a posição de cada jogador.
+  java\               O Java 25 que o servidor usa. Só serve para ele;
+                      nada foi instalado no Windows.
+  ponte.mjs           A "ponte". O jogo no navegador não consegue falar
+                      direto com o servidor Minecraft, então a ponte faz
+                      a tradução (WebSocket <-> Minecraft).
+  mundo\              O mundo do servidor (é criado sozinho).
+  server.properties   Configurações (nome, máximo de jogadores etc.).
+  ligar-tudo.bat      Liga o servidor e a ponte de uma vez.
+
+
+PARTE 1 — JOGAR NO SEU PRÓPRIO PC (sem internet)
+------------------------------------------------
+1. Abra esta pasta (servidor) no Explorador de Arquivos.
+2. Dê dois cliques em ligar-tudo.bat.
+   Vão abrir duas janelas pretas:
+     - a do servidor Minecraft: espere aparecer
+         Done (...)! For help, type "help"
+       (demora uns 20 segundos);
+     - a da ponte: mostra
+         Ponte ligada em ws://127.0.0.1:8081
+   NÃO feche essas janelas enquanto alguém estiver jogando.
+3. Ligue o site: na pasta blocario, rode  npm run dev  e abra
+   http://localhost:8417/play/jogo.html?id=26-3
+4. No jogo: Multiplayer > Proceed > Direct Connection.
+5. Clique no botão "wss://" ao lado do endereço: ele vira "ws://".
+   (ws:// é para o seu PC. wss:// é para quando estiver na internet; veja a parte 2.)
+6. No endereço escreva:  localhost:8081
+7. Deixe selecionado "EaglerX" (é o padrão) e clique em Join Server.
+   Pronto: você está no mundo.
+   Dica: use "Add Server" com o mesmo endereço em vez de Direct Connection,
+   assim ele fica salvo na lista.
+
+Para desligar: na janela do servidor digite  stop  e aperte Enter
+(isso salva o mundo). Depois feche a janela da ponte.
+
+
+PARTE 2 — DEIXAR SEUS AMIGOS ENTRAREM PELA INTERNET (GRÁTIS)
+-----------------------------------------------------------
+Sim, o servidor pode ser o seu computador, e dá para fazer de graça.
+Condições:
+  - o PC precisa ficar LIGADO, com o ligar-tudo.bat aberto, enquanto
+    as pessoas jogam. Desligou o PC, o servidor some;
+  - a sua internet precisa aguentar: cada jogador usa pouco
+    (uns 50 a 200 KB/s), então 5 a 10 amigos rodam bem numa
+    internet comum;
+  - o PC usa até 3 GB de memória para o servidor.
+
+O site fica na Vercel com https://, e nesse caso o navegador só aceita
+conexão segura (wss://). Por isso o jeito mais fácil e grátis é o
+Cloudflare Tunnel: ele cria um endereço wss:// seguro que aponta para a
+ponte no seu PC, sem mexer no roteador e sem mostrar o seu IP.
+
+  a) Baixe o "cloudflared" para Windows no site oficial da Cloudflare:
+     https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+     (arquivo cloudflared-windows-amd64.exe). Coloque-o nesta pasta e
+     renomeie para cloudflared.exe.
+  b) Com o ligar-tudo.bat já rodando, abra o PowerShell nesta pasta e rode:
+        .\cloudflared.exe tunnel --url http://localhost:8081
+  c) Ele mostra um endereço parecido com
+        https://palavras-aleatorias.trycloudflare.com
+  d) No jogo, o seu amigo usa:  wss://  +  palavras-aleatorias.trycloudflare.com
+     (sem "https://" e sem porta).
+
+  Esse endereço rápido é grátis e não precisa de conta, MAS muda toda vez
+  que você liga o cloudflared. Para ter um endereço fixo (por exemplo
+  mc.seusite.com), crie uma conta grátis na Cloudflare e coloque um
+  domínio seu lá. O domínio é a única parte paga (uns R$ 40 por ano).
+
+  Alternativa: playit.gg (também grátis). Funciona bem para o Minecraft
+  normal, mas o endereço dele é ws://, sem segurança. Então só funciona se
+  o jogo for aberto por um endereço http://; no site https:// da Vercel o
+  navegador bloqueia. Por isso recomendo o Cloudflare.
+
+
+PARTE 3 — SEGURANÇA (leia antes de abrir para a internet)
+----------------------------------------------------------
+O servidor está em "modo offline": ele não confere conta da Microsoft.
+O Eaglercraft precisa disso, mas assim qualquer pessoa pode entrar com
+QUALQUER nome, inclusive o seu.
+
+  - Para deixar só os seus amigos entrarem, digite na janela do servidor:
+        whitelist on
+        whitelist add NomeDoAmigo     (um por amigo, com o nome do Edit Profile)
+  - Para virar administrador:  op SeuNome   (só faça isso com a whitelist ligada)
+  - Limite a ponte ao seu site: edite o ligar-ponte.bat, tire o "rem" da
+    linha do ORIGENS e ponha o endereço do seu site, por exemplo
+        set ORIGENS=https://SEU-SITE.vercel.app,http://localhost:8417
+    Assim outros sites não conseguem usar o seu servidor.
+  - A ponte já limita a 4 conexões por pessoa (MAX_POR_IP).
+
+
+SE DER ERRO
+-----------
+"Connection closed ... code 1006" ou "Could not connect":
+    a ponte não está ligada, ou você usou wss:// no seu PC (use ws://).
+"O servidor está desligado agora":
+    a ponte está ligada, mas o servidor Minecraft não está (veja a janela dele).
+"Nome inválido":
+    o nome no Edit Profile precisa ter de 3 a 16 letras, números ou _.
+Para ver detalhes, ligue a ponte assim no PowerShell (nesta pasta):
+    $env:DEBUG=1; node ponte.mjs
+
+
+COMO A PONTE FUNCIONA (para curiosos)
+-------------------------------------
+O Eaglercraft 26.x conversa no protocolo "EaglerX" versão 5. A ponte:
+  1. responde o "olá" do jogo (versão do protocolo; 777 = Minecraft 26.3);
+  2. recebe o nome do jogador e faz o login normal no Paper, como um
+     jogador de Minecraft Java faria;
+  3. depois só repassa os pacotes do jogo nos dois sentidos.
+O código é nosso (ponte.mjs), feito a partir do formato dos bytes. Não
+copiamos o EaglerXServer, que tem licença "todos os direitos reservados".

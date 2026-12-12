@@ -1,0 +1,6 @@
+.dados-dev
+node_modules
+dev-server.mjs
+.env*
+!.env.example
+servidor

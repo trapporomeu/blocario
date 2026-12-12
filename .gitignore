@@ -1,0 +1,22 @@
+node_modules/
+.dados-dev/
+.env
+.env.local
+.vercel/
+
+# servidor Minecraft (arquivos grandes e mundos)
+servidor/java/
+servidor/*.jar
+servidor/mundo*/
+servidor/libraries/
+servidor/versions/
+servidor/cache/
+servidor/logs/
+servidor/plugins/
+servidor/config/
+servidor/*.json
+servidor/*.yml
+servidor/server.properties
+servidor/eula.txt
+.claude/
+servidor/.paper/

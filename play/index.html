@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Jogar · Blocário</title>
+  <meta name="description" content="Escolha um jogo de Minecraft e jogue direto no navegador.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/pixel-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/play.css?v=6">
+  <script>
+    // aplica o tema salvo antes de pintar a página (claro, escuro ou sistema)
+    (function () {
+      var t = "escuro";
+      try { t = localStorage.getItem("blocario.tema") || "escuro"; } catch (e) {}
+      var r = t === "sistema" ? (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro") : t;
+      document.documentElement.dataset.tema = r;
+      document.documentElement.dataset.temaEscolhido = t;
+    })();
+  </script>
+</head>
+<body>
+  <script src="../assets/js/icones.js?v=6"></script>
+
+  <header class="topo">
+    <div class="topo-barra">
+      <button type="button" class="botao-icone so-celular" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular">
+        <svg class="i abrir"><use href="#i-menu"/></svg>
+        <svg class="i fechar"><use href="#i-x"/></svg>
+      </button>
+      <a class="marca" href="../" aria-label="Blocário, página inicial">
+        <span>blocário</span>
+        <img src="../assets/favicon.svg" alt="" width="22" height="22">
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="../">Início</a>
+        <a href="./" aria-current="page">Jogar</a>
+        <a href="../skins/">Skins</a>
+      </nav>
+      <div class="acoes">
+        <button type="button" class="botao-icone so-largo" id="tema" aria-label="Mudar tema">
+          <svg class="i tema-claro"><use href="#i-sun"/></svg>
+          <svg class="i tema-escuro"><use href="#i-moon"/></svg>
+        </button>
+        <button type="button" class="btn btn-laranja so-largo" id="jogar-agora">Jogar agora</button>
+        <div class="conta-area" data-conta-area></div>
+      </div>
+    </div>
+
+    <div class="menu-celular" id="menu-celular" hidden>
+      <button type="button" class="btn btn-laranja btn-cheio" id="jogar-agora-menu">
+        <svg class="i"><use href="#i-play-filled"/></svg> Jogar agora
+      </button>
+      <a class="item" href="../">
+        <span class="item-icone"><svg class="i"><use href="#i-home"/></svg></span>
+        <span><b>Início</b><small>Página inicial do Blocário</small></span>
+      </a>
+      <a class="item" href="./" aria-current="page">
+        <span class="item-icone"><svg class="i"><use href="#i-play"/></svg></span>
+        <span><b>Jogar</b><small>Todos os jogos, direto no navegador</small></span>
+      </a>
+      <a class="item" href="../skins/">
+        <span class="item-icone"><svg class="i"><use href="#i-shirt"/></svg></span>
+        <span><b>Skins</b><small>Veja em 3D e baixe o PNG</small></span>
+      </a>
+      <div class="menu-rodape">
+        <span>Tema</span>
+        <div class="segmento" role="radiogroup" aria-label="Tema">
+          <button type="button" role="radio" data-tema="claro" aria-label="Claro"><svg class="i"><use href="#i-sun"/></svg></button>
+          <button type="button" role="radio" data-tema="escuro" aria-label="Escuro"><svg class="i"><use href="#i-moon"/></svg></button>
+          <button type="button" role="radio" data-tema="sistema" aria-label="Igual ao sistema"><svg class="i"><use href="#i-desktop"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="palco">
+    <h1 class="sr-only">Jogos de Minecraft no navegador</h1>
+    <section class="biblioteca" aria-label="Jogos disponíveis">
+      <div class="filtros">
+        <label class="busca">
+          <svg class="i"><use href="#i-search"/></svg>
+          <input type="search" id="busca" placeholder="Buscar jogos..." autocomplete="off" aria-label="Buscar jogos">
+        </label>
+        <label class="ordem">
+          <svg class="i"><use href="#i-sort"/></svg>
+          <select id="ordem" aria-label="Ordenar jogos">
+            <option value="popular">Popular</option>
+            <option value="recente">Mais recentes</option>
+            <option value="nome">Nome</option>
+            <option value="jogados">Mais jogados</option>
+          </select>
+          <svg class="i seta"><use href="#i-selector"/></svg>
+        </label>
+      </div>
+
+      <ul class="grade lista-jogos" id="grade" aria-label="Jogos"></ul>
+      <p class="vazio" id="vazio" hidden>Nenhum jogo encontrado.</p>
+      <div class="anuncio" data-slot="lista" hidden></div>
+    </section>
+
+    <aside class="painel" id="painel" aria-live="polite">
+      <div class="painel-capa"><img id="painel-capa" alt=""></div>
+      <div class="painel-corpo">
+        <div class="painel-titulo">
+          <img class="painel-selo" src="../assets/favicon.svg" alt="">
+          <h2 id="painel-titulo">—</h2>
+        </div>
+        <p class="painel-desc" id="painel-desc"></p>
+        <p class="painel-aviso" id="painel-aviso" hidden></p>
+      </div>
+      <div class="painel-acoes">
+        <button type="button" class="btn btn-verde btn-grande" id="lancar">
+          <svg class="i"><use href="#i-play-filled"/></svg> Iniciar jogo
+        </button>
+        <button type="button" class="botao-icone contorno" id="abrir-config" aria-label="Opções de abertura">
+          <svg class="i"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="config" class="dialogo">
+    <form method="dialog">
+      <div class="dialogo-topo">
+        <h2>Como abrir o jogo</h2>
+        <button class="botao-icone" value="x" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <label class="opcao"><input type="radio" name="modo" value="pagina"> <span><b>Tela do Blocário</b><small>Abre dentro do site, com botão de voltar e tela cheia.</small></span></label>
+      <label class="opcao"><input type="radio" name="modo" value="direto"> <span><b>Direto, nesta aba</b><small>Vai para o arquivo do jogo, sem nada em volta.</small></span></label>
+      <label class="opcao"><input type="radio" name="modo" value="aba"> <span><b>Em nova aba</b><small>Deixa este painel aberto.</small></span></label>
+      <div class="dialogo-acoes"><button class="btn btn-verde" value="ok">Salvar</button></div>
+    </form>
+  </dialog>
+
+  <div class="anuncio lateral-anuncio" data-slot="lateral" hidden></div>
+
+  <footer class="rodape">Blocário não é afiliado à Mojang ou à Microsoft. · <a href="../privacidade.html">Privacidade</a></footer>
+
+  <script src="../games/jogos.js?v=5"></script>
+  <script src="../assets/js/capas.js?v=5"></script>
+  <script src="../assets/js/anuncios-config.js?v=5"></script>
+  <script src="../assets/js/anuncios.js?v=5"></script>
+  <script src="../assets/js/conta.js?v=5"></script>
+  <script src="../assets/js/play.js?v=6"></script>
+</body>
+</html>
