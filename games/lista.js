@@ -10,7 +10,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "nether",
   "selo": "Cliente",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_12_2_(?:worlds)?$"
+  }
  },
  {
   "id": "l-alpha-1-0-1-01-js",
@@ -22,7 +25,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "deserto",
   "selo": "Alpha",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_24_03_(?:worlds)?$"
+  }
  },
  {
   "id": "l-alpha-1-0-4-js",
@@ -34,7 +40,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "deserto",
   "selo": "Alpha",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_24_03_(?:worlds)?$"
+  }
  },
  {
   "id": "l-beta-1-7-3",
@@ -46,7 +55,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "oceano",
   "selo": "Beta",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_beta_IndexedDBFilesystem_1_7_3(?:worlds)?$"
+  }
  },
  {
   "id": "l-beta-1-6-4",
@@ -58,7 +70,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "oceano",
   "selo": "Beta",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_0_30_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-11a-js",
@@ -70,7 +85,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_11_a_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-11a-wasm",
@@ -94,7 +112,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_12_a_03_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-12a-3-wasm",
@@ -118,7 +139,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_13_a_03_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-13a-3-wasm",
@@ -142,7 +166,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_14_a_08_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-14a-8-wasm",
@@ -166,7 +193,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_15_a_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-15a-wasm",
@@ -190,7 +220,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_16_a_02_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-16a-2-wasm",
@@ -214,7 +247,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_17_a_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-17a-wasm",
@@ -238,7 +274,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_18_a_02_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-18a-2-wasm",
@@ -262,7 +301,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_19_a_06_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-19a-6-wasm",
@@ -286,7 +328,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_20_a_02_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-20-2-wasm",
@@ -310,7 +355,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_21_a_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-21a-wasm",
@@ -334,7 +382,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_22_a_05_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-22a-5-wasm",
@@ -358,7 +409,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_0_23_a_01_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-0-23a-01-wasm",
@@ -382,7 +436,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_24_03_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-24-3-wasm",
@@ -406,7 +463,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_25_05_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-25-5-wasm",
@@ -430,7 +490,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "campo",
   "selo": "Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_0_30_(?:worlds)?$"
+  }
  },
  {
   "id": "l-classic-0-30-wasm",
@@ -466,7 +529,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_sp_VirtualFilesystem_1_5_2_(?:OFFLINE)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-7-10-javascript",
@@ -490,7 +556,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 90,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_8_8_(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-13-2-wasm",
@@ -538,7 +607,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "deserto",
   "selo": "Alpha",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_0_30_(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-alpha-1-0-16-02-js",
@@ -574,7 +646,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "oceano",
   "selo": "Beta",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_Beta_1(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-beta-1-5-01",
@@ -682,7 +757,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_dev_arlenh7_eaglercraft_internal_PlatformFilesystem_1(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-3-2",
@@ -694,7 +772,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_dev_arlenh7_eaglercraft_internal_PlatformFilesystem_1(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-1",
@@ -706,7 +787,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_dev_arlenh7_eaglercraft_internal_PlatformFilesystem_1(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-2-3-js",
@@ -790,7 +874,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 80,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_12_2_(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-12-2-wasm-gc",
@@ -850,7 +937,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "deserto",
   "selo": "Alpha",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_0_30_(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-b1-1",
@@ -862,7 +952,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "oceano",
   "selo": "Beta",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_Beta_1(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-beta-1-8-1-wasm",
@@ -886,7 +979,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "oceano",
   "selo": "Beta",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-beta-1-1-02-javs",
@@ -898,7 +994,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "oceano",
   "selo": "Beta",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_Beta_1(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-beta-1-4-01",
@@ -910,7 +1009,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "oceano",
   "selo": "Beta",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_Beta_1(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-beta-1-9-pre-5",
@@ -946,7 +1048,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "oceano",
   "selo": "Beta",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_0_30_(?:worlds_b12_02)?$"
+  }
  },
  {
   "id": "l-eaglercraft-indev-20100223-js",
@@ -1042,7 +1147,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 60,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_sp_VirtualFilesystem_1_5_2_(?:OFFLINE)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-5-2-wasm-gc",
@@ -1102,7 +1210,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_8_8_(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-12",
@@ -1126,7 +1237,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_internal_PlatformFilesystem_Beta_1(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-15-2-js",
@@ -1138,7 +1252,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "neve",
   "selo": "Versão",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_12_2_(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-1-15-2-wasm-gc",
@@ -1246,7 +1363,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "deserto",
   "selo": "Alpha",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_PeytonPlayz585_eaglercraft_Alpha_IndexedDBFilesystem_1_2_6(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-alpha-1-2-6-wasm",
@@ -1270,7 +1390,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "oceano",
   "selo": "Beta",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_beta_IndexedDBFilesystem_1_3(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglercraft-beta-1-3-js",
@@ -1366,7 +1489,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "nether",
   "selo": "Cliente",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_8_8_(?:worlds)?$"
+  }
  },
  {
   "id": "l-eaglet",
@@ -1426,7 +1552,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "nether",
   "selo": "Cliente",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_8_8_(?:worlds)?$"
+  }
  },
  {
   "id": "l-huzzium-client",
@@ -1486,7 +1615,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "nether",
   "selo": "Cliente",
   "popularidade": 90,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_VirtualFilesystem_(?:worlds)?$"
+  }
  },
  {
   "id": "l-mc4k",
@@ -1510,7 +1642,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "nether",
   "selo": "Cliente",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_sp_VirtualFilesystem_1_5_2_(?:OFFLINE)?$"
+  }
  },
  {
   "id": "l-minicraft",
@@ -1546,7 +1681,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "nether",
   "selo": "Cliente",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_sp_VirtualFilesystem_1_5_2_(?:OFFLINE)?$"
+  }
  },
  {
   "id": "l-novix-26-1-2",
@@ -1606,7 +1744,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "nether",
   "selo": "Cliente",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_8_8_(?:worlds)?$"
+  }
  },
  {
   "id": "l-rd-131655-js",
@@ -1618,7 +1759,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "caverna",
   "selo": "Pré-Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_131655_(?:worlds)?$"
+  }
  },
  {
   "id": "l-rd-131655-wasm",
@@ -1642,7 +1786,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "caverna",
   "selo": "Pré-Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_132211_(?:worlds)?$"
+  }
  },
  {
   "id": "l-rd-132211-wasm",
@@ -1666,7 +1813,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "caverna",
   "selo": "Pré-Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_132328_(?:worlds)?$"
+  }
  },
  {
   "id": "l-rd-132328-wasm",
@@ -1690,7 +1840,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "caverna",
   "selo": "Pré-Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_160052_(?:worlds)?$"
+  }
  },
  {
   "id": "l-rd-161348-js",
@@ -1702,7 +1855,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "caverna",
   "selo": "Pré-Classic",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_me_radmanplays_eaglercraft_internal_PlatformFilesystem_161348_(?:worlds)?$"
+  }
  },
  {
   "id": "l-rd-161348-wasm",
@@ -1738,7 +1894,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "nether",
   "selo": "Cliente",
   "popularidade": 20,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_sp_VirtualFilesystem_1_5_2_(?:OFFLINE)?$"
+  }
  },
  {
   "id": "l-wispcraft-eaglercraft-1-8-8",
@@ -1750,7 +1909,10 @@ window.BLOCARIO_JOGOS = (window.BLOCARIO_JOGOS || []).concat([
   "bioma": "fim",
   "selo": "Wispcraft",
   "popularidade": 90,
-  "adicionado": "2026-12-12"
+  "adicionado": "2026-12-12",
+  "nuvem": {
+   "bancos": "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_8_8_(?:worlds)?$"
+  }
  },
  {
   "id": "l-wispcraft-eaglercraft-1-12-2-wasm-gc",

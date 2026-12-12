@@ -1,14 +1,16 @@
 // Barra do Blocário DENTRO do jogo (canto de cima, à esquerda), como a do eaglercraft.com:
 //   [ rosto ⊘ Nome ▾ ] [ 🔗 ] [ Amigos ] [ Mensagens ]
-// Este arquivo é carregado pelo próprio HTML do jogo (games/26.3/index.html),
-// não pela página do site. Não depende de nenhum outro script do site.
-// Aparece nos menus do jogo e some enquanto você está jogando (mouse preso).
+// No 26.3 este arquivo é carregado pelo próprio HTML do jogo (games/26.3/index.html) e a barra
+// só aparece no menu principal. Nos outros jogos quem coloca é a página do jogo (assets/js/jogo.js),
+// no "modo simples": só o botão da conta fica à mostra (o resto abre ao passar o mouse) e a barra
+// some enquanto você joga (mouse preso). Não depende de nenhum outro script do site.
 (function () {
   if (window.__barraBlocario) return;
   window.__barraBlocario = true;
 
   const API = new URL("../../api/", document.currentScript.src).href;
   const SITE = new URL("../../", document.currentScript.src).href;
+  const simples = window.__blocarioModo === "simples";
   const dentroDoSite = (() => { try { return window.top !== window && !!window.top.location.href; } catch (e) { return false; } })();
 
   // ---------- utilidades ----------
@@ -75,7 +77,7 @@
 
   // ---------- montagem ----------
   const raiz = document.createElement("div");
-  raiz.className = "bj";
+  raiz.className = simples ? "bj bj-simples" : "bj";
   raiz.innerHTML = `
     <div class="bj-barra" role="toolbar" aria-label="Conta e amigos do Blocário">
       <button type="button" class="bj-botao" data-painel="conta" aria-expanded="false" title="Sua conta">
@@ -201,6 +203,7 @@
     aberto = aberto === qual ? null : qual;
     if (aberto !== "mensagens") conversa = null;
     raiz.querySelectorAll("[data-painel]").forEach((b) => b.setAttribute("aria-expanded", String(b.dataset.painel === aberto)));
+    raiz.classList.toggle("bj-ativa", !!aberto);
     painel.hidden = !aberto;
     clearTimeout(timerConversa);
     if (aberto) { render(); if (aberto !== "conta" && conta) atualizarAmigos(); }
@@ -502,7 +505,7 @@
   function verTela() {
     if (document.hidden) return;
     atualizarEscala();
-    const ver = noMenuPrincipal();
+    const ver = simples ? !document.pointerLockElement : noMenuPrincipal();
     if (ver === mostrando) return;
     mostrando = ver;
     raiz.classList.toggle("bj-escondida", !ver);
@@ -512,7 +515,11 @@
   // clicou no jogo (fora da barra): fecha o painel aberto
   document.addEventListener("pointerdown", (e) => { if (aberto && !raiz.contains(e.target)) abrir(aberto); }, true);
   // com um painel aberto (digitando login, conversando) a barra não some
-  setInterval(() => { if (!aberto) verTela(); }, 500);
+  setInterval(() => {
+    // alguns jogos trocam a página inteira quando terminam de carregar: a barra volta
+    if (!raiz.isConnected && document.body) document.body.appendChild(raiz);
+    if (!aberto) verTela();
+  }, 500);
 
   function montar() {
     raiz.classList.add("bj-escondida");

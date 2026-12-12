@@ -90,3 +90,28 @@ create table if not exists mensagens (
 );
 create index if not exists mensagens_par on mensagens (least(de_id, para_id), greatest(de_id, para_id), id desc);
 create index if not exists mensagens_nao_lidas on mensagens (para_id) where not lida;
+
+-- ---------- v3: servidores e "jogando agora" ----------
+-- (a API também cria isto sozinha: api/_lib/migracoes.js)
+create table if not exists servidores (
+  id          serial primary key,
+  nome        text not null,
+  endereco    text not null,          -- wss://...
+  versao      text not null,
+  descricao   text not null default '',
+  dono_id     integer not null references usuarios(id) on delete cascade,
+  criado_em   timestamptz not null default now()
+);
+create unique index if not exists servidores_endereco_unico on servidores (lower(endereco));
+
+-- um voto por servidor, por conta, por dia
+create table if not exists votos_servidor (
+  servidor_id integer not null references servidores(id) on delete cascade,
+  usuario_id  integer not null references usuarios(id) on delete cascade,
+  dia         date not null default current_date,
+  primary key (servidor_id, usuario_id, dia)
+);
+create index if not exists votos_servidor_dia on votos_servidor (dia);
+
+alter table partidas add column if not exists visto_em timestamptz;   -- último sinal de vida
+create index if not exists partidas_visto on partidas (visto_em);

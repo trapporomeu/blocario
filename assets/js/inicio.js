@@ -98,12 +98,32 @@
       if (r.total) {
         $("#n-partidas").textContent = fmt(r.total.partidas);
         $("#n-jogadores").textContent = fmt(r.total.contas);
+        $("#n-agora").textContent = fmt(r.total.agora || 0);
       }
       ranking(r.jogos || {});
     }).catch(() => {
       // site sem servidor: mostra só o número de jogos
-      document.querySelectorAll("#n-partidas, #n-jogadores").forEach((b) => b.closest(".numero").hidden = true);
+      document.querySelectorAll("#n-partidas, #n-jogadores, #n-agora").forEach((b) => b.closest(".numero").hidden = true);
     });
+  }
+
+  // ---------- servidores mais votados ----------
+  if (window.Blocario) {
+    window.Blocario.api("servidores").then((r) => {
+      const top = (r.servidores || []).slice(0, 6);
+      if (!top.length) return;
+      const esc = window.Blocario.esc;
+      $("#ranking-servidores").innerHTML = top.map((s, i) => `
+        <li>
+          <span class="ranking-pos">${i + 1}</span>
+          <span class="ranking-texto">
+            <b>${esc(s.nome)}</b>
+            <small>${esc(s.versao)} · ${s.votosMes} ${s.votosMes === 1 ? "voto" : "votos"} no mês</small>
+          </span>
+          <a class="btn btn-laranja" href="servidores/"><svg class="i"><use href="#i-server"/></svg> Ver</a>
+        </li>`).join("");
+      $("#secao-servidores").hidden = false;
+    }).catch(() => {});
   }
 
   // ---------- chamada das skins: um boneco girando ----------

@@ -9,9 +9,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/pixel-bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/play.css?v=9">
+  <link rel="stylesheet" href="assets/css/play.css?v=11">
   <link rel="stylesheet" href="assets/css/skins.css?v=2">
-  <link rel="stylesheet" href="assets/css/inicio.css?v=2">
+  <link rel="stylesheet" href="assets/css/inicio.css?v=3">
   <script>
     (function () {
       var t = "escuro";
@@ -23,7 +23,7 @@
   </script>
 </head>
 <body>
-  <script src="assets/js/icones.js?v=6"></script>
+  <script src="assets/js/icones.js?v=7"></script>
 
   <header class="topo">
     <div class="topo-barra">
@@ -38,6 +38,8 @@
         <a href="./" aria-current="page">Início</a>
         <a href="play/">Jogar</a>
         <a href="skins/">Skins</a>
+        <a href="servidores/">Servidores</a>
+        <a href="noticias/">Notícias</a>
       </nav>
       <div class="acoes">
         <button type="button" class="botao-icone so-largo" id="tema" aria-label="Mudar tema">
@@ -64,6 +66,14 @@
       <a class="item" href="skins/">
         <span class="item-icone"><svg class="i"><use href="#i-shirt"/></svg></span>
         <span><b>Skins</b><small>Veja em 3D e baixe o PNG</small></span>
+      </a>
+      <a class="item" href="servidores/">
+        <span class="item-icone"><svg class="i"><use href="#i-server"/></svg></span>
+        <span><b>Servidores</b><small>Jogue com outras pessoas</small></span>
+      </a>
+      <a class="item" href="noticias/">
+        <span class="item-icone"><svg class="i"><use href="#i-news"/></svg></span>
+        <span><b>Notícias</b><small>O que há de novo no Blocário</small></span>
       </a>
       <div class="menu-rodape">
         <span>Tema</span>
@@ -95,6 +105,7 @@
       <div class="numero"><span class="numero-icone"><svg class="i"><use href="#i-box"/></svg></span><b data-total-jogos>—</b><small>Jogos para escolher</small></div>
       <div class="numero"><span class="numero-icone"><svg class="i"><use href="#i-play"/></svg></span><b id="n-partidas">—</b><small>Partidas nos últimos 30 dias</small></div>
       <div class="numero"><span class="numero-icone"><svg class="i"><use href="#i-user"/></svg></span><b id="n-jogadores">—</b><small>Contas criadas</small></div>
+      <div class="numero numero-agora"><span class="numero-icone"><span class="ponto-vivo"></span></span><b id="n-agora">—</b><small>Jogando agora</small></div>
     </section>
 
     <div class="anuncio" data-slot="lista" hidden></div>
@@ -109,6 +120,18 @@
         <a class="link-seta" href="play/">Ver todos os jogos <svg class="i"><use href="#i-arrow-left"/></svg></a>
       </div>
       <ol class="ranking" id="ranking"></ol>
+    </section>
+
+    <!-- servidores mais votados (só aparece se houver) -->
+    <section class="secao" id="secao-servidores" hidden>
+      <div class="secao-topo">
+        <div>
+          <h2>Servidores em destaque</h2>
+          <p>Os mais votados do mês para jogar com outras pessoas.</p>
+        </div>
+        <a class="link-seta" href="servidores/">Ver todos os servidores <svg class="i"><use href="#i-arrow-left"/></svg></a>
+      </div>
+      <ol class="ranking" id="ranking-servidores"></ol>
     </section>
 
     <!-- épocas -->
@@ -199,8 +222,8 @@
 
   <footer class="rodape">Blocário não é afiliado à Mojang ou à Microsoft. · <a href="privacidade.html">Privacidade</a></footer>
 
-  <script src="games/jogos.js?v=7"></script>
-  <script src="games/lista.js?v=1"></script>
+  <script src="games/jogos.js?v=8"></script>
+  <script src="games/lista.js?v=2"></script>
   <script src="assets/js/capas.js?v=5"></script>
   <script src="assets/js/anuncios-config.js?v=5"></script>
   <script src="assets/js/anuncios.js?v=5"></script>
@@ -208,6 +231,6 @@
   <script src="assets/js/skins-gerador.js?v=2"></script>
   <script src="assets/js/skin3d.js?v=1"></script>
   <script src="assets/js/topo.js?v=1"></script>
-  <script src="assets/js/inicio.js?v=1"></script>
+  <script src="assets/js/inicio.js?v=2"></script>
 </body>
 </html>

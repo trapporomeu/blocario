@@ -16,7 +16,34 @@
   }
 
   const urlJogo = (/^https?:/.test(jogo.pasta) ? "" : RAIZ) + jogo.pasta.replace(/\/?$/, "/") + (jogo.arquivo || "index.html");
-  const filtroMundos = new RegExp((jogo.nuvem && jogo.nuvem.bancos) || "worlds", "i");
+  // Quais bancos do navegador (IndexedDB) guardam os mundos DESTE jogo. Cada versão usa um nome
+  // diferente, e a restauração apaga o que o filtro pegar: por isso ele é bem justo.
+  //  - jogo.nuvem.bancos: nome conhecido (games/jogos.js ou gerado pelo  npm run lista)
+  //  - aprendidos: bancos que apareceram enquanto este jogo estava aberto (versões WASM e outras
+  //    em que o nome não está escrito no arquivo), guardados neste navegador
+  const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const chaveBancos = "blocario.bancos." + jogo.id;
+  const aprendidos = new Set((() => { try { return JSON.parse(localStorage.getItem(chaveBancos)) || []; } catch (e) { return []; } })());
+  const ehPacote = (n) => /resource|pack/i.test(n);
+  function filtroMundos() {
+    const partes = [];
+    if (jogo.nuvem && jogo.nuvem.bancos) partes.push("(?:" + jogo.nuvem.bancos + ")");
+    for (const n of aprendidos) partes.push("^" + escRe(n) + "$");
+    const re = partes.length ? new RegExp(partes.join("|")) : /(?!)/;
+    return { test: (n) => !ehPacote(n) && re.test(n) };
+  }
+  function guardarAprendidos(nomes) {
+    let mudou = false;
+    for (const n of nomes) if (n && !ehPacote(n) && !aprendidos.has(n)) { aprendidos.add(n); mudou = true; }
+    if (mudou) try { localStorage.setItem(chaveBancos, JSON.stringify([...aprendidos])); } catch (e) {}
+  }
+  const nomesDosBancos = async () => { try { return (await indexedDB.databases()).map((d) => d.name).filter(Boolean); } catch (e) { return []; } };
+  let bancosAntes = null;   // bancos que já existiam antes de o jogo abrir
+  async function aprenderBancos() {
+    if (!bancosAntes || !iframe) return;
+    guardarAprendidos((await nomesDosBancos()).filter((n) => !bancosAntes.has(n)));
+  }
+  setInterval(aprenderBancos, 15000);
   const nuvemLigada = !jogo.nuvem || jogo.nuvem.ligada !== false;
 
   document.title = jogo.titulo + " · Blocário";
@@ -67,13 +94,31 @@
     iframe.allow = "fullscreen; pointer-lock; autoplay; gamepad; clipboard-read; clipboard-write; microphone";
     iframe.allowFullscreen = true;
     iframe.src = urlJogo;
+    nomesDosBancos().then((l) => { bancosAntes = new Set(l); });
     iframe.addEventListener("load", () => {
       if (iframe.src === "about:blank" || !iframe.isConnected) return;
       $("#tela-capa").hidden = true;
+      colocarBarra(iframe);
       iframe.focus();
       registrarPartida();
     });
     tela.appendChild(iframe);
+  }
+
+  // Barra de conta/amigos/mensagens dentro do jogo. O 26.3 já traz a dele (só no menu principal);
+  // nos outros jogos colocamos aqui, no "modo simples" (assets/js/barra-jogo.js).
+  function colocarBarra(f) {
+    try {
+      const w = f.contentWindow, d = f.contentDocument;
+      if (!w || !d || !d.head || w.__barraBlocario) return;
+      w.__blocarioModo = "simples";
+      const css = d.createElement("link");
+      css.rel = "stylesheet";
+      css.href = new URL("../assets/css/barra-jogo.css?v=4", location.href).href;
+      const js = d.createElement("script");
+      js.src = new URL("../assets/js/barra-jogo.js?v=7", location.href).href;
+      d.head.append(css, js);
+    } catch (e) { /* jogo de outro endereço: sem barra */ }
   }
 
   function pararJogo() {
@@ -93,6 +138,11 @@
       partidaId = r.id; inicioPartida = Date.now();
     } catch (e) {}
   }
+  // sinal de vida a cada minuto, com a aba visível: conta no "jogando agora"
+  setInterval(() => {
+    if (!partidaId || !iframe || document.hidden) return;
+    B.api("stats", { metodo: "POST", corpo: { acao: "vivo", id: partidaId } }).catch(() => {});
+  }, 60000);
   function fecharPartida() {
     if (!partidaId) return;
     const corpo = JSON.stringify({ acao: "fim", id: partidaId, segundos: Math.round((Date.now() - inicioPartida) / 1000) });
@@ -150,7 +200,8 @@
     salvando = true;
     estadoNuvem("enviando", "Salvando…");
     try {
-      const r = await N.enviar(jogo.id, filtroMundos, (p, txt) => estadoNuvem("enviando", txt));
+      await aprenderBancos();
+      const r = await N.enviar(jogo.id, filtroMundos(), (p, txt) => estadoNuvem("enviando", txt));
       if (r.vazio) { estadoNuvem("ok", "Nenhum mundo ainda"); if (manual) B.aviso("Você ainda não tem mundos para salvar."); }
       else {
         ultimoSalvo = Date.now();
@@ -208,7 +259,7 @@
       status("Baixando seus mundos…");
       const bytes = await N.baixar(jogo.id, save, (p, t) => status(t));
       status("Restaurando…");
-      await N.importar(bytes, filtroMundos);
+      guardarAprendidos((await N.importar(bytes, filtroMundos())).nomes);
       estadoNuvem("ok", "Restaurado de " + dataHora(save.criado_em));
       B.aviso("Mundos restaurados!", "ok");
     } catch (e) {
@@ -222,7 +273,7 @@
   async function baixarArquivo() {
     try {
       B.aviso("Preparando o arquivo…");
-      const p = await N.exportar(filtroMundos);
+      const p = await N.exportar(filtroMundos());
       if (!p.registros) return B.aviso("Você ainda não tem mundos para baixar.");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([p.bytes], { type: "application/octet-stream" }));
@@ -241,7 +292,7 @@
     status("Importando backup…");
     await pararJogo();
     try {
-      await N.importar(new Uint8Array(await arq.arrayBuffer()), filtroMundos);
+      guardarAprendidos((await N.importar(new Uint8Array(await arq.arrayBuffer()), filtroMundos())).nomes);
       B.aviso("Backup importado!", "ok");
     } catch (err) { B.aviso("Arquivo inválido: " + err.message, "erro", 6000); }
     iniciarJogo();
@@ -316,7 +367,7 @@
     await antesDoJogo();
     await contaPronta();
     // tem backup na nuvem e nenhum mundo aqui? oferece trazer
-    if (nuvemLigada && B.conta && !(await N.temMundosLocais(filtroMundos))) {
+    if (nuvemLigada && B.conta && !(await N.temMundosLocais(filtroMundos()))) {
       status("Procurando seus mundos na nuvem…");
       await escolherBackup(false);
     }

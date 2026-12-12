@@ -144,7 +144,7 @@
       }
       db.close();
     }
-    return { bancos: cab.bancos.length, criado: cab.criado };
+    return { bancos: cab.bancos.length, nomes: cab.bancos.map((b) => b.nome), criado: cab.criado };
   }
 
   async function impressao(buf) {

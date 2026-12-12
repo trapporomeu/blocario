@@ -14,13 +14,19 @@ games/<pasta>/           → cada build do Eaglercraft (ex.: games/26.3/index.ht
 assets/js/conta.js       → login, cadastro, avisos (usado nas duas páginas)
 assets/js/nuvem.js       → backup dos mundos (lê/grava o IndexedDB do jogo)
 assets/js/jogo.js        → lógica da tela do jogo
-assets/js/barra-jogo.js  → barra DENTRO do jogo (conta, link, Amigos, Mensagens); carregada pelo games/26.3/index.html
+assets/js/barra-jogo.js  → barra DENTRO do jogo (conta, link, Amigos, Mensagens); no 26.3 vem no HTML do jogo,
+                           nos outros o jogo.js coloca no "modo simples" (botão no canto)
 assets/css/barra-jogo.css → visual dessa barra
 skins/index.html           → página Skins (galeria, visor 3D, baixar PNG, skin de jogador, PNG próprio)
 assets/js/skins-gerador.js → as skins do Blocário, desenhadas por código no formato 64x64
 assets/js/skin3d.js        → visor 3D feito com CSS 3D (girar com mouse/dedo, andar)
 assets/js/anuncios-config.js → ONDE VOCÊ LIGA OS ANÚNCIOS (veja ANUNCIOS.md)
-api/                     → funções do servidor (Vercel): conta, google, amigos, mensagens, saves, stats
+servidores/index.html      → página Servidores (lista, votos, cadastro; o "online" é perguntado pelo navegador)
+assets/js/servidores.js    → lógica dessa página
+noticias/noticias.js       → AS NOTÍCIAS: para publicar uma, coloque um bloco novo no topo deste arquivo
+noticias/index.html        → página Notícias
+api/                     → funções do servidor (Vercel): conta, google, amigos, mensagens, saves, stats, servidores
+api/_lib/migracoes.js    → cria sozinho as tabelas novas (servidores, votos, "jogando agora")
 db/schema.sql            → tabelas do banco
 dev-server.mjs           → servidor para testar no seu computador
 ```

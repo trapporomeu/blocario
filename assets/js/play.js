@@ -86,7 +86,7 @@
           <img alt="">
         </button>
         <button type="button" class="card-texto" tabindex="-1">
-          <span class="card-nome">${esc(j.titulo || j.nome)}${j.selo ? ` <small class="card-selo">${esc(j.selo)}</small>` : ""}</span>
+          <span class="card-nome">${esc(j.titulo || j.nome)}${j.selo ? ` <small class="card-selo">${esc(j.selo)}</small>` : ""}${stats[j.id] && stats[j.id].agora ? ` <small class="card-agora">${stats[j.id].agora} jogando</small>` : ""}</span>
           ${j.descricao ? `<span class="card-desc">${esc(j.descricao)}</span>` : ""}
         </button>
         <button type="button" class="card-play" aria-label="Jogar ${esc(j.titulo)}"><svg class="i"><use href="#i-play-filled"/></svg><span>Jogar</span></button>`;

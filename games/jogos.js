@@ -27,7 +27,7 @@
     capaLarga    (opcional) imagem horizontal para o painel lateral
                  (proporção ~16:9); sem ela, o painel usa a "capa"
                  Se o arquivo não existir, aparece a pixel art do bioma.
-    nuvem        (opcional) { bancos: "worlds" } diz quais bancos do
+    nuvem        (opcional) { bancos: "^nome$" } (regex) diz quais bancos do
                  navegador guardam os mundos, para o backup na nuvem.
                  Use { ligada: false } para desligar a nuvem num jogo.
 */
@@ -43,6 +43,6 @@ window.BLOCARIO_JOGOS = [
     tipo: "Versão",            // grupo no filtro "Tipo" (sem ele, usa o selo)
     popularidade: 120,
     adicionado: "2026-12-12",
-    nuvem: { bancos: "worlds" }   // nome (ou parte do nome) dos bancos IndexedDB com os mundos
+    nuvem: { bancos: "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_8_8_worlds$" }   // regex com o nome dos bancos IndexedDB dos mundos
   }
 ];
