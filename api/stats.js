@@ -1,5 +1,5 @@
 // /api/stats
-//   GET                                   -> { jogos: { "26.3": { partidas, jogadores } }, minhas: { "26.3": 4 } }
+//   GET  -> { jogos: { "26.3": { partidas, jogadores } }, minhas: { "26.3": 4 }, total: { partidas, contas } }
 //   POST { acao: "inicio", jogo }          -> { id }
 //   POST { acao: "fim", id, segundos }
 import { q, um } from "./_lib/db.js";
@@ -20,7 +20,12 @@ export default rota(async (req, res, corpo) => {
       const m = await q("select jogo_id, count(*)::int as n from partidas where usuario_id = $1 group by jogo_id", [usuario.id]);
       minhas = Object.fromEntries(m.map((l) => [l.jogo_id, l.n]));
     }
-    return { jogos, minhas };
+    // totais para a página inicial
+    const t = await um(
+      `select (select count(*)::int from partidas where inicio > now() - interval '30 days') as partidas,
+              (select count(*)::int from usuarios) as contas`
+    );
+    return { jogos, minhas, total: { partidas: t.partidas, contas: t.contas } };
   }
 
   if (corpo.acao === "inicio") {

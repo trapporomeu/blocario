@@ -34,8 +34,6 @@
 window.BLOCARIO_JOGOS = [
   {
     id: "26-3",
-    capa: "assets/capas/26.3.jpg",
-    capaLarga: "assets/capas/26.3-larga.jpg",
     nome: "26.3",
     titulo: "Eaglercraft 26.3",
     descricao: "Uma versão recente no navegador, com blocos, mobs e biomas novos em cima dos clássicos.",

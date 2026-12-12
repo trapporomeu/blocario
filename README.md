@@ -5,7 +5,7 @@ Painel para hospedar e jogar builds do Eaglercraft no navegador, com conta
 (banco Neon) e espaços para anúncios.
 
 ```
-index.html               → redireciona para /play
+index.html               → página inicial (destaques, mais jogados, épocas, skins, perguntas)
 play/index.html          → lista de versões
 play/jogo.html           → tela do jogo (barra de controles, nuvem, anúncios)
 privacidade.html         → política de privacidade (exigida pelo AdSense / LGPD)

@@ -303,6 +303,12 @@ img.pixel { image-rendering: pixelated; }
   .painel { display: none; }
 }
 
+/* tela média: o botão "Jogar agora" não cabe na barra de cima */
+@media (max-width: 819px) {
+  .acoes .btn-laranja { display: none; }
+  .topo-barra { gap: 12px; }
+}
+
 /* celular em pé */
 @media (max-width: 639px) {
   .topo { top: 10px; width: calc(100% - 20px); margin-top: 10px; }

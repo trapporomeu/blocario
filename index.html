@@ -1,12 +1,213 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro" data-raiz="./">
 <head>
   <meta charset="utf-8">
-  <title>Blocário</title>
-  <meta http-equiv="refresh" content="0; url=play/">
-  <link rel="canonical" href="play/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Blocário: jogue Minecraft no navegador, grátis</title>
+  <meta name="description" content="150 versões de Minecraft para jogar direto no navegador, sem instalar nada: Classic, Alpha, Beta, 1.8.8, 1.12, 1.21, 26.3 e clientes PvP. Funciona em Chromebook, celular e PC.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/pixel-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/play.css?v=9">
+  <link rel="stylesheet" href="assets/css/skins.css?v=2">
+  <link rel="stylesheet" href="assets/css/inicio.css?v=2">
+  <script>
+    (function () {
+      var t = "escuro";
+      try { t = localStorage.getItem("blocario.tema") || "escuro"; } catch (e) {}
+      var r = t === "sistema" ? (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro") : t;
+      document.documentElement.dataset.tema = r;
+      document.documentElement.dataset.temaEscolhido = t;
+    })();
+  </script>
 </head>
 <body>
-  <p><a href="play/">Ir para o painel de jogos</a></p>
+  <script src="assets/js/icones.js?v=6"></script>
+
+  <header class="topo">
+    <div class="topo-barra">
+      <button type="button" class="botao-icone so-celular" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular">
+        <svg class="i abrir"><use href="#i-menu"/></svg>
+        <svg class="i fechar"><use href="#i-x"/></svg>
+      </button>
+      <a class="marca" href="./" aria-label="Blocário, página inicial">
+        <img class="marca-logo" src="assets/logo.png" alt="Blocário" width="153" height="24">
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="./" aria-current="page">Início</a>
+        <a href="play/">Jogar</a>
+        <a href="skins/">Skins</a>
+      </nav>
+      <div class="acoes">
+        <button type="button" class="botao-icone so-largo" id="tema" aria-label="Mudar tema">
+          <svg class="i tema-claro"><use href="#i-sun"/></svg>
+          <svg class="i tema-escuro"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-laranja so-largo" href="play/jogo.html?id=26-3" data-jogar-agora>Jogar agora</a>
+        <div class="conta-area" data-conta-area></div>
+      </div>
+    </div>
+
+    <div class="menu-celular" id="menu-celular" hidden>
+      <a class="btn btn-laranja btn-cheio" href="play/jogo.html?id=26-3" data-jogar-agora>
+        <svg class="i"><use href="#i-play-filled"/></svg> Jogar agora
+      </a>
+      <a class="item" href="./" aria-current="page">
+        <span class="item-icone"><svg class="i"><use href="#i-home"/></svg></span>
+        <span><b>Início</b><small>Página inicial do Blocário</small></span>
+      </a>
+      <a class="item" href="play/">
+        <span class="item-icone"><svg class="i"><use href="#i-play"/></svg></span>
+        <span><b>Jogar</b><small>Todos os jogos, direto no navegador</small></span>
+      </a>
+      <a class="item" href="skins/">
+        <span class="item-icone"><svg class="i"><use href="#i-shirt"/></svg></span>
+        <span><b>Skins</b><small>Veja em 3D e baixe o PNG</small></span>
+      </a>
+      <div class="menu-rodape">
+        <span>Tema</span>
+        <div class="segmento" role="radiogroup" aria-label="Tema">
+          <button type="button" role="radio" data-tema="claro" aria-label="Claro"><svg class="i"><use href="#i-sun"/></svg></button>
+          <button type="button" role="radio" data-tema="escuro" aria-label="Escuro"><svg class="i"><use href="#i-moon"/></svg></button>
+          <button type="button" role="radio" data-tema="sistema" aria-label="Igual ao sistema"><svg class="i"><use href="#i-desktop"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ---------- topo da página ---------- -->
+  <section class="heroi">
+    <canvas class="heroi-fundo" id="heroi-fundo" aria-hidden="true"></canvas>
+    <div class="heroi-texto">
+      <h1>Jogue Minecraft no navegador</h1>
+      <p><b data-total-jogos>150</b> versões para jogar de graça, sem instalar nada: do Classic de 2009 ao 26.3, passando pelo 1.8.8 do PvP e pelos clientes da comunidade. Funciona em Chromebook, celular e em qualquer computador com navegador.</p>
+      <a class="btn btn-laranja btn-heroi" href="play/jogo.html?id=26-3" data-jogar-agora>
+        <svg class="i"><use href="#i-play-filled"/></svg> Jogar agora
+      </a>
+    </div>
+    <ul class="leque" id="leque" aria-label="Jogos em destaque"></ul>
+  </section>
+
+  <main class="inicio">
+    <!-- números -->
+    <section class="numeros" aria-label="Números do Blocário">
+      <div class="numero"><span class="numero-icone"><svg class="i"><use href="#i-box"/></svg></span><b data-total-jogos>—</b><small>Jogos para escolher</small></div>
+      <div class="numero"><span class="numero-icone"><svg class="i"><use href="#i-play"/></svg></span><b id="n-partidas">—</b><small>Partidas nos últimos 30 dias</small></div>
+      <div class="numero"><span class="numero-icone"><svg class="i"><use href="#i-user"/></svg></span><b id="n-jogadores">—</b><small>Contas criadas</small></div>
+    </section>
+
+    <div class="anuncio" data-slot="lista" hidden></div>
+
+    <!-- mais jogados -->
+    <section class="secao">
+      <div class="secao-topo">
+        <div>
+          <h2>Mais jogados</h2>
+          <p>Os jogos que a galera mais abriu no Blocário.</p>
+        </div>
+        <a class="link-seta" href="play/">Ver todos os jogos <svg class="i"><use href="#i-arrow-left"/></svg></a>
+      </div>
+      <ol class="ranking" id="ranking"></ol>
+    </section>
+
+    <!-- épocas -->
+    <section class="secao">
+      <div class="secao-topo">
+        <div>
+          <h2>Escolha a sua época</h2>
+          <p>Toda a história do Minecraft, de 2009 até hoje, cada uma do jeito que era.</p>
+        </div>
+      </div>
+      <ul class="epocas" id="epocas"></ul>
+    </section>
+
+    <!-- skins -->
+    <section class="secao chamada-skins">
+      <div class="chamada-visor" id="chamada-visor" title="Arraste para girar"></div>
+      <div class="chamada-texto">
+        <h2>Skins para o seu boneco</h2>
+        <p>Dezenas de skins feitas pelo Blocário para ver em 3D e baixar em PNG. Dá também para ver a skin de qualquer jogador do Minecraft pelo nome, ou abrir a sua.</p>
+        <div class="chamada-acoes">
+          <a class="btn btn-verde btn-grande" href="skins/"><svg class="i"><use href="#i-shirt"/></svg> Ver as skins</a>
+          <button type="button" class="botao-icone contorno" id="outra-skin" title="Outra skin" aria-label="Mostrar outra skin"><svg class="i"><use href="#i-refresh"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- recursos -->
+    <section class="secao">
+      <div class="secao-topo">
+        <div>
+          <h2>Mais que só abrir o jogo</h2>
+          <p>Crie uma conta grátis e o Blocário cuida do resto.</p>
+        </div>
+      </div>
+      <ul class="recursos">
+        <li><span class="numero-icone"><svg class="i"><use href="#i-cloud-upload"/></svg></span><b>Mundos na nuvem</b><p>Faça backup dos seus mundos e continue em outro computador.</p></li>
+        <li><span class="numero-icone"><svg class="i"><use href="#i-user"/></svg></span><b>Amigos</b><p>Adicione amigos pelo nome de jogador e veja quem está online.</p></li>
+        <li><span class="numero-icone"><svg class="i"><use href="#i-message"/></svg></span><b>Mensagens</b><p>Converse com os amigos sem sair do jogo, pela barra do menu principal.</p></li>
+        <li><span class="numero-icone"><svg class="i"><use href="#i-maximize"/></svg></span><b>Tela cheia e atalhos</b><p>Jogue em tela cheia, recarregue ou abra numa aba nova com um clique.</p></li>
+      </ul>
+    </section>
+
+    <!-- perguntas -->
+    <section class="secao">
+      <div class="secao-topo">
+        <div>
+          <h2>Perguntas frequentes</h2>
+        </div>
+      </div>
+      <div class="perguntas">
+        <details>
+          <summary>Precisa instalar alguma coisa?</summary>
+          <p>Não. Os jogos rodam direto no navegador. Na primeira vez o jogo é baixado (de 1 a 80 MB, dependendo da versão) e depois abre bem mais rápido.</p>
+        </details>
+        <details>
+          <summary>É grátis?</summary>
+          <p>Sim. Todos os jogos, as skins e a conta são de graça. O site se mantém com anúncios.</p>
+        </details>
+        <details>
+          <summary>Funciona em Chromebook e celular?</summary>
+          <p>Funciona em Chromebook, Windows, Mac, Linux, Android e iPhone. No celular, prefira as versões marcadas como WASM ou a "Eaglercraft Mobile", e use um navegador atualizado. As versões mais novas pedem um aparelho mais forte.</p>
+        </details>
+        <details>
+          <summary>Qual a diferença entre JS e WASM?</summary>
+          <p>São dois jeitos de rodar o mesmo jogo. WASM costuma ser mais rápido e dar mais FPS em navegadores recentes. JS (JavaScript) roda em mais navegadores, inclusive os antigos. Se um não abrir, tente o outro.</p>
+        </details>
+        <details>
+          <summary>Onde ficam os meus mundos?</summary>
+          <p>Ficam guardados no próprio navegador. Se você limpar os dados do navegador, eles somem. Por isso, entre na sua conta e use o botão de nuvem na tela do jogo para fazer backup.</p>
+        </details>
+        <details>
+          <summary>Como jogar com os amigos?</summary>
+          <p>No jogo, vá em Multiplayer e entre no endereço de um servidor Eaglercraft. Cada servidor aceita versões específicas; o mais comum é o 1.8.8. O Blocário também tem um servidor próprio para a versão 26.3, quando ele estiver ligado.</p>
+        </details>
+        <details>
+          <summary>Isso é o Minecraft oficial?</summary>
+          <p>Não. São versões feitas pela comunidade (como o Eaglercraft) que rodam no navegador. O Blocário não é afiliado à Mojang nem à Microsoft. Se você gosta do jogo, apoie os criadores comprando o Minecraft original.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- sobre -->
+    <section class="sobre">
+      <p>O Minecraft é um jogo de quebrar e colocar blocos. No começo, as pessoas construíam abrigos para se proteger dos monstros da noite; com o tempo, passaram a criar juntas cidades, máquinas e mundos inteiros. Também pode ser sobre explorar cavernas com os amigos ou ver o sol nascer sobre um oceano quadrado.</p>
+      <p>O Blocário junta num lugar só as versões que rodam no navegador, das mais antigas às mais novas, para você jogar sem instalar nada, até no Chromebook da escola. Escolha um jogo na página <a href="play/">Jogar</a> ou monte o seu boneco na página <a href="skins/">Skins</a>.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">Blocário não é afiliado à Mojang ou à Microsoft. · <a href="privacidade.html">Privacidade</a></footer>
+
+  <script src="games/jogos.js?v=7"></script>
+  <script src="games/lista.js?v=1"></script>
+  <script src="assets/js/capas.js?v=5"></script>
+  <script src="assets/js/anuncios-config.js?v=5"></script>
+  <script src="assets/js/anuncios.js?v=5"></script>
+  <script src="assets/js/conta.js?v=7"></script>
+  <script src="assets/js/skins-gerador.js?v=2"></script>
+  <script src="assets/js/skin3d.js?v=1"></script>
+  <script src="assets/js/topo.js?v=1"></script>
+  <script src="assets/js/inicio.js?v=1"></script>
 </body>
 </html>
