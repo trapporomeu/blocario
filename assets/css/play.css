@@ -118,6 +118,8 @@ button { cursor: pointer; }
 }
 .marca { display: flex; align-items: center; gap: 6px; color: var(--texto); text-decoration: none; }
 .marca span { font-family: var(--pixel); font-size: 24px; letter-spacing: .3px; }
+.marca-logo { display: block; height: 24px; width: auto; }
+[data-tema="claro"] .marca-logo { filter: invert(1); }
 .marca img { image-rendering: pixelated; }
 .menu { display: flex; align-items: center; gap: 2px; flex: 1; }
 .menu a, .menu button {
@@ -308,6 +310,7 @@ img.pixel { image-rendering: pixelated; }
   .so-celular { display: grid; }
   .so-largo, .menu { display: none; }
   .marca span { font-size: 21px; }
+  .marca-logo { height: 20px; }
   .palco { width: calc(100% - 24px); margin-top: 18px; }
   .card { gap: 10px; padding: 6px; }
   .card-capa { width: 52px; height: 52px; }

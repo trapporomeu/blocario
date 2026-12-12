@@ -1,7 +1,10 @@
 /*
   CATÁLOGO DE JOGOS DO BLOCÁRIO
   ------------------------------------------------------------
-  Para adicionar um jogo:
+  Jogos de um arquivo só (.html): coloque em games/lista/ e rode
+  "npm run lista". O nome do arquivo vira o nome do jogo (games/lista.js).
+
+  Para adicionar um jogo com pasta própria:
   1. Crie uma pasta dentro de /games (ex.: games/1.8.8/)
   2. Coloque nela o build do Eaglercraft (o index.html "offline"
      ou o index.html + classes.js + assets.epk etc.)
@@ -39,86 +42,9 @@ window.BLOCARIO_JOGOS = [
     pasta: "games/26.3/",
     bioma: "nether",
     selo: "Novo",
+    tipo: "Versão",            // grupo no filtro "Tipo" (sem ele, usa o selo)
     popularidade: 120,
     adicionado: "2026-12-12",
     nuvem: { bancos: "worlds" }   // nome (ou parte do nome) dos bancos IndexedDB com os mundos
-  },
-  {
-    id: "1-8-8",
-    capa: "assets/capas/1.8.8.jpg",
-    capaLarga: "assets/capas/1.8.8-larga.jpg",
-    nome: "1.8.8",
-    titulo: "Eaglercraft 1.8.8",
-    descricao: "A versão clássica do PvP, leve e rápida no navegador. Boa para servidores e mundos de sobrevivência.",
-    pasta: "games/1.8.8/",
-    bioma: "campo",
-    selo: "Clássico",
-    popularidade: 100,
-    adicionado: "2026-11-02"
-  },
-  {
-    id: "1-12-2",
-    capa: "assets/capas/1.12.2.jpg",
-    capaLarga: "assets/capas/1.12.2-larga.jpg",
-    nome: "1.12.2",
-    titulo: "Eaglercraft 1.12.2",
-    descricao: "Mais blocos, papagaios, concreto colorido e o livro de receitas, tudo rodando direto no navegador.",
-    pasta: "games/1.12.2/",
-    bioma: "cerejeira",
-    selo: "World of Color",
-    popularidade: 90,
-    adicionado: "2026-11-20"
-  },
-  {
-    id: "1-5-2",
-    capa: "assets/capas/1.5.2.jpg",
-    capaLarga: "assets/capas/1.5.2-larga.jpg",
-    nome: "1.5.2",
-    titulo: "Eaglercraft 1.5.2",
-    descricao: "A primeira versão do Eaglercraft: redstone, comparadores e funis. Roda até em computador fraco.",
-    pasta: "games/1.5.2/",
-    bioma: "caverna",
-    selo: "Redstone",
-    popularidade: 70,
-    adicionado: "2026-10-10"
-  },
-  {
-    id: "1-8-8-wasm",
-    capa: "assets/capas/1.8.8-wasm.jpg",
-    capaLarga: "assets/capas/1.8.8-wasm-larga.jpg",
-    nome: "1.8.8 WASM",
-    titulo: "Eaglercraft 1.8.8 WASM",
-    descricao: "O mesmo 1.8.8 compilado em WebAssembly: mais FPS em navegadores recentes.",
-    pasta: "games/1.8.8-wasm/",
-    bioma: "neve",
-    selo: "Turbo",
-    popularidade: 85,
-    adicionado: "2026-12-01"
-  },
-  {
-    id: "1-8-8-modpack",
-    capa: "assets/capas/modpack.jpg",
-    capaLarga: "assets/capas/modpack-larga.jpg",
-    nome: "Modpack",
-    titulo: "Modpack Blocário",
-    descricao: "Um 1.8.8 com os seus mods e pacotes de recursos favoritos já instalados.",
-    pasta: "games/modpack/",
-    bioma: "floresta",
-    selo: "Mods",
-    popularidade: 60,
-    adicionado: "2026-12-08"
-  },
-  {
-    id: "nether",
-    capa: "assets/capas/nether.jpg",
-    capaLarga: "assets/capas/nether-larga.jpg",
-    nome: "Nether",
-    titulo: "Desafio do Nether",
-    descricao: "Um mundo pronto para começar direto no Nether. Sobreviva se puder.",
-    pasta: "games/nether/",
-    bioma: "nether",
-    selo: "Desafio",
-    popularidade: 55,
-    adicionado: "2026-12-05"
   }
 ];

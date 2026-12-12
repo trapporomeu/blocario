@@ -71,8 +71,9 @@
 
   function render() {
     const termo = $("#busca").value.trim().toLowerCase();
-    const lista = ordenar(jogos, $("#ordem").value).filter((j) =>
-      !termo || [j.nome, j.titulo, j.descricao, j.selo].join(" ").toLowerCase().includes(termo));
+    const tipo = $("#tipo").value;
+    const lista = ordenar(jogos, $("#ordem").value).filter((j) => (!tipo || (j.tipo || j.selo) === tipo) &&
+      (!termo || [j.nome, j.titulo, j.descricao, j.selo].join(" ").toLowerCase().includes(termo)));
 
     grade.innerHTML = "";
     for (const j of lista) {
@@ -147,6 +148,13 @@
   });
 
   $("#busca").addEventListener("input", render);
+  // tipos (Classic, Beta, Cliente…) tirados do "selo" de cada jogo
+  const tipos = {};
+  for (const j of jogos) { const t = j.tipo || j.selo; if (t) tipos[t] = (tipos[t] || 0) + 1; }
+  for (const [t, n] of Object.entries(tipos).sort((a, b) => b[1] - a[1])) $("#tipo").add(new Option(`${t} (${n})`, t));
+  $("#tipo").value = ler("tipo", "");
+  if ($("#tipo").selectedIndex < 0) $("#tipo").value = "";
+  $("#tipo").addEventListener("change", () => { guardar("tipo", $("#tipo").value); render(); });
   $("#ordem").value = ler("ordem", "popular");
   $("#ordem").addEventListener("change", () => { guardar("ordem", $("#ordem").value); render(); });
   $("#lancar").addEventListener("click", () => lancar(selecionado));

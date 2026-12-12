@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "node dev-server.mjs",
-    "db:schema": "node scripts/aplicar-schema.mjs"
+    "db:schema": "node scripts/aplicar-schema.mjs",
+    "lista": "node scripts/gerar-lista.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0"
