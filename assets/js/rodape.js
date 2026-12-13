@@ -32,7 +32,7 @@
     <div class="rodape-base">
       <span>© ${ano} Blocário. Todos os direitos reservados.</span>
       <span>Não é afiliado à Mojang ou à Microsoft.</span>
-      <span>Criado por <a href="https://github.com/trapporomeu" target="_blank" rel="noopener" translate="no">Romeu Carvalho</a></span>
+      <span>Criado por <a href="https://trapporomeu.github.io" target="_blank" rel="noopener" translate="no">Romeu Carvalho</a></span>
     </div>`;
   rodape.classList.add("rodape-novo");
   const sel = rodape.querySelector(".rodape-idioma select");
