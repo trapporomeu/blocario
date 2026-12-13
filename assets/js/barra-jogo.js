@@ -199,8 +199,13 @@
     timerAviso = setTimeout(() => (caixaAviso.hidden = true), 4000);
   }
 
+  function soltarFoco() {
+    const f = document.activeElement;
+    if (f && f !== document.body && raiz.contains(f)) f.blur();
+  }
   function abrir(qual) {
     aberto = aberto === qual ? null : qual;
+    if (!aberto) soltarFoco();
     if (aberto !== "mensagens") conversa = null;
     raiz.querySelectorAll("[data-painel]").forEach((b) => b.setAttribute("aria-expanded", String(b.dataset.painel === aberto)));
     raiz.classList.toggle("bj-ativa", !!aberto);
@@ -513,7 +518,15 @@
   }
   document.addEventListener("pointerlockchange", verTela);
   // clicou no jogo (fora da barra): fecha o painel aberto
-  document.addEventListener("pointerdown", (e) => { if (aberto && !raiz.contains(e.target)) abrir(aberto); }, true);
+  // e devolve o foco para o jogo: um botão da barra com foco "engolia" o teclado e deixava
+  // a barra aberta por cima do jogo (no celular o toque ficava preso nela)
+  const tocouNoJogo = (e) => {
+    if (raiz.contains(e.target)) return;
+    if (aberto) abrir(aberto);
+    soltarFoco();
+  };
+  document.addEventListener("pointerdown", tocouNoJogo, true);
+  document.addEventListener("touchstart", tocouNoJogo, { capture: true, passive: true });
   // com um painel aberto (digitando login, conversando) a barra não some
   setInterval(() => {
     // alguns jogos trocam a página inteira quando terminam de carregar: a barra volta

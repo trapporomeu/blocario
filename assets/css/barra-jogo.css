@@ -14,6 +14,9 @@
   user-select: none;
 }
 .bj.bj-escondida { display: none; }
+/* só os botões, o painel e o aviso recebem toque/clique: os espaços entre eles deixam passar para o jogo */
+.bj, .bj-barra { pointer-events: none; }
+.bj-botao, .bj-painel, .bj-aviso { pointer-events: auto; }
 /* modo simples (jogos fora o 26.3): só o botão da conta, meio apagado; o resto aparece ao passar o mouse */
 .bj-simples:not(:hover):not(.bj-ativa):not(:focus-within) .bj-barra > :not(:first-child) { display: none; }
 .bj-simples:not(:hover):not(.bj-ativa):not(:focus-within) .bj-barra { opacity: .6; }

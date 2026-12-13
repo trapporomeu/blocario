@@ -114,9 +114,9 @@
       w.__blocarioModo = "simples";
       const css = d.createElement("link");
       css.rel = "stylesheet";
-      css.href = new URL("../assets/css/barra-jogo.css?v=4", location.href).href;
+      css.href = new URL("../assets/css/barra-jogo.css?v=5", location.href).href;
       const js = d.createElement("script");
-      js.src = new URL("../assets/js/barra-jogo.js?v=7", location.href).href;
+      js.src = new URL("../assets/js/barra-jogo.js?v=8", location.href).href;
       d.head.append(css, js);
     } catch (e) { /* jogo de outro endereço: sem barra */ }
   }
