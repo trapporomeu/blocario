@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Créditos · Blocário</title>
+  <meta name="description" content="As pessoas e os projetos que tornam possível jogar Minecraft no navegador pelo Blocário.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/pixel-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/play.css?v=13">
+  <link rel="stylesheet" href="../assets/css/servidores.css?v=3">
+  <script>
+    (function () {
+      var t = "escuro";
+      try { t = localStorage.getItem("blocario.tema") || "escuro"; } catch (e) {}
+      var r = t === "sistema" ? (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro") : t;
+      document.documentElement.dataset.tema = r;
+      document.documentElement.dataset.temaEscolhido = t;
+    })();
+  </script>
+  <script src="../assets/js/traducoes.js?v=2"></script>
+  <script src="../assets/js/idioma.js?v=2"></script>
+</head>
+<body>
+  <script src="../assets/js/icones.js?v=9"></script>
+
+  <header class="topo">
+    <div class="topo-barra">
+      <button type="button" class="botao-icone so-celular" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular">
+        <svg class="i abrir"><use href="#i-menu"/></svg>
+        <svg class="i fechar"><use href="#i-x"/></svg>
+      </button>
+      <a class="marca" href="../" aria-label="Blocário, página inicial">
+        <img class="marca-logo" src="../assets/logo.png" alt="Blocário" width="153" height="24">
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="../">Início</a>
+        <a href="../play/">Jogar</a>
+        <a href="../skins/">Skins</a>
+        <a href="../servidores/">Servidores</a>
+        <a href="../mundos/">Mundos</a>
+        <a href="../noticias/">Notícias</a>
+      </nav>
+      <div class="acoes">
+        <button type="button" class="botao-icone so-largo" id="tema" aria-label="Mudar tema">
+          <svg class="i tema-claro"><use href="#i-sun"/></svg>
+          <svg class="i tema-escuro"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-laranja so-largo" href="../play/">Jogar agora</a>
+        <div class="conta-area" data-conta-area></div>
+      </div>
+    </div>
+
+    <div class="menu-celular" id="menu-celular" hidden>
+      <a class="btn btn-laranja btn-cheio" href="../play/">
+        <svg class="i"><use href="#i-play-filled"/></svg> Jogar agora
+      </a>
+      <a class="item" href="../">
+        <span class="item-icone"><svg class="i"><use href="#i-home"/></svg></span>
+        <span><b>Início</b><small>Página inicial do Blocário</small></span>
+      </a>
+      <a class="item" href="../play/">
+        <span class="item-icone"><svg class="i"><use href="#i-play"/></svg></span>
+        <span><b>Jogar</b><small>Todos os jogos, direto no navegador</small></span>
+      </a>
+      <a class="item" href="../skins/">
+        <span class="item-icone"><svg class="i"><use href="#i-shirt"/></svg></span>
+        <span><b>Skins</b><small>Veja em 3D e baixe o PNG</small></span>
+      </a>
+      <a class="item" href="../servidores/">
+        <span class="item-icone"><svg class="i"><use href="#i-server"/></svg></span>
+        <span><b>Servidores</b><small>Jogue com outras pessoas</small></span>
+      </a>
+      <a class="item" href="../mundos/">
+        <span class="item-icone"><svg class="i"><use href="#i-world"/></svg></span>
+        <span><b>Mundos</b><small>Mundos compartilhados ao vivo</small></span>
+      </a>
+      <a class="item" href="../noticias/">
+        <span class="item-icone"><svg class="i"><use href="#i-news"/></svg></span>
+        <span><b>Notícias</b><small>O que há de novo no Blocário</small></span>
+      </a>
+      <div class="menu-rodape">
+        <span>Tema</span>
+        <div class="segmento" role="radiogroup" aria-label="Tema">
+          <button type="button" role="radio" data-tema="claro" aria-label="Claro"><svg class="i"><use href="#i-sun"/></svg></button>
+          <button type="button" role="radio" data-tema="escuro" aria-label="Escuro"><svg class="i"><use href="#i-moon"/></svg></button>
+          <button type="button" role="radio" data-tema="sistema" aria-label="Igual ao sistema"><svg class="i"><use href="#i-desktop"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+    <main class="pagina texto-longo">
+    <section class="pagina-topo">
+      <div>
+        <h1>Créditos</h1>
+        <p>O Blocário só existe por causa do trabalho de muita gente. Obrigado!</p>
+      </div>
+    </section>
+
+    <h2>O jogo</h2>
+    <ul>
+      <li><b>Minecraft</b>: criado por Markus Persson e desenvolvido pela Mojang Studios. Se você gosta do jogo, compre o original.</li>
+      <li><b>Músicas e sons</b>: Daniel Rosenfeld (C418).</li>
+      <li><b>Pinturas do jogo</b>: Kristoffer Zetterstrand.</li>
+    </ul>
+
+    <h2>Eaglercraft</h2>
+    <ul>
+      <li><b>Eaglercraft</b> (as versões 1.5.2 e 1.8.8 que rodam no navegador): lax1dude, com ayunami2000.</li>
+      <li><b>Porte da 1.12.2</b>: PeytonPlayz585.</li>
+      <li><b>Clientes, versões antigas e as outras versões da lista</b>: feitos por pessoas da comunidade do Eaglercraft. O crédito de cada uma é de quem a fez.</li>
+    </ul>
+
+    <h2>Tecnologias</h2>
+    <ul>
+      <li><b>TeaVM</b>, que transforma o código Java em JavaScript e WebAssembly: Alexey Andreev.</li>
+      <li><b>LWJGL</b>, a base de gráficos e som do Minecraft Java: a equipe do LWJGL.</li>
+      <li><b>Ícones do site</b>: <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a> (licença MIT).</li>
+      <li><b>Fontes</b>: Satoshi (Indian Type Foundry) e uma fonte pixelada nos títulos.</li>
+    </ul>
+
+    <h2>Blocário</h2>
+    <p>Site, skins e servidor feitos por <a href="https://trapporomeu.github.io" target="_blank" rel="noopener" translate="no">Romeu Carvalho</a>. O código está no <a href="https://github.com/trapporomeu/blocario" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p>O Blocário não é afiliado à Mojang nem à Microsoft. Minecraft é marca da Mojang Synergies AB.</p>
+  </main>
+
+  <footer class="rodape">Blocário não é afiliado à Mojang ou à Microsoft. · <a href="../privacidade.html">Privacidade</a> · Criado por <a href="https://trapporomeu.github.io" target="_blank" rel="noopener">Romeu Carvalho</a></footer>
+
+  <script src="../assets/js/anuncios-config.js?v=5"></script>
+  <script src="../assets/js/anuncios.js?v=5"></script>
+  <script src="../assets/js/conta.js?v=8"></script>
+  <script src="../assets/js/topo.js?v=1"></script>
+  <script src="../assets/js/rodape.js?v=3"></script>
+</body>
+</html>

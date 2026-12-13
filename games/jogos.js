@@ -34,7 +34,7 @@
 window.BLOCARIO_JOGOS = [
   {
     id: "26-3",
-    nome: "26.3",
+    nome: "Eaglercraft 26.3",
     titulo: "Eaglercraft 26.3",
     descricao: "Uma versão recente no navegador, com blocos, mobs e biomas novos em cima dos clássicos.",
     pasta: "games/26.3/",

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Termos de uso · Blocário</title>
+  <meta name="description" content="As regras para usar o Blocário: contas, servidores e mundos divulgados, conteúdo e responsabilidade.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/pixel-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/play.css?v=13">
+  <link rel="stylesheet" href="../assets/css/servidores.css?v=3">
+  <script>
+    (function () {
+      var t = "escuro";
+      try { t = localStorage.getItem("blocario.tema") || "escuro"; } catch (e) {}
+      var r = t === "sistema" ? (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro") : t;
+      document.documentElement.dataset.tema = r;
+      document.documentElement.dataset.temaEscolhido = t;
+    })();
+  </script>
+  <script src="../assets/js/traducoes.js?v=2"></script>
+  <script src="../assets/js/idioma.js?v=2"></script>
+</head>
+<body>
+  <script src="../assets/js/icones.js?v=9"></script>
+
+  <header class="topo">
+    <div class="topo-barra">
+      <button type="button" class="botao-icone so-celular" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular">
+        <svg class="i abrir"><use href="#i-menu"/></svg>
+        <svg class="i fechar"><use href="#i-x"/></svg>
+      </button>
+      <a class="marca" href="../" aria-label="Blocário, página inicial">
+        <img class="marca-logo" src="../assets/logo.png" alt="Blocário" width="153" height="24">
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="../">Início</a>
+        <a href="../play/">Jogar</a>
+        <a href="../skins/">Skins</a>
+        <a href="../servidores/">Servidores</a>
+        <a href="../mundos/">Mundos</a>
+        <a href="../noticias/">Notícias</a>
+      </nav>
+      <div class="acoes">
+        <button type="button" class="botao-icone so-largo" id="tema" aria-label="Mudar tema">
+          <svg class="i tema-claro"><use href="#i-sun"/></svg>
+          <svg class="i tema-escuro"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-laranja so-largo" href="../play/">Jogar agora</a>
+        <div class="conta-area" data-conta-area></div>
+      </div>
+    </div>
+
+    <div class="menu-celular" id="menu-celular" hidden>
+      <a class="btn btn-laranja btn-cheio" href="../play/">
+        <svg class="i"><use href="#i-play-filled"/></svg> Jogar agora
+      </a>
+      <a class="item" href="../">
+        <span class="item-icone"><svg class="i"><use href="#i-home"/></svg></span>
+        <span><b>Início</b><small>Página inicial do Blocário</small></span>
+      </a>
+      <a class="item" href="../play/">
+        <span class="item-icone"><svg class="i"><use href="#i-play"/></svg></span>
+        <span><b>Jogar</b><small>Todos os jogos, direto no navegador</small></span>
+      </a>
+      <a class="item" href="../skins/">
+        <span class="item-icone"><svg class="i"><use href="#i-shirt"/></svg></span>
+        <span><b>Skins</b><small>Veja em 3D e baixe o PNG</small></span>
+      </a>
+      <a class="item" href="../servidores/">
+        <span class="item-icone"><svg class="i"><use href="#i-server"/></svg></span>
+        <span><b>Servidores</b><small>Jogue com outras pessoas</small></span>
+      </a>
+      <a class="item" href="../mundos/">
+        <span class="item-icone"><svg class="i"><use href="#i-world"/></svg></span>
+        <span><b>Mundos</b><small>Mundos compartilhados ao vivo</small></span>
+      </a>
+      <a class="item" href="../noticias/">
+        <span class="item-icone"><svg class="i"><use href="#i-news"/></svg></span>
+        <span><b>Notícias</b><small>O que há de novo no Blocário</small></span>
+      </a>
+      <div class="menu-rodape">
+        <span>Tema</span>
+        <div class="segmento" role="radiogroup" aria-label="Tema">
+          <button type="button" role="radio" data-tema="claro" aria-label="Claro"><svg class="i"><use href="#i-sun"/></svg></button>
+          <button type="button" role="radio" data-tema="escuro" aria-label="Escuro"><svg class="i"><use href="#i-moon"/></svg></button>
+          <button type="button" role="radio" data-tema="sistema" aria-label="Igual ao sistema"><svg class="i"><use href="#i-desktop"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+    <main class="pagina texto-longo">
+    <section class="pagina-topo">
+      <div>
+        <h1>Termos de uso</h1>
+        <p>Última atualização: 13/12/2026.</p>
+      </div>
+    </section>
+
+    <p>Ao usar o Blocário você concorda com estas regras. Elas são simples, mas valem para todo mundo.</p>
+
+    <h2>O que é o Blocário</h2>
+    <p>O Blocário reúne versões do Minecraft feitas pela comunidade (como o Eaglercraft) para jogar no navegador, de graça. Ele não é afiliado à Mojang nem à Microsoft, e não vende nada dentro dos jogos.</p>
+
+    <h2>Sua conta</h2>
+    <ul>
+      <li>Escolha um nome de jogador que não ofenda ninguém e não se passe por outra pessoa.</li>
+      <li>Você cuida da sua senha. Se achar que alguém entrou na sua conta, troque a senha ou fale com a gente.</li>
+      <li>Menores de idade devem usar o site com o conhecimento dos pais ou responsáveis.</li>
+    </ul>
+
+    <h2>Servidores, mundos e mensagens</h2>
+    <ul>
+      <li>Só divulgue servidores e mundos que são seus ou que você tem permissão para divulgar.</li>
+      <li>É proibido divulgar conteúdo impróprio, golpes, links perigosos ou ofensas, e usar as mensagens para assediar alguém.</li>
+      <li>Podemos apagar anúncios e contas que quebrem estas regras, sem aviso.</li>
+      <li>Os servidores e mundos da lista são de outras pessoas: o Blocário não controla o que acontece dentro deles.</li>
+    </ul>
+
+    <h2>Os jogos</h2>
+    <p>Os jogos são oferecidos como estão, sem garantia de que vão funcionar em todo aparelho ou de que os mundos nunca vão se perder. Faça backup dos mundos que importam para você.</p>
+
+    <h2>Conteúdo de terceiros</h2>
+    <p>Se você é dono de algum conteúdo publicado aqui e quer que ele seja retirado, entre em contato pelo e-mail da página de <a href="../privacidade.html#contato">privacidade</a> dizendo qual é o conteúdo e por que ele é seu. Respondemos o quanto antes.</p>
+
+    <h2>Mudanças</h2>
+    <p>Estes termos podem mudar. Quando isso acontecer, a data lá em cima muda junto. Seus dados são tratados como está na <a href="../privacidade.html">política de privacidade</a>.</p>
+  </main>
+
+  <footer class="rodape">Blocário não é afiliado à Mojang ou à Microsoft. · <a href="../privacidade.html">Privacidade</a> · Criado por <a href="https://trapporomeu.github.io" target="_blank" rel="noopener">Romeu Carvalho</a></footer>
+
+  <script src="../assets/js/anuncios-config.js?v=5"></script>
+  <script src="../assets/js/anuncios.js?v=5"></script>
+  <script src="../assets/js/conta.js?v=8"></script>
+  <script src="../assets/js/topo.js?v=1"></script>
+  <script src="../assets/js/rodape.js?v=3"></script>
+</body>
+</html>

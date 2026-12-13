@@ -9,6 +9,42 @@
 // Pode usar links: <a href="../servidores/">Servidores</a>
 window.BLOCARIO_NOTICIAS = [
   {
+    data: "2026-12-13",
+    titulo: "Mundos compartilhados, downloads e nomes organizados",
+    selo: "Novo",
+    texto: [
+      "Abriu o seu mundo para os amigos no jogo? Agora dá para divulgar na página <a href=\"../mundos/\">Mundos</a>: quem quiser entrar pega o código e joga junto, direto do navegador."
+    ],
+    itens: [
+      "Página <a href=\"../downloads/\">Downloads</a>: baixe qualquer versão e jogue sem internet.",
+      "Página <a href=\"../guia/\">Como jogar</a>: um guia para a primeira noite e para resolver problemas.",
+      "Os nomes dos jogos ficaram organizados, sempre no mesmo padrão: Eaglercraft 1.12.2 (WASM-GC), Eaglercraft Classic 0.30 (JS)...",
+      "Novas páginas de Créditos e Termos de uso, no rodapé."
+    ],
+    en: {
+      titulo: "Shared worlds, downloads and tidy game names",
+      selo: "New",
+      texto: ["Opened your world to friends in the game? Now you can share it on the <a href=\"../mundos/\">Worlds</a> page: anyone who wants to join grabs the code and plays along, right from the browser."],
+      itens: [
+        "<a href=\"../downloads/\">Downloads</a> page: download any version and play offline.",
+        "<a href=\"../guia/\">How to play</a> page: a guide for your first night and for fixing problems.",
+        "Game names are now tidy and follow one pattern: Eaglercraft 1.12.2 (WASM-GC), Eaglercraft Classic 0.30 (JS)...",
+        "New Credits and Terms of use pages, in the footer."
+      ]
+    },
+    es: {
+      titulo: "Mundos compartidos, descargas y nombres ordenados",
+      selo: "Nuevo",
+      texto: ["¿Abriste tu mundo para tus amigos en el juego? Ahora puedes anunciarlo en la página <a href=\"../mundos/\">Mundos</a>: quien quiera entrar toma el código y juega contigo, directo desde el navegador."],
+      itens: [
+        "Página <a href=\"../downloads/\">Descargas</a>: descarga cualquier versión y juega sin internet.",
+        "Página <a href=\"../guia/\">Cómo jugar</a>: una guía para la primera noche y para resolver problemas.",
+        "Los nombres de los juegos quedaron ordenados, siempre con el mismo formato: Eaglercraft 1.12.2 (WASM-GC), Eaglercraft Classic 0.30 (JS)...",
+        "Nuevas páginas de Créditos y Términos de uso, en el pie de página."
+      ]
+    }
+  },
+  {
     data: "2026-12-12",
     titulo: "Rodapé novo e o site em três idiomas",
     selo: "Novo",

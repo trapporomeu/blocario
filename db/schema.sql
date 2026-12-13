@@ -115,3 +115,18 @@ create index if not exists votos_servidor_dia on votos_servidor (dia);
 
 alter table partidas add column if not exists visto_em timestamptz;   -- último sinal de vida
 create index if not exists partidas_visto on partidas (visto_em);
+
+-- v4: mundos compartilhados (também criados sozinhos por api/_lib/migracoes.js)
+create table if not exists mundos (
+  id          serial primary key,
+  nome        text not null,
+  versao      text not null,
+  modo        text not null,
+  codigo      text not null,
+  servidor    text not null default '',
+  descricao   text not null default '',
+  dono_id     integer not null references usuarios(id) on delete cascade,
+  criado_em   timestamptz not null default now(),
+  expira_em   timestamptz not null
+);
+create index if not exists mundos_expira on mundos (expira_em);

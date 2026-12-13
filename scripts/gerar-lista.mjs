@@ -1,8 +1,11 @@
 // Gera games/lista.js a partir dos arquivos .html em games/lista/.
-// O nome de cada arquivo vira o nome do jogo.
+// O nome de cada arquivo vira o nome do jogo, organizado por scripts/nome-do-jogo.mjs
+// (eaglercraft_26.3.html -> "Eaglercraft 26.3"). O id continua vindo do nome do arquivo,
+// para não perder backups, estatísticas e links antigos.
 // Uso: coloque (ou tire) arquivos em games/lista/ e rode:  npm run lista
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { nomeDoJogo } from "./nome-do-jogo.mjs";
 
 const PASTA = "games/lista";
 const hoje = new Date().toISOString().slice(0, 10);
@@ -62,7 +65,7 @@ const slug = (n) => "l-" + n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCas
 const jogos = readdirSync(PASTA)
   .filter((f) => f.toLowerCase().endsWith(".html"))
   .map((arquivo) => {
-    const nome = limpar(arquivo);
+    const nome = nomeDoJogo(arquivo);
     const g = GRUPOS.find((x) => x.teste.test(arquivo));
     const versao = (nome.match(/\d+\.\d+(?:\.\d+)?/) || [])[0];
     const tec = /wasm/i.test(arquivo) ? " Versão WASM: mais rápida em navegadores recentes."
@@ -72,13 +75,17 @@ const jogos = readdirSync(PASTA)
     const mb = Math.round(statSync(join(PASTA, arquivo)).size / 1048576);
     const banco = bancoDosMundos(arquivo);
     return {
-      id: slug(nome), nome, titulo: nome, descricao: desc + (mb ? ` (${mb} MB)` : ""),
+      id: slug(limpar(arquivo)), nome, titulo: nome, descricao: desc + (mb ? ` (${mb} MB)` : ""),
       pasta: "games/lista/", arquivo: encodeURIComponent(arquivo),
       bioma: g.bioma, selo: g.selo, popularidade: pop, adicionado: hoje,
       ...(banco ? { nuvem: { bancos: banco } } : {})
     };
   })
   .sort((a, b) => a.nome.localeCompare(b.nome, "pt", { numeric: true }));
+
+// nomes repetidos ganham um número no fim
+const nomesVistos = {};
+for (const j of jogos) { nomesVistos[j.nome] = (nomesVistos[j.nome] || 0) + 1; if (nomesVistos[j.nome] > 1) j.nome = j.titulo = j.nome + " " + nomesVistos[j.nome]; }
 
 // ids repetidos ganham um número no fim
 const vistos = {};

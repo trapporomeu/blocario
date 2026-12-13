@@ -1,4 +1,4 @@
-// Tabelas e colunas novas (v3: servidores e "jogando agora").
+// Tabelas e colunas novas (v3: servidores e "jogando agora"; v4: mundos compartilhados).
 // Estão também em db/schema.sql, mas são criadas aqui sozinhas na primeira vez que a
 // API precisa delas: assim ninguém precisa rodar o  npm run db:schema  de novo no Neon.
 import { q } from "./db.js";
@@ -22,7 +22,21 @@ const COMANDOS = [
    )`,
   `create index if not exists votos_servidor_dia on votos_servidor (dia)`,
   `alter table partidas add column if not exists visto_em timestamptz`,
-  `create index if not exists partidas_visto on partidas (visto_em)`
+  `create index if not exists partidas_visto on partidas (visto_em)`,
+  // v4: mundos compartilhados (Shared World), que somem sozinhos depois de algumas horas
+  `create table if not exists mundos (
+     id          serial primary key,
+     nome        text not null,
+     versao      text not null,
+     modo        text not null,
+     codigo      text not null,
+     servidor    text not null default '',
+     descricao   text not null default '',
+     dono_id     integer not null references usuarios(id) on delete cascade,
+     criado_em   timestamptz not null default now(),
+     expira_em   timestamptz not null
+   )`,
+  `create index if not exists mundos_expira on mundos (expira_em)`
 ];
 
 let pronto = null;

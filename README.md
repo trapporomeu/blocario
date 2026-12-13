@@ -28,6 +28,13 @@ assets/js/rodape.js        → o rodapé de todas as páginas (colunas e escolha
 assets/js/idioma.js        → troca o idioma do site (português, inglês, espanhol)
 assets/js/traducoes.js     → AS TRADUÇÕES: texto em português → [inglês, espanhol]; acrescente aqui os textos novos
 noticias/index.html        → página Notícias
+mundos/index.html          → página Mundos (mundos compartilhados ao vivo; api/mundos.js, cada anúncio dura 6 h)
+assets/js/mundos.js        → lógica dessa página
+downloads/index.html       → página Downloads (baixar os jogos para jogar sem internet; assets/js/downloads.js)
+guia/index.html            → página Como jogar
+creditos/index.html        → página Créditos
+termos/index.html          → página Termos de uso
+scripts/nome-do-jogo.mjs   → organiza o nome dos jogos a partir do nome do arquivo
 api/                     → funções do servidor (Vercel): conta, google, amigos, mensagens, saves, stats, servidores
 api/_lib/migracoes.js    → cria sozinho as tabelas novas (servidores, votos, "jogando agora")
 db/schema.sql            → tabelas do banco
@@ -66,6 +73,12 @@ Nunca coloque a `DATABASE_URL` dentro de arquivos que vão para o GitHub.
 | partidas    | estatísticas: quem jogou o quê e por quanto tempo |
 
 ## Adicionar um jogo
+Jeito rápido: coloque o arquivo `.html` em `games/lista/` e rode `npm run lista`.
+O nome que aparece no site é montado a partir do nome do arquivo, sempre no mesmo padrão
+(`eaglercraft_26.3.html` → "Eaglercraft 26.3", `Classic 0.30-JS.html` → "Eaglercraft Classic 0.30 (JS)").
+Se a regra errar algum, corrija em `CASOS_ESPECIAIS` no começo de `scripts/nome-do-jogo.mjs`.
+
+Jeito com página própria:
 1. Copie o HTML do jogo para `games/<nome>/index.html`.
 2. Adicione um item em `games/jogos.js` com `pasta: "games/<nome>/"`.
 3. Capas: `assets/capas/<nome>.jpg` (veja `assets/capas/LEIA-ME.txt`).
