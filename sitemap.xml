@@ -5,6 +5,8 @@
   <url><loc>https://coal-launcher.vercel.app/installations</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://coal-launcher.vercel.app/discover</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://coal-launcher.vercel.app/about</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://coal-launcher.vercel.app/terms</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://coal-launcher.vercel.app/privacy</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://coal-launcher.vercel.app/skins</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://coal-launcher.vercel.app/worlds</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

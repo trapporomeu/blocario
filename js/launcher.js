@@ -134,7 +134,7 @@ $(".main").insertAdjacentHTML("afterbegin", `
   </header>`);
 /* credit at the end of every page (not over the game) */
 if (document.body.dataset.page !== "play")
-  $(".main").insertAdjacentHTML("beforeend", `<p class="createdby">Created by <a href="https://trapporomeu.github.io" target="_blank" rel="noopener">Romeu Carvalho</a></p>`);
+  $(".main").insertAdjacentHTML("beforeend", `<p class="createdby">Created by <a href="https://trapporomeu.github.io" target="_blank" rel="noopener">Romeu Carvalho</a> · <a href="terms">Terms</a> · <a href="privacy">Privacy</a></p>`);
 document.body.insertAdjacentHTML("beforeend", `
   <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
     <div class="bar"><strong id="pTitle"></strong><a class="btn play" id="pNew" target="_blank" rel="noopener">Open in new tab</a><button class="btn ghost" type="button" id="pFull">Fullscreen</button><button class="btn ghost" type="button" id="pReport" data-report="">Report a problem</button><button class="btn ghost" type="button" id="pClose">Close</button></div>
