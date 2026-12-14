@@ -21,7 +21,7 @@
   <div class="main">
     <section class="page" style="max-width:none;display:flex;flex-direction:column;gap:12px;padding-top:20px;min-height:0">
       <div class="acts">
-        <a class="back" href="versions.html" style="margin:0"><i></i>ALL VERSIONS</a>
+        <a class="back" href="versions" style="margin:0"><i></i>ALL VERSIONS</a>
       </div>
       <div id="gWrap" style="position:relative;flex:1;min-height:60vh;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000"></div>
       <!-- control bar under the game: which client, who you're playing as, and the game's buttons -->
@@ -30,7 +30,7 @@
           <span class="gb-ico"><img id="gIco" alt="" hidden></span>
           <span class="gb-txt"><strong id="gTitle"></strong><small id="gSub"></small></span>
         </div>
-        <a class="gb-me" id="gMe" href="skins.html" title="Change your name and skin">
+        <a class="gb-me" id="gMe" href="skins" title="Change your name and skin">
           <canvas id="gHead" width="8" height="8" aria-hidden="true"></canvas>
           <span><small id="gMeSub">Playing as</small><b id="gMeName"></b></span>
         </a>
@@ -39,10 +39,10 @@
           <button class="gb-btn" type="button" id="gKeys" aria-haspopup="true" aria-expanded="false" title="Your key binds"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5M7.5 14h9"/></svg><span>Controls</span></button>
           <button class="gb-btn" type="button" id="gReload" title="Restart the game"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.35-5.65M20 4v5h-5"/></svg><span>Reload</span></button>
           <button class="gb-btn gb-only" type="button" id="gMore" aria-haspopup="true" aria-expanded="false" aria-label="More options" title="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
-          <a class="gb-btn gb-quit" id="gQuit" href="versions.html" title="Leave the game"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Leave game</span></a>
+          <a class="gb-btn gb-quit" id="gQuit" href="versions" title="Leave the game"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Leave game</span></a>
         </div>
         <div class="gb-pop" id="gKeysPop" hidden>
-          <div class="gb-pophead"><strong>Controls</strong><a href="settings.html#game">Change keys</a></div>
+          <div class="gb-pophead"><strong>Controls</strong><a href="settings#game">Change keys</a></div>
           <div class="gb-keys" id="gKeyList"></div>
           <p class="gb-note">Your key binds from the launcher's Game settings. Click the game to give it the keyboard.</p>
         </div>
@@ -69,7 +69,7 @@ const hit = findBuild(location.hash.slice(1));
 const wrap = $("#gWrap");
 if (!hit){
   $("#gTitle").textContent = "Version not found";
-  wrap.innerHTML = '<div class="panel" style="margin:20px">That version isn\'t in the launcher. <a href="versions.html" style="text-decoration:underline">Pick one from the list</a>.</div>';
+  wrap.innerHTML = '<div class="panel" style="margin:20px">That version isn\'t in the launcher. <a href="versions" style="text-decoration:underline">Pick one from the list</a>.</div>';
   $("#gBar").hidden = true;
 } else {
   const {v, b} = hit;
@@ -81,7 +81,7 @@ if (!hit){
   if (v.icon || v.image){ $("#gIco").src = v.icon || v.image; $("#gIco").hidden = false; }
   $("#gReport").dataset.report = v.id;
   setBg(v.scene, true); setStatus(v, b);
-  /* play.html?join=wss://...#version passes the server on to the game, which connects when it starts */
+  /* play?join=wss://...#version passes the server on to the game, which connects when it starts */
   const join = new URLSearchParams(location.search).get("join");
   const src = b.local && join && /^wss?:\/\//i.test(join) ? b.local + "?joinServer=" + encodeURIComponent(join) : b.local;
   if (b.isolated){
@@ -93,7 +93,7 @@ if (!hit){
     /* CoalLauncher loading screen while the game downloads and starts (js/gameload.js) */
     L_countPlay(v, b);
     const frame = L_mountGame(wrap, {name: v.name, sub: L.bName(b), src});
-    $("#gNew").href = "launch.html" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, b);
+    $("#gNew").href = "launch" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, b);
     /* Keep keyboard focus in the game. The game blocks the browser's normal "click to focus",
        so a click on it could leave keys going to this page while the mouse still worked. */
     const focusGame = () => { try { frame.contentWindow.focus(); } catch (e) { frame.focus(); } };
@@ -108,7 +108,7 @@ if (!hit){
     addEventListener("focus", () => setTimeout(focusGame, 0));
     document.addEventListener("fullscreenchange", () => setTimeout(focusGame, 0));
   } else if (!b.play){
-    wrap.innerHTML = `<div class="panel" style="margin:20px"><h2>Coming soon</h2><p>${esc(v.name)}'s game files haven't been added to the launcher yet. Check back soon.</p><p style="margin-top:14px"><a class="btn ghost sm" href="versions.html">Pick another version</a></p></div>`;
+    wrap.innerHTML = `<div class="panel" style="margin:20px"><h2>Coming soon</h2><p>${esc(v.name)}'s game files haven't been added to the launcher yet. Check back soon.</p><p style="margin-top:14px"><a class="btn ghost sm" href="versions">Pick another version</a></p></div>`;
     gameOff(); $("#gNew").hidden = true;
   } else {
     wrap.innerHTML = `<div class="panel" style="margin:20px"><h2>Not installed here yet</h2><p>This build's game files haven't been added to the launcher, so it plays on eaglercraft.com for now.</p><p style="margin-top:14px"><a class="btn play sm" href="${esc(b.play)}" target="_blank" rel="noopener">${ICON.play}Play on eaglercraft.com</a></p></div>`;

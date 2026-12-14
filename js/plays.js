@@ -1,7 +1,7 @@
 /* Play counter (api/stats.js): tells our server when a game starts, then "still playing" every minute while the
-   game page is open, and how long it was played when the page closes. The Stats page (stats.html) shows the counts,
+   game page is open, and how long it was played when the page closes. The Stats page (stats) shows the counts,
    and friends see which game you're in (js/friends.js). Signed out, the play still counts, without a name.
-   L_countPlay(v, b) is called by play.html and launch.html. A reload of the same game in the same tab doesn't count again. */
+   L_countPlay(v, b) is called by play and launch. A reload of the same game in the same tab doesn't count again. */
 (function () {
   if (window.L_countPlay) return;
   const send = (body, keep) => fetch("/api/stats", {method: "POST", credentials: "same-origin", keepalive: !!keep,

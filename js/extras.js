@@ -77,20 +77,20 @@ function loadData(){
   return loading;
 }
 const PAGES = [
-  {t: "Home", s: "Play Now, pinned and recently played", h: "index.html", k: "start main"},
-  {t: "All versions", s: "Every version and client", h: "versions.html", k: "clients list"},
-  {t: "Installations", s: "Install more versions and clients", h: "installations.html", k: "install add older versions catalog"},
-  {t: "Mods", s: "Discover · Hylex and Eaglerinth", h: "discover.html#mods", k: "discover addons"},
-  {t: "Texture packs", s: "Discover · resource packs from Modrinth", h: "discover.html#texture-packs", k: "discover resource packs textures"},
-  {t: "Servers", s: "Community servers: vote and add yours", h: "servers.html", k: "multiplayer join vote add server"},
-  {t: "More servers", s: "Discover · top Eaglercraft servers", h: "discover.html#servers", k: "discover multiplayer join topeaglerservers"},
-  {t: "Open worlds", s: "Join worlds other players opened to LAN", h: "open-worlds.html", k: "lan shared world relay join friends multiplayer"},
-  {t: "Friends", s: "Friends, online status and messages", h: "friends.html", k: "friends messages chat online"},
-  {t: "Settings", s: "Profile, player name, theme, background, Performance mode", h: "settings.html#profile", k: "options profile name avatar picture theme oled background performance lite sign in google account email password"},
-  {t: "Skins", s: "Pick one skin for every client", h: "skins.html", k: "skin profile character steve alex upload cape"},
-  {t: "World backups", s: "Back up singleplayer worlds to your account", h: "worlds.html", k: "worlds world backup restore save saves singleplayer cloud drive export import"},
-  {t: "Play stats", s: "Which clients get played most", h: "stats.html", k: "statistics popular counter"},
-  {t: "About and help", s: "Blank screens, offline play, where worlds are saved", h: "about.html", k: "help faq wasm js offline worlds"},
+  {t: "Home", s: "Play Now, pinned and recently played", h: "./", k: "start main"},
+  {t: "All versions", s: "Every version and client", h: "versions", k: "clients list"},
+  {t: "Installations", s: "Install more versions and clients", h: "installations", k: "install add older versions catalog"},
+  {t: "Mods", s: "Discover · Hylex and Eaglerinth", h: "discover#mods", k: "discover addons"},
+  {t: "Texture packs", s: "Discover · resource packs from Modrinth", h: "discover#texture-packs", k: "discover resource packs textures"},
+  {t: "Servers", s: "Community servers: vote and add yours", h: "servers", k: "multiplayer join vote add server"},
+  {t: "More servers", s: "Discover · top Eaglercraft servers", h: "discover#servers", k: "discover multiplayer join topeaglerservers"},
+  {t: "Open worlds", s: "Join worlds other players opened to LAN", h: "open-worlds", k: "lan shared world relay join friends multiplayer"},
+  {t: "Friends", s: "Friends, online status and messages", h: "friends", k: "friends messages chat online"},
+  {t: "Settings", s: "Profile, player name, theme, background, Performance mode", h: "settings#profile", k: "options profile name avatar picture theme oled background performance lite sign in google account email password"},
+  {t: "Skins", s: "Pick one skin for every client", h: "skins", k: "skin profile character steve alex upload cape"},
+  {t: "World backups", s: "Back up singleplayer worlds to your account", h: "worlds", k: "worlds world backup restore save saves singleplayer cloud drive export import"},
+  {t: "Play stats", s: "Which clients get played most", h: "stats", k: "statistics popular counter"},
+  {t: "About and help", s: "Blank screens, offline play, where worlds are saved", h: "about", k: "help faq wasm js offline worlds"},
   {t: "What's new", s: "Latest changes to CoalLauncher", act: "news", k: "changelog updates news"},
   {t: "Report a problem", s: "Tell us when something's broken", act: "report", k: "bug broken feedback issue help contact"}
 ];
@@ -112,8 +112,8 @@ function thumb(r){
   if (r.icon) return `<img src="${esc(r.icon)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:${esc(JSON.stringify(r.t.charAt(0)))}}))">`;
   return `<span>${r.glyph || esc(r.t.charAt(0))}</span>`;
 }
-const vRow = (v, sub) => ({g: "Versions and clients", t: v.name, s: sub || [EDN[v.edition || "java"] || "Java", v.catalog && !L.installs.has(v.id) ? "on Installations" : "", v.builds.length > 1 ? v.builds.length + " builds" : ""].filter(Boolean).join(" · "), h: "client.html#" + slug(v.id), v, fav: {k: "v", id: v.id}});
-const sRow = (sv, sub) => ({g: "Servers", t: sv.name, s: sub || [sv.players != null ? sv.players.toLocaleString() + " online" : "", (sv.tags || []).slice(0, 2).join(", ")].filter(Boolean).join(" · ") || "Server", h: "discover.html?q=" + encodeURIComponent(sv.name) + "#servers", icon: sv.icon, fav: sv.address ? {k: "s", name: sv.name, address: sv.address, icon: sv.icon || ""} : null});
+const vRow = (v, sub) => ({g: "Versions and clients", t: v.name, s: sub || [EDN[v.edition || "java"] || "Java", v.catalog && !L.installs.has(v.id) ? "on Installations" : "", v.builds.length > 1 ? v.builds.length + " builds" : ""].filter(Boolean).join(" · "), h: "client#" + slug(v.id), v, fav: {k: "v", id: v.id}});
+const sRow = (sv, sub) => ({g: "Servers", t: sv.name, s: sub || [sv.players != null ? sv.players.toLocaleString() + " online" : "", (sv.tags || []).slice(0, 2).join(", ")].filter(Boolean).join(" · ") || "Server", h: "discover?q=" + encodeURIComponent(sv.name) + "#servers", icon: sv.icon, fav: sv.address ? {k: "s", name: sv.name, address: sv.address, icon: sv.icon || ""} : null});
 function run(){
   const q = norm(srq.value).trim();
   rows = [];
@@ -126,7 +126,7 @@ function run(){
     const add = (g, items, n) => items.filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, n).forEach(x => rows.push(Object.assign(x.row, {g})));
     add("Versions and clients", list.map(v => ({sc: Math.max(score(q, v.name, v.title + " " + v.desc + " " + (v.edition || "java") + " " + (v.credit || "") + " " + v.builds.map(b => [b.ver, b.label].join(" ")).join(" ")), score(q, nice(v), "")), row: vRow(v)})), 8);
     if (servers) add("Servers", servers.map(sv => ({sc: score(q, sv.name, sv.desc + " " + sv.address + " " + (sv.tags || []).join(" ")), row: sRow(sv)})), 6);
-    if (mods) add("Mods", mods.map(m => ({sc: score(q, m.name, [m.author, m.description, m.category].join(" ")), row: {t: m.name, s: ["Mod", m.author ? "by " + m.author : "", m.category].filter(Boolean).join(" · "), h: "discover.html?q=" + encodeURIComponent(m.name) + "#mods", icon: m.image}})), 6);
+    if (mods) add("Mods", mods.map(m => ({sc: score(q, m.name, [m.author, m.description, m.category].join(" ")), row: {t: m.name, s: ["Mod", m.author ? "by " + m.author : "", m.category].filter(Boolean).join(" · "), h: "discover?q=" + encodeURIComponent(m.name) + "#mods", icon: m.image}})), 6);
     add("Go to", PAGES.map(p => ({sc: score(q, p.t, p.s + " " + p.k), row: Object.assign({glyph: "→"}, p)})), 4);
   }
   sel = 0;

@@ -213,7 +213,7 @@ $("#pfpIn").addEventListener("change", e => {
 });
 $("#pfpDel").addEventListener("click", () => { try { localStorage.removeItem("eag.avatar"); } catch (e) {} renderUser(); renderPfp(); toast("Profile picture removed"); });
 renderPfp();
-/* Two pages: Launcher and In-game (settings.html#game opens the second) */
+/* Two pages: Launcher and In-game (settings#game opens the second) */
 {
   const tabs = $$("#setTabs [role=tab]");
   function showTab(name, focus){

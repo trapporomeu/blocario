@@ -1,15 +1,15 @@
 // Barra do Blocário DENTRO do jogo (canto de cima, à esquerda), como a do eaglercraft.com:
 //   [ rosto ⊘ Nome ▾ ] [ 🔗 ] [ Amigos ] [ Mensagens ]
-// No 26.3 este arquivo é carregado pelo próprio HTML do jogo (games/26.3/index.html) e a barra
+// No 26.3 este arquivo é carregado pelo próprio HTML do jogo (games/26.3/./) e a barra
 // só aparece no menu principal. Nos outros jogos quem coloca é a página do jogo (assets/js/jogo.js),
 // no "modo simples": só o botão da conta fica à mostra (o resto abre ao passar o mouse) e a barra
 // some enquanto você joga (mouse preso). Não depende de nenhum outro script do site.
 (function () {
   if (window.__barraBlocario) return;
   window.__barraBlocario = true;
-  // Inside CoalLauncher (play.html / launch.html) the launcher has its own bar under the game, and friends,
+  // Inside CoalLauncher (play / launch) the launcher has its own bar under the game, and friends,
   // messages and backups are on their own pages: this old bar stays hidden there.
-  try { if (window.top !== window && /\/(play|launch)\.html$/.test(window.top.location.pathname)) return; } catch (e) {}
+  try { if (window.top !== window && /\/(play|launch)(\.html)?$/.test(window.top.location.pathname)) return; } catch (e) {}
 
   const API = new URL("../../api/", document.currentScript.src).href;
   const SITE = new URL("../../", document.currentScript.src).href;

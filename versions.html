@@ -6,12 +6,12 @@
 <title>All Eaglercraft Versions: 26.4, 1.21.11, 1.12.2, 1.8.8 and More · CoalLauncher</title>
 <!-- seo -->
 <meta name="description" content="Every Eaglercraft version in one list: Eaglercraft 26.4, 26.3, 1.21.11, 1.20.6, 1.19.4, 1.16.5, 1.12.2, 1.8.8, 1.5.2, Beta, Alpha, Indev, Classic, Pocket Edition and community clients. Pick one and play free in your browser.">
-<link rel="canonical" href="https://blocario.vercel.app/versions.html">
+<link rel="canonical" href="https://blocario.vercel.app/versions">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CoalLauncher">
 <meta property="og:title" content="All Eaglercraft Versions: 26.4, 1.21.11, 1.12.2, 1.8.8 and More · CoalLauncher">
 <meta property="og:description" content="Every Eaglercraft version in one list: Eaglercraft 26.4, 26.3, 1.21.11, 1.20.6, 1.19.4, 1.16.5, 1.12.2, 1.8.8, 1.5.2, Beta, Alpha, Indev, Classic, Pocket Edition and community clients. Pick one and play free in your browser.">
-<meta property="og:url" content="https://blocario.vercel.app/versions.html">
+<meta property="og:url" content="https://blocario.vercel.app/versions">
 <meta property="og:image" content="https://blocario.vercel.app/images/app/icon-512.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="760">
@@ -40,7 +40,7 @@
             <label class="vsort vedition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span class="sr">Edition</span><select id="ed"></select></label>
             <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search versions</span><input id="q" type="search" placeholder="Search versions..." autocomplete="off"></label>
             <label class="vsort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg><span class="sr">Sort</span><select id="sort"><option value="pop">Popular</option><option value="new">Newest</option><option value="old">Oldest</option></select></label>
-            <a class="vinst" href="installations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Installations</a>
+            <a class="vinst" href="installations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Installations</a>
           </div>
           <div class="edintro" id="edIntro" hidden></div>
           <div class="gcards" id="gcards"></div>
@@ -73,7 +73,7 @@
       <h2 class="vseoh" id="vseoH">Every Eaglercraft version in CoalLauncher</h2>
       <p class="lead">Play any of these free in your browser. Most run right inside the launcher; pick WASM for speed or JS for older browsers.</p>
       <div class="panels">
-        <div class="panel"><h3>Eaglercraft Java versions</h3><p>Eaglercraft 26.4, 26.3, 26.2, 1.21.11, 1.20.6, 1.19.4, 1.17, 1.16.5, 1.15.2, 1.14.4, 1.13.2, 1.12.2, 1.11.2, 1.9.4, 1.8.8, 1.7.10, 1.6.4, 1.5.2, 1.4.7, 1.2.5, 1.0, Beta 1.8.1, Beta 1.7.3, Alpha 1.2.6, Infdev and Indev. More on the <a href="installations.html">Installations page</a>: the other Beta, Alpha, Indev and Classic builds, and Pre-Classic.</p></div>
+        <div class="panel"><h3>Eaglercraft Java versions</h3><p>Eaglercraft 26.4, 26.3, 26.2, 1.21.11, 1.20.6, 1.19.4, 1.17, 1.16.5, 1.15.2, 1.14.4, 1.13.2, 1.12.2, 1.11.2, 1.9.4, 1.8.8, 1.7.10, 1.6.4, 1.5.2, 1.4.7, 1.2.5, 1.0, Beta 1.8.1, Beta 1.7.3, Alpha 1.2.6, Infdev and Indev. More on the <a href="installations">Installations page</a>: the other Beta, Alpha, Indev and Classic builds, and Pre-Classic.</p></div>
         <div class="panel"><h3>Eaglercraft clients</h3><p>Clients made by the community: Tuff Client, Eclipse Client, Precision, Myven Client, EB Client, Aero Client, Huzzium Client, Prism Client, N0VA Client, Water Client, Koneclient, PixelClient, EaglyMC, EaglercraftZ and Novix.</p></div>
         <div class="panel"><h3>Wispcraft and more</h3><p>Wispcraft builds that join regular Java servers, plus Minecraft Pocket Edition, Minecraft 4k, Minicraft, Eaglet and other blocky games.</p></div>
       </div>
@@ -105,7 +105,7 @@ function vkey(v){
 function sorted(){
   const q = $("#q").value.trim().toLowerCase(), s = $("#sort").value;
   const ed = $("#ed").value;
-  const out = list.filter(v => shown(v) && (v.edition || "java") === ed && (!q || (v.title + " " + v.name + " " + v.desc).toLowerCase().includes(q)));
+  const out = list.filter(v => shown(v) && inEd(v, ed) && (!q || (v.title + " " + v.name + " " + v.desc).toLowerCase().includes(q)));
   /* "Newest" puts the vanilla versions in game-version order (26.3 first, Pre-Classic last); other clients
      follow the order in js/clients.js (newest first), so put a new client at the top of its group there */
   const byVer = (a,b) => { const x = vkey(a), y = vkey(b);
@@ -121,9 +121,11 @@ const short = v => v.title.replace(/^BETA/, "Beta");
 /* a game version with no files and no link yet */
 const soon = (v, ver) => v.builds.filter(b => b.ver === ver).every(b => !b.local && !b.play);
 /* edition dropdown and names come from window.EDITIONS in js/clients.js */
+/* "All" (the first list, open by default) shows every version from every list */
+const inEd = (v, ed) => ed === "all" || (v.edition || "java") === ed;
 const EDS = window.EDITIONS || [{id:"java", name:"Java"}, {id:"bedrock", name:"Bedrock"}, {id:"modded", name:"Modded"}];
 const ED_NAME = Object.fromEntries(EDS.map(e => [e.id, e.name]));
-const edCount = id => list.filter(v => shown(v) && (v.edition || "java") === id).length;
+const edCount = id => list.filter(v => shown(v) && inEd(v, id)).length;
 $("#ed").innerHTML = EDS.map(e => { const n = edCount(e.id); return `<option value="${esc(e.id)}" data-hint="${n ? n + (n === 1 ? " client" : " clients") : "Coming soon"}">${esc(e.name)}</option>`; }).join("");
 const creditHTML = o => `${o.credit ? "By " + esc(o.credit) : ""}${o.credit && o.site ? " · " : ""}${o.site ? `<a href="${esc(o.site)}" target="_blank" rel="noopener">${esc(o.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}`;
 function renderIntro(){
@@ -133,7 +135,7 @@ function renderIntro(){
 }
 function emptyNote(){
   const ed = $("#ed").value;
-  if (!list.some(v => (v.edition || "java") === ed))
+  if (!list.some(v => inEd(v, ed)))
     return `<div class="vempty"><strong>${ED_NAME[ed]} clients are coming soon</strong><p>There aren't any ${ED_NAME[ed]} clients in the launcher yet. Switch back to Java to play the versions that are here now.</p></div>`;
   return '<p class="lead">No versions match that search.</p>';
 }
@@ -187,22 +189,24 @@ function renderPanel(fade){
   $("#dCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#dCredit").hidden = !(v.credit || v.site);
   $("#dTag").textContent = tagOf(v) || ""; $("#dTag").hidden = !tagOf(v);
   $("#dFav").innerHTML = L.starBtn({k: "v", id: v.id});
+  /* "WASM" -> WebAssembly, "JS 2" -> JavaScript 2 (a card can have more than one build of each) */
+  const rtName = l => (/^WASM/.test(l || "") ? "WebAssembly" : "JavaScript") + ((String(l || "").match(/ (\d+)$/) || [""])[0]);
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;
   $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${soon(v, x) ? ' data-hint="Coming soon"' : ""}${x === verOf(v) ? " selected" : ""}>${esc(x)}</option>`).join("");
   $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
-    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label)}" aria-checked="${x === b}">${x.label === "WASM" ? "WebAssembly" : "JavaScript"}<small>${x.label === "WASM" ? "fastest" : "works everywhere"}</small></button>`).join("");
+    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label)}" aria-checked="${x === b}">${rtName(x.label)}<small>${/^WASM/.test(x.label || "") ? "fastest" : "works everywhere"}</small></button>`).join("");
   $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));
   $("#dKick").textContent = ED_NAME[v.edition || "java"] + (["java", "bedrock"].includes(v.edition || "java") ? " edition" : " client");
   $("#fEd").textContent = ED_NAME[v.edition || "java"];
   $("#fBuilds").textContent = v.builds.length;
   $("#fOff").textContent = L_offline.can(b) ? "Download" : "Online only";
   $("#dDl").hidden = !L_offline.can(b);
-  $("#fPlaySub").textContent = v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha") + (one ? "" : " · " + (b.label === "WASM" ? "WebAssembly" : "JavaScript"));
+  $("#fPlaySub").textContent = v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha") + (one ? "" : " · " + rtName(b.label));
   $("#dCopy").hidden = !b.play;
   $("#dRm").hidden = !v.catalog;
   $("#launch").href = playHref(v, b);
-  $("#details").href = "client.html#" + slug(v.id);
+  $("#details").href = "client#" + slug(v.id);
   $("#dImg").hidden = !v.image; $("#dArt").hidden = !!v.image;
   if (v.image){
     const img = $("#dImg"), src = v.banner || v.image;
@@ -243,8 +247,9 @@ document.addEventListener("click", e => {
 });
 /* an installation added or removed (here, or synced from the account): redraw, and move off a removed one */
 document.addEventListener("eag-installs", () => { if (!shown(sel)){ sel = sorted()[0] || [state.home, list[0]].find(shown); store.set("eag.sel", sel.id); } renderCards(); renderPanel(true); });
-/* versions.html?ed=official opens that list (modpacks.html links here) */
-const edq = new URLSearchParams(location.search).get("ed"), ev = edq || store.get("eag.edition"); if (ED_NAME[ev]) $("#ed").value = ev;
+/* versions?ed=official opens that list (modpacks links here) */
+/* the page opens on All; versions?ed=official opens that list */
+const edq = new URLSearchParams(location.search).get("ed"), ev = edq || "all"; if (ED_NAME[ev]) $("#ed").value = ev;
 if (ED_NAME[edq] && (sel.edition || "java") !== edq){ const first = sorted()[0]; if (first) sel = first; }
 const sv = store.get("eag.sort"); if (sv && sv !== "az") $("#sort").value = sv;
 renderCards(); renderPanel();

@@ -131,7 +131,7 @@ const CHAT = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 
 $("#chatX").innerHTML = X;
 const F = () => window.EAG_FRIENDS;
 let data = null, busy = false, poll = 0, chatWith = null, lastMsg = 0, chatPoll = 0;
-/* a player name can come in the link: friends.html#add=Name */
+/* a player name can come in the link: friends#add=Name */
 const linkName = decodeURIComponent((location.hash.match(/add=([A-Za-z0-9_]{3,16})/) || [])[1] || "");
 if (linkName) $("#addIn").value = linkName;
 function row(p, kind){
@@ -226,7 +226,7 @@ document.addEventListener("click", async e => {
   if (b.id === "gateIn") return window.EAG_ACCOUNT && window.EAG_ACCOUNT.signIn();
   if (!data) return;
   if (b.id === "copyCode"){
-    const url = new URL("friends.html#add=" + encodeURIComponent(data.me.name), location.href).href;
+    const url = new URL("friends#add=" + encodeURIComponent(data.me.name), location.href).href;
     Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => toast("Link copied"), () => toast(url)); return;
   }
   if (b.dataset.chat) return openChat(b.dataset.chat, b.dataset.nm);

@@ -2,14 +2,14 @@
    launcher installable ("Install app" in the top bar), so it opens in its own window.
    - Launcher pages, styles and scripts: from the network when online (so updates show straight away),
      from the saved copy when offline.
-   - Games (games/...): saved the first time they're played, then started from the saved copy,
+   - Games (games/... and clients/...): saved the first time they're played, then started from the saved copy,
      so a version you've played works without the internet. A quick check (ETag) fetches a new copy when a game is updated.
    - /api/... (accounts, friends, servers...) always goes to the network and is never saved.
    Bump VERSION to drop the saved launcher files (saved games are kept). */
-const VERSION = "1";
+const VERSION = "2";
 const SHELL = "coal-shell-v" + VERSION, GAMES = "coal-games-v1";
-const CORE = ["./", "index.html", "versions.html", "installations.html", "client.html", "play.html", "launch.html", "discover.html", "settings.html", "about.html",
-  "stats.html", "friends.html", "skins.html", "worlds.html", "servers.html", "open-worlds.html", "manifest.webmanifest",
+const CORE = ["./", "versions", "installations", "client", "play", "launch", "discover", "settings", "about",
+  "stats", "friends", "skins", "worlds", "servers", "open-worlds", "manifest.webmanifest",
   "css/launcher.css", "css/extras.css", "js/clients.js", "js/launcher.js", "js/dropdown.js", "js/client-sizes.js", "js/gameload.js", "js/offline.js", "js/servers.js",
   "js/topservers.js", "js/servers-page.js", "js/hylex.js", "js/plays.js", "js/friends.js", "js/skins.js", "js/gamesettings.js", "js/worlds.js", "js/worlds-cloud.js",
   "js/extras.js", "js/account.js", "data/servers.json", "data/hylex-mods.json",
@@ -36,8 +36,10 @@ self.addEventListener("fetch", e => {
   if (!inScope(url)) return;
   const path = rel(url);
   if (path.startsWith("api/")) return;
-  if (path.startsWith("games/") && /\.html$/.test(url.pathname)) e.respondWith(game(req, req.url));
-  else if (path.startsWith("games/")) return;
+  /* a game page: games/lista/x, games/26.4/, clients/x/ (links have no ".html") */
+  const area = path.startsWith("games/") || path.startsWith("clients/");
+  if (area && /(\/|\.html|\/[^./]+)$/.test(url.pathname)) e.respondWith(game(req, req.url));
+  else if (area) return;
   else e.respondWith(shell(req));
 });
 
@@ -51,7 +53,7 @@ async function shell(req){
   } catch (err) {
     const hit = await c.match(req) || await c.match(req, {ignoreSearch: true});
     if (hit) return hit;
-    if (req.mode === "navigate") return (await c.match("index.html")) || Response.error();
+    if (req.mode === "navigate") return (await c.match("./")) || Response.error();
     return Response.error();
   }
 }

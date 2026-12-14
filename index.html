@@ -71,7 +71,7 @@
         <p class="hp">Pick any version from the newest update back to Indev and start playing straight from your browser. No downloads, no installs, and it runs on Chromebooks, phones and pretty much anything with a browser.</p>
         <div class="hacts">
           <a class="hplay" id="playNow" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1 11 6 2 11z"/></svg>PLAY NOW</a>
-          <a class="hlink" href="versions.html">All versions →</a>
+          <a class="hlink" href="versions">All versions →</a>
         </div>
         <p class="hnote" id="playNote"></p>
       </div>
@@ -108,8 +108,8 @@
       <div class="hsechead"><div><h2 id="aboutH">ABOUT COALLAUNCHER</h2><p>A free Eaglercraft launcher that runs in your browser.</p></div></div>
       <div class="panels">
         <div class="panel"><h3>What is Eaglercraft?</h3><p>Eaglercraft is a fan-made port of Minecraft Java Edition that runs in a web browser. You can build in singleplayer worlds and join Eaglercraft servers without installing anything. It's free to play, works on school Chromebooks and older laptops, and keeps your worlds saved in your browser.</p></div>
-        <div class="panel"><h3>What is CoalLauncher?</h3><p>CoalLauncher is an Eaglercraft launcher: one site with every Eaglercraft version, including Eaglercraft 26.4, 26.3, 1.21.11, 1.20.6, 1.19.4, 1.16.5, 1.12.2, 1.8.8, 1.5.2, Beta 1.7.3, Indev, Classic, Pre-Classic and Pocket Edition. Pick a version on <a href="versions.html">All versions</a> and it starts in seconds.</p></div>
-        <div class="panel"><h3>Friends, servers and worlds</h3><p>Make a free account to add friends, send messages and see what they're playing. Vote for servers on <a href="servers.html">Servers</a>, join worlds other players opened on <a href="open-worlds.html">Open worlds</a>, play clients like Tuff, Eclipse and Precision, and back up your worlds to your account.</p></div>
+        <div class="panel"><h3>What is CoalLauncher?</h3><p>CoalLauncher is an Eaglercraft launcher: one site with every Eaglercraft version, including Eaglercraft 26.4, 26.3, 1.21.11, 1.20.6, 1.19.4, 1.16.5, 1.12.2, 1.8.8, 1.5.2, Beta 1.7.3, Indev, Classic, Pre-Classic and Pocket Edition. Pick a version on <a href="versions">All versions</a> and it starts in seconds.</p></div>
+        <div class="panel"><h3>Friends, servers and worlds</h3><p>Make a free account to add friends, send messages and see what they're playing. Vote for servers on <a href="servers">Servers</a>, join worlds other players opened on <a href="open-worlds">Open worlds</a>, play clients like Tuff, Eclipse and Precision, and back up your worlds to your account.</p></div>
         <div class="panel"><h3>Is it free? Is it official?</h3><p>CoalLauncher is free, with nothing to download, and you only need an account for friends, servers and backups. It's a fan project, not official Minecraft: it isn't made by or affiliated with Mojang or Microsoft. If you enjoy it, think about buying Minecraft.</p></div>
       </div>
     </section>
@@ -130,7 +130,7 @@ const nice = v => v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha").re
 function card(v, cls){
   const b = build(v);
   return `<div class="${cls}">
-    <a class="hart" href="client.html#${slug(v.id)}" aria-label="${esc(v.name)} details">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas>`}</a>
+    <a class="hart" href="client#${slug(v.id)}" aria-label="${esc(v.name)} details">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas>`}</a>
     <span class="hver">${esc(nice(v))}</span>
     <a class="hpbtn" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a>
   </div>`;
@@ -164,8 +164,8 @@ function joinTarget(via){
   return {v, b: ok.find(b => b.label === state.pref) || ok[0] || build(v)};
 }
 const joinHref = sv => { const {v, b} = joinTarget(sv.via);
-  return b.local ? (state.mode === "page" ? "play.html" : "launch.html") + "?join=" + encodeURIComponent(sv.address) + "#" + bslug(v, b)
-    : "discover.html?q=" + encodeURIComponent(sv.name) + "#servers"; };
+  return b.local ? (state.mode === "page" ? "play" : "launch") + "?join=" + encodeURIComponent(sv.address) + "#" + bslug(v, b)
+    : "discover?q=" + encodeURIComponent(sv.name) + "#servers"; };
 function tile(it, rec){
   if (it.k === "s"){
     const {v} = joinTarget(it.via), ico = it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:${esc(JSON.stringify(it.name.charAt(0)))}}))">` : `<span>${esc(it.name.charAt(0))}</span>`;
@@ -178,7 +178,7 @@ function tile(it, rec){
   }
   const v = byId(it.id), b = build(v);
   return `<article class="mtile">
-    <a class="mthumb" href="client.html#${slug(v.id)}" aria-label="${esc(v.name)} details">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy">` : `<canvas data-art="${esc(v.id)}"></canvas>`}</a>
+    <a class="mthumb" href="client#${slug(v.id)}" aria-label="${esc(v.name)} details">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy">` : `<canvas data-art="${esc(v.id)}"></canvas>`}</a>
     <div class="mtxt"><b>${esc(nice(v))}</b><small>${esc(rec ? (EDN[v.edition || "java"] || "Java") + " · " + ago(it.t) : v.name)}</small></div>
     ${starBtn(it)}
     <a class="mgo" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5 10 6 3 10.5z"/></svg></a>
@@ -187,7 +187,7 @@ function tile(it, rec){
 function renderMine(){
   const f = favs.all(), r = recent.all().slice(0, 6);
   $("#favRow").innerHTML = f.length ? f.map(x => tile(x)).join("")
-    : `<p class="mempty2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Nothing pinned yet. Star a version on <a href="versions.html">All versions</a> or a server in <a href="discover.html#servers">Discover</a>.</p>`;
+    : `<p class="mempty2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Nothing pinned yet. Star a version on <a href="versions">All versions</a> or a server in <a href="discover#servers">Discover</a>.</p>`;
   $("#recRow").innerHTML = r.length ? r.map(x => tile(x, true)).join("") : `<p class="mempty2">Games and servers you play show up here.</p>`;
   $("#recClear").hidden = !r.length;
   requestAnimationFrame(() => $$("#hmine [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 4)));

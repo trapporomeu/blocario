@@ -75,11 +75,11 @@ if (state.home.catalog && store.get("eag.home") && !installs.has(state.home.id))
 const starBtn = (it, cls) => { const on = favs.has(it), nm = it.k === "s" ? it.name : (byId(it.id) || {}).name;
   return `<button type="button" class="fav${cls ? " " + cls : ""}" data-fav="${esc(JSON.stringify(cleanItem(it)))}" aria-pressed="${on}" aria-label="${on ? "Unpin" : "Pin"} ${esc(nm || "")} ${on ? "from" : "to"} Home" title="${on ? "Pinned to Home" : "Pin to Home"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg></button>`; };
 /* where Play goes: the local copy inside this site if there is one, else eaglercraft.com */
-/* hosted builds, and clients whose files aren't added yet (no play link), open play.html */
+/* hosted builds, and clients whose files aren't added yet (no play link), open play */
 /* Where a Play link goes. Games open inside the launcher only when "Open inside launcher" is on
    (the toggle on the Versions info card); otherwise a hosted game opens on its own in a new tab. */
-const soloHref = (v, b) => "launch.html#" + buildSlug(v, b); /* the game on its own, with the loading screen */
-const playHref = (v, b) => b.isolated ? L_isoHref(b) : b.local ? (state.mode === "page" ? "play.html#" + buildSlug(v, b) : soloHref(v, b)) : !b.play ? "play.html#" + buildSlug(v, b) : b.play;
+const soloHref = (v, b) => "launch#" + buildSlug(v, b); /* the game on its own, with the loading screen */
+const playHref = (v, b) => b.isolated ? L_isoHref(b) : b.local ? (state.mode === "page" ? "play#" + buildSlug(v, b) : soloHref(v, b)) : !b.play ? "play#" + buildSlug(v, b) : b.play;
 const page = document.body.dataset.page;
 /* running as the installed app (its own window), see manifest.webmanifest and sw.js */
 const APP = matchMedia("(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui)").matches || navigator.standalone === true;
@@ -109,20 +109,20 @@ const app = $(".app");
 app.insertAdjacentHTML("afterbegin", `
   <div class="bg" aria-hidden="true"><canvas id="bgA"></canvas><canvas id="bgB" style="opacity:0"></canvas></div>
   <nav class="rail" aria-label="Launcher">
-    <a href="index.html" aria-label="CoalLauncher home"><img class="logo" src="images/logo.png" alt="CoalLauncher"></a>
-    <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Settings" data-tip="Settings"${cur("settings")}>${ICON.gear}</a><button class="ibtn" type="button" id="railSearch" aria-label="Search (Ctrl K)" data-tip="Search  ·  Ctrl K" aria-keyshortcuts="Control+K /">${ICON.search}</button></div>
+    <a href="./" aria-label="CoalLauncher home"><img class="logo" src="images/logo.png" alt="CoalLauncher"></a>
+    <div class="rgroup"><a class="ibtn" href="settings#profile" aria-label="Settings" data-tip="Settings"${cur("settings")}>${ICON.gear}</a><button class="ibtn" type="button" id="railSearch" aria-label="Search (Ctrl K)" data-tip="Search  ·  Ctrl K" aria-keyshortcuts="Control+K /">${ICON.search}</button></div>
     <div class="navg">
-    <div class="rgroup"><a class="ibtn" href="index.html" aria-label="Home" data-tip="Home"${cur("home")}>${ICON.home}</a></div>
+    <div class="rgroup"><a class="ibtn" href="./" aria-label="Home" data-tip="Home"${cur("home")}>${ICON.home}</a></div>
     <div class="rgroup">
-      <a class="ibtn" href="versions.html" aria-label="All versions" data-tip="All versions"${cur("versions") || cur("client") || cur("installations")}>${ICON.grid}</a>
+      <a class="ibtn" href="versions" aria-label="All versions" data-tip="All versions"${cur("versions") || cur("client") || cur("installations")}>${ICON.grid}</a>
       <button class="ibtn" type="button" id="railNews" aria-label="Update log" data-tip="Update log">${ICON.log}</button>
-      <a class="ibtn" href="discover.html" aria-label="Discover mods, texture packs and servers" data-tip="Discover content"${cur("discover")}>${ICON.discover}</a>
+      <a class="ibtn" href="discover" aria-label="Discover mods, texture packs and servers" data-tip="Discover content"${cur("discover")}>${ICON.discover}</a>
     </div>
-    <div class="rgroup"><a class="ibtn" href="servers.html" aria-label="Servers" data-tip="Servers"${cur("servers")}>${ICON.server}</a><a class="ibtn" href="open-worlds.html" aria-label="Open worlds" data-tip="Open worlds"${cur("open-worlds")}>${ICON.lan}</a></div>
-    <div class="rgroup"><a class="ibtn" href="friends.html" aria-label="Friends" data-tip="Friends"${cur("friends")}>${ICON.friends}<em class="rbadge" id="frBadge" hidden></em></a></div>
-    <div class="rgroup"><a class="ibtn" href="skins.html" aria-label="Skins" data-tip="Skins"${cur("skins")}>${ICON.skin}</a><a class="ibtn" href="worlds.html" aria-label="World backups" data-tip="World backups"${cur("worlds")}>${ICON.world}</a></div>
+    <div class="rgroup"><a class="ibtn" href="servers" aria-label="Servers" data-tip="Servers"${cur("servers")}>${ICON.server}</a><a class="ibtn" href="open-worlds" aria-label="Open worlds" data-tip="Open worlds"${cur("open-worlds")}>${ICON.lan}</a></div>
+    <div class="rgroup"><a class="ibtn" href="friends" aria-label="Friends" data-tip="Friends"${cur("friends")}>${ICON.friends}<em class="rbadge" id="frBadge" hidden></em></a></div>
+    <div class="rgroup"><a class="ibtn" href="skins" aria-label="Skins" data-tip="Skins"${cur("skins")}>${ICON.skin}</a><a class="ibtn" href="worlds" aria-label="World backups" data-tip="World backups"${cur("worlds")}>${ICON.world}</a></div>
     </div>
-    <div class="rgroup bottom"><button class="ibtn danger" type="button" id="railOut" aria-label="Sign out" data-tip="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about.html" aria-label="About and help" data-tip="About and help"${cur("about")}>${ICON.info}</a></div>
+    <div class="rgroup bottom"><button class="ibtn danger" type="button" id="railOut" aria-label="Sign out" data-tip="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about" aria-label="About and help" data-tip="About and help"${cur("about")}>${ICON.info}</a></div>
   </nav>`);
 $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
@@ -130,7 +130,7 @@ $(".main").insertAdjacentHTML("afterbegin", `
     <div class="pill status" id="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg><div><b id="stTitle">Ready</b><small id="stSub">Runs in this launcher</small></div><span class="spin"></span></div>
     <button class="pill sbtn" type="button" id="searchBtn" aria-label="Search versions, clients, servers and mods" aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><div><small>Versions, servers, mods</small><b>Search</b></div><kbd>Ctrl K</kbd></button>
     ${APP ? "" : `<button class="inst" type="button" id="instApp" data-tip="Installs CoalLauncher as an app on this device.&#10;&#10;It opens in its own window, like a normal app. Every version you play is saved, so it works without the internet next time." aria-label="Install app: CoalLauncher in its own window, and versions you've played work offline">${ICON.app}<div><small>Own window, plays offline</small><b>Install app</b></div></button>`}
-    <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden></span></a>
+    <a class="user" href="settings#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden></span></a>
   </header>`);
 document.body.insertAdjacentHTML("beforeend", `
   <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
@@ -257,10 +257,10 @@ function launch(v, b, e, forcePage){
     if (b.isolated){ renderUser(); if (window.L_countPlay) L_countPlay(v, b);
       if (state.mode === "page" || forcePage) location.href = L_isoHref(b); else window.open(L_isoHref(b), "_blank", "noopener"); return; }
     if (b.local && state.mode !== "page" && !forcePage){ renderUser(); window.open(soloHref(v, b), "_blank", "noopener"); return; }
-    location.href = "play.html#" + buildSlug(v, b); return;
+    location.href = "play#" + buildSlug(v, b); return;
   }
   state.last = v.id; store.set("eag.last", v.id); recent.add({k: "v", id: v.id}); renderUser();
-  if (window.L_countPlay) L_countPlay(v, b);   /* hosted games are counted by play.html / launch.html instead */
+  if (window.L_countPlay) L_countPlay(v, b);   /* hosted games are counted by play / launch instead */
   state.busy = true; $("#status").classList.add("busy");
   $("#stTitle").textContent = `Launching ${v.name}`; $("#stSub").textContent = bName(b) ? `${bName(b)} build` : "opening eaglercraft.com";
   clearTimeout(launch.t); launch.t = setTimeout(() => { state.busy = false; $("#status").classList.remove("busy"); setStatus(v, b); }, 2500);
@@ -303,7 +303,7 @@ addEventListener("pagereveal", e => {
   if (isLite()) { e.viewTransition.skipTransition(); return; }
   vtOn(); e.viewTransition.finished.finally(vtOff);   /* the view transition does the fade, so the page's own fade-in is skipped */
 });
-const internal = a => a && a.href && !a.target && !a.hasAttribute("download") && a.origin === location.origin && /\.html$/.test(a.pathname) && a.pathname !== location.pathname;
+const internal = a => a && a.href && !a.target && !a.hasAttribute("download") && a.origin === location.origin && /\/[^./]*$/.test(a.pathname) && a.pathname !== location.pathname;
 const fetched = new Set();
 const prefetch = e => {
   const a = e.target.closest && e.target.closest("a"); if (!internal(a) || fetched.has(a.pathname)) return;

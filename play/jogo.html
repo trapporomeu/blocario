@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>CoalLauncher</title><meta name="robots" content="noindex">
-<!-- Old Blocário game links (play/jogo.html?id=26-4) go to the same game in CoalLauncher's player (play.html#<build>). -->
+<!-- Old Blocário game links (play/jogo.html?id=26-4) go to the same game in CoalLauncher's player (play#<build>). -->
 <script src="../js/clients.js"></script>
 <script>
 (function () {
   var id = new URLSearchParams(location.search).get("id"), slug = function (s) { return String(s).replace(/[^A-Za-z0-9]+/g, "-"); };
   for (var i = 0; i < window.VERSIONS.length; i++) for (var j = 0; j < window.VERSIONS[i].builds.length; j++) {
     var v = window.VERSIONS[i], b = v.builds[j];
-    if (b.gid === id) { location.replace("../play.html#" + slug(v.id + (b.ver ? "-" + b.ver : "") + (b.label ? "-" + b.label : "")).toLowerCase()); return; }
+    if (b.gid === id) { location.replace("../play#" + slug(v.id + (b.ver ? "-" + b.ver : "") + (b.label ? "-" + b.label : "")).toLowerCase()); return; }
   }
-  location.replace("../versions.html");
+  location.replace("../versions");
 })();
 </script></head>
-<body><a href="../versions.html">All versions</a></body></html>
+<body><a href="../versions">All versions</a></body></html>

@@ -6,12 +6,12 @@
 <title>Eaglercraft Servers, Mods and Texture Packs · CoalLauncher</title>
 <!-- seo -->
 <meta name="description" content="Find the top Eaglercraft servers ranked live by player count and join in one click, plus Eaglercraft mods and texture packs, all in CoalLauncher.">
-<link rel="canonical" href="https://blocario.vercel.app/discover.html">
+<link rel="canonical" href="https://blocario.vercel.app/discover">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CoalLauncher">
 <meta property="og:title" content="Eaglercraft Servers, Mods and Texture Packs · CoalLauncher">
 <meta property="og:description" content="Find the top Eaglercraft servers ranked live by player count and join in one click, plus Eaglercraft mods and texture packs, all in CoalLauncher.">
-<meta property="og:url" content="https://blocario.vercel.app/discover.html">
+<meta property="og:url" content="https://blocario.vercel.app/discover">
 <meta property="og:image" content="https://blocario.vercel.app/images/app/icon-512.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="760">
@@ -166,7 +166,7 @@ $("#mq").addEventListener("input", render);
 $("#msort").addEventListener("change", render);
 $("#mmgrid").addEventListener("click", e => { const a = e.target.closest("[data-name]"); if (a) toast(`Downloading ${a.dataset.name} from Hylex's link`); });
 window.modsLoad = load;
-/* discover.html?q=...#mods (from the search box) starts with that search filled in */
+/* discover?q=...#mods (from the search box) starts with that search filled in */
 { const pq = new URLSearchParams(location.search).get("q"); if (pq && /^#?(mods)?$/.test(location.hash)) $("#mq").value = pq; }
 load();
 }
@@ -374,7 +374,7 @@ $("#egrid").addEventListener("click", async e => {
 </script>
 <script>
 {
-/* Mods, Texture packs and Servers as tabs. discover.html#mods, #texture-packs and #servers open a tab directly. */
+/* Mods, Texture packs and Servers as tabs. discover#mods, #texture-packs and #servers open a tab directly. */
 const $ = s => document.querySelector(s);
 const SUB = {mods: 'Eaglercraft mods, live from <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Hylex</a> and <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Eaglerinth</a>.',
   servers: 'Top Eaglercraft servers, ranked by <a href="https://topeaglerservers.com" target="_blank" rel="noopener">TopEaglerServers</a>. Join opens them in any client that can join.',

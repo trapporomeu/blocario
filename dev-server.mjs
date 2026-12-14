@@ -60,7 +60,14 @@ createServer(async (req, res) => {
     if (!caminho.startsWith(RAIZ) || /[\\/](\.|node_modules|api|db)([\\/]|$)/.test(caminho.slice(RAIZ.length))) {
       return res.status(404).end("404");
     }
-    if (existsSync(caminho) && statSync(caminho).isDirectory()) caminho = join(caminho, "index.html");
+    // like Vercel's cleanUrls: "/x.html" goes to "/x", "/x/index.html" to "/x/", and "/x" opens x.html
+    if (/\.html$/.test(url.pathname) && existsSync(caminho) && !statSync(caminho).isDirectory()) {
+      const limpo = url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+      res.statusCode = 308; res.setHeader("Location", limpo + url.search); return res.end();
+    }
+    const pasta = existsSync(caminho) && statSync(caminho).isDirectory();
+    if (existsSync(caminho + ".html") && (!existsSync(caminho) || (pasta && !url.pathname.endsWith("/")))) caminho += ".html";
+    else if (existsSync(caminho) && statSync(caminho).isDirectory()) caminho = join(caminho, "index.html");
     if (!existsSync(caminho)) return res.status(404).end("404");
     const st = statSync(caminho);
     res.setHeader("Content-Type", TIPOS[extname(caminho).toLowerCase()] || "application/octet-stream");
@@ -72,4 +79,4 @@ createServer(async (req, res) => {
     console.error(e);
     if (!res.headersSent) res.status(e.status || 500).json({ erro: e.message });
   }
-}).listen(PORTA, () => console.log(`Blocário rodando em http://localhost:${PORTA}/play/`));
+}).listen(PORTA, () => console.log(`CoalLauncher rodando em http://localhost:${PORTA}/`));

@@ -6,12 +6,12 @@
 <title>About CoalLauncher: Eaglercraft Help and FAQ</title>
 <!-- seo -->
 <meta name="description" content="What CoalLauncher is, how to play Eaglercraft offline, WASM vs JS builds, where your Eaglercraft worlds are saved, and how to fix a blank screen.">
-<link rel="canonical" href="https://blocario.vercel.app/about.html">
+<link rel="canonical" href="https://blocario.vercel.app/about">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CoalLauncher">
 <meta property="og:title" content="About CoalLauncher: Eaglercraft Help and FAQ">
 <meta property="og:description" content="What CoalLauncher is, how to play Eaglercraft offline, WASM vs JS builds, where your Eaglercraft worlds are saved, and how to fix a blank screen.">
-<meta property="og:url" content="https://blocario.vercel.app/about.html">
+<meta property="og:url" content="https://blocario.vercel.app/about">
 <meta property="og:image" content="https://blocario.vercel.app/images/app/icon-512.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="760">
@@ -40,10 +40,10 @@
         <div class="panel"><h2>Does it work on a Chromebook?</h2><p>Yes. Everything runs in the browser, so it works on Chromebooks, Windows, Mac, Linux and most phones and tablets. If a WASM build won't start, use the JS build.</p></div>
         <div class="panel"><h2>WASM or JS?</h2><p>WASM builds run faster on recent Chrome, Edge and Firefox. If one shows a blank screen or won't start, try the JS build of the same version, which works on more browsers.</p></div>
         <div class="panel"><h2>Playing offline</h2><p>Press <b>Install app</b> at the top of any page to install CoalLauncher as an app. It opens in its own window, and every version you play is saved on your device, so it works without the internet next time. Servers, Discover, friends and sign-in still need the internet.</p></div>
-        <div class="panel"><h2>Your worlds</h2><p>Singleplayer worlds are saved by your browser for this site. Clearing the site's data deletes them, so back up worlds first on the <a href="worlds.html" style="text-decoration:underline">Worlds</a> page (to your account, or as a file).</p></div>
-        <div class="panel"><h2>Your account</h2><p>Free, with Google or an email and password. It gives you <a href="friends.html" style="text-decoration:underline">friends and messages</a>, cloud world backups, and lets you vote for and add <a href="servers.html" style="text-decoration:underline">servers</a> and share <a href="open-worlds.html" style="text-decoration:underline">open worlds</a>. Everything else works without one.</p></div>
+        <div class="panel"><h2>Your worlds</h2><p>Singleplayer worlds are saved by your browser for this site. Clearing the site's data deletes them, so back up worlds first on the <a href="worlds" style="text-decoration:underline">Worlds</a> page (to your account, or as a file).</p></div>
+        <div class="panel"><h2>Your account</h2><p>Free, with Google or an email and password. It gives you <a href="friends" style="text-decoration:underline">friends and messages</a>, cloud world backups, and lets you vote for and add <a href="servers" style="text-decoration:underline">servers</a> and share <a href="open-worlds" style="text-decoration:underline">open worlds</a>. Everything else works without one.</p></div>
       </div>
-      <div class="panel" style="margin-top:4px"><h2>Clients in this launcher</h2><p id="clist"></p><p style="margin-top:10px">See which ones are played most on the <a href="stats.html" style="text-decoration:underline">Play stats</a> page.</p></div>
+      <div class="panel" style="margin-top:4px"><h2>Clients in this launcher</h2><p id="clist"></p><p style="margin-top:10px">See which ones are played most on the <a href="stats" style="text-decoration:underline">Play stats</a> page.</p></div>
       <div class="panel"><h2>Something broken?</h2><p>If a client won't load, shows a blank screen or can't join a server, tell us with <b>Report a problem</b>. It fills in your browser and settings for you. You can also see <b>What's new</b> in the launcher, or press <b>Ctrl K</b> on any page to search everything.</p>
         <div class="acts" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost sm" type="button" data-report="">Report a problem</button><button class="btn ghost sm" type="button" onclick="window.L_news &amp;&amp; L_news()">What's new</button></div></div>
       <div class="panel" id="credits"><h2>Credits</h2>
@@ -51,7 +51,7 @@
         <p style="margin-top:10px"><b>Eaglercraft</b> by lax1dude with ayunami2000; the 1.12.2 port by PeytonPlayz585. The clients, older versions and the rest of the list were made by people in the Eaglercraft community: each one's credit goes to whoever made it.</p>
         <p style="margin-top:10px"><b>The launcher</b> is built on <a href="https://github.com/eaglercraftlaunchers/featherlauncher" style="text-decoration:underline">FeatherLauncher</a> by the Eaglercraft Launchers team, used with permission. Fonts: Outfit and Silkscreen. TeaVM by Alexey Andreev turns the game's Java code into JavaScript and WebAssembly.</p>
         <p style="margin-top:10px"><b>CoalLauncher</b> (site, accounts, friends, servers and backups) by <a href="https://trapporomeu.github.io" style="text-decoration:underline">Romeu Carvalho</a>. The code is on <a href="https://github.com/trapporomeu/blocario" style="text-decoration:underline">GitHub</a>.</p></div>
-      <p class="lead" style="font-size:14px;margin-top:18px">CoalLauncher is a fan-made page. Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB. <a href="termos/" style="text-decoration:underline">Terms</a> · <a href="privacidade.html" style="text-decoration:underline">Privacy</a></p>
+      <p class="lead" style="font-size:14px;margin-top:18px">CoalLauncher is a fan-made page. Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB. <a href="termos/" style="text-decoration:underline">Terms</a> · <a href="privacidade" style="text-decoration:underline">Privacy</a></p>
     </section>
   </div>
 </div>
@@ -61,7 +61,7 @@
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
-$("#clist").innerHTML = list.map(v => `<a href="client.html#${slug(v.id)}" style="text-decoration:underline">${esc(v.name)}</a>${v.builds.length > 1 ? " (" + v.builds.map(b => esc(b.label)).join(" and ") + ")" : ""}`).join(", ") + ".";
+$("#clist").innerHTML = list.map(v => `<a href="client#${slug(v.id)}" style="text-decoration:underline">${esc(v.name)}</a>${v.builds.length > 1 ? " (" + v.builds.map(b => esc(b.label)).join(" and ") + ")" : ""}`).join(", ") + ".";
 }
 </script>
 </body>

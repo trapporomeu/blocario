@@ -63,7 +63,7 @@ try {
     const split = c.v.builds.length > 1 && c.n ? c.builds.filter(x => x.n).sort((a, b) => b.n - a.n).map(x => `${esc(x.b || "Standard")} ${x.n.toLocaleString()}`).join(" · ") : "";
     return `<div class="srow${c.n ? "" : " zero"}">
       <span class="rk">${i + 1}</span>
-      <a class="nm" href="client.html#${slug(c.v.id)}">${esc(c.v.name)}${split || c.now ? `<small>${[c.now ? c.now + " playing now" : "", split].filter(Boolean).join(" · ")}</small>` : ""}</a>
+      <a class="nm" href="client#${slug(c.v.id)}">${esc(c.v.name)}${split || c.now ? `<small>${[c.now ? c.now + " playing now" : "", split].filter(Boolean).join(" · ")}</small>` : ""}</a>
       <span class="bar" role="img" aria-label="${c.n} plays"><i style="width:${(c.n / top * 100).toFixed(1)}%"></i></span>
       <span class="ct">${c.n.toLocaleString()}</span>
     </div>`;

@@ -1,8 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": false,
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/clients/bedrock/__cronus/:path*", "destination": "https://feather.jonstearns00-3.workers.dev/__cronus/:path*" },
+    { "source": "/clients/bedrock/cronus-music.zip", "destination": "https://feather.jonstearns00-3.workers.dev/cronus-music.zip" }
+  ],
   "headers": [
     { "source": "/games/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },
+    { "source": "/clients/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },
     { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
   ]
 }

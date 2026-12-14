@@ -17,7 +17,7 @@
 </head>
 <body>
 <!-- A hosted game on its own in this tab (used when "Open inside launcher" is off), with the
-     CoalLauncher loading screen while it downloads. launch.html?join=wss://...#build-slug -->
+     CoalLauncher loading screen while it downloads. launch?join=wss://...#build-slug -->
 <div id="game"></div>
 <script src="js/clients.js"></script>
 <script src="js/client-sizes.js"></script>
@@ -31,7 +31,7 @@
   const want = location.hash.slice(1);
   let hit = null;
   for (const v of window.VERSIONS) for (const b of v.builds) if (!hit && b.local && buildSlug(v, b) === want) hit = {v, b};
-  if (!hit){ location.replace("versions.html"); return; }
+  if (!hit){ location.replace("versions"); return; }
   const {v, b} = hit;
   /* Bedrock and other builds that need their own tab can't run in a frame: go straight to the game */
   if (b.isolated){ location.replace(L_isoHref(b)); return; }

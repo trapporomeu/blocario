@@ -3,7 +3,7 @@
   "short_name": "CoalLauncher",
   "description": "Every Eaglercraft version in one launcher.",
   "id": "./",
-  "start_url": "./index.html",
+  "start_url": "././",
   "scope": "./",
   "display": "standalone",
   "background_color": "#17121f",

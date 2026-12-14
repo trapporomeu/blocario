@@ -1,4 +1,4 @@
-/* The Servers list with Join: used by the Servers tab on discover.html (servers.html now forwards there). Needs the markup
+/* The Servers list with Join: used by the Servers tab on discover (servers now forwards there). Needs the markup
    with ids q, tag, snote, sgrid, pager, prev, next, pgInfo, refresh and the jdlg dialog. */
 {
 const {$, $$, esc, list, byId, state, store, build, renderUser, toast} = window.L;
@@ -8,8 +8,8 @@ let full = null;
 const PER = 10;
 
 /* which launcher version Join uses; remembered between visits */
-/* Join opens a small window asking which client to join with. The game opens through play.html?join=... or
-   launch.html?join=..., which hand the address to the game as ?joinServer= (see scripts/add-join-support.py).
+/* Join opens a small window asking which client to join with. The game opens through play?join=... or
+   launch?join=..., which hand the address to the game as ?joinServer= (see scripts/add-join-support.py).
    The address is copied as well, in case a server needs it typed in. */
 const {playHref, buildSlug} = window.L;
 /* Every hosted client that can join a server is offered (its page reads ?joinServer=, see CLIENT_JOIN in
@@ -61,8 +61,8 @@ function joinWith(o){
   const copied = navigator.clipboard ? navigator.clipboard.writeText(sv.address).then(() => true, () => false) : Promise.resolve(false);
   /* hosted games open inside the launcher only when "This window" is picked; otherwise on their own in a new tab */
   const q = "?join=" + encodeURIComponent(sv.address) + "#" + buildSlug(v, b);
-  if (state.mode === "page") location.href = "play.html" + q;
-  else window.open("launch.html" + q, "_blank", "noopener");
+  if (state.mode === "page") location.href = "play" + q;
+  else window.open("launch" + q, "_blank", "noopener");
   copied.then(ok => toast(`Joining ${sv.name}...` + (ok ? " (address copied too)" : "")));
 }
 $("#jCopy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(joining.address).then(() => toast("Address copied"), () => toast(joining.address)));
@@ -161,7 +161,7 @@ document.addEventListener("click", e => {
   if (t.dataset.copy){ navigator.clipboard && navigator.clipboard.writeText(t.dataset.copy).then(() => toast("Address copied"), () => toast(t.dataset.copy)); }
   if (t.dataset.join) openJoin(servers[+t.dataset.join]);
 });
-/* discover.html?q=...#servers (from the search box) starts with that search filled in */
+/* discover?q=...#servers (from the search box) starts with that search filled in */
 { const pq = new URLSearchParams(location.search).get("q"); if (pq && !$("#q").value) $("#q").value = pq; }
 go(1);
 }
