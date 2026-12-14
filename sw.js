@@ -6,7 +6,7 @@
      so a version you've played works without the internet. A quick check (ETag) fetches a new copy when a game is updated.
    - /api/... (accounts, friends, servers...) always goes to the network and is never saved.
    Bump VERSION to drop the saved launcher files (saved games are kept). */
-const VERSION = "3";
+const VERSION = "4";
 const SHELL = "coal-shell-v" + VERSION, GAMES = "coal-games-v1";
 const CORE = ["./", "versions", "installations", "client", "play", "launch", "discover", "settings", "about",
   "stats", "friends", "skins", "worlds", "servers", "open-worlds", "manifest.webmanifest",
