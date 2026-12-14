@@ -6,11 +6,11 @@
      so a version you've played works without the internet. A quick check (ETag) fetches a new copy when a game is updated.
    - /api/... (accounts, friends, servers...) always goes to the network and is never saved.
    Bump VERSION to drop the saved launcher files (saved games are kept). */
-const VERSION = "2";
+const VERSION = "3";
 const SHELL = "coal-shell-v" + VERSION, GAMES = "coal-games-v1";
 const CORE = ["./", "versions", "installations", "client", "play", "launch", "discover", "settings", "about",
   "stats", "friends", "skins", "worlds", "servers", "open-worlds", "manifest.webmanifest",
-  "css/launcher.css", "css/extras.css", "js/clients.js", "js/launcher.js", "js/dropdown.js", "js/client-sizes.js", "js/gameload.js", "js/offline.js", "js/servers.js",
+  "css/launcher.css", "css/extras.css", "js/i18n-strings.js?v=1", "js/i18n.js?v=1", "js/clients.js", "js/launcher.js", "js/dropdown.js", "js/client-sizes.js", "js/gameload.js", "js/offline.js", "js/servers.js",
   "js/topservers.js", "js/servers-page.js", "js/hylex.js", "js/plays.js", "js/friends.js", "js/skins.js", "js/gamesettings.js", "js/worlds.js", "js/worlds-cloud.js",
   "js/extras.js", "js/account.js", "data/servers.json", "data/hylex-mods.json",
   "fonts/outfit-latin.woff2", "fonts/silkscreen-400.woff2", "fonts/silkscreen-700.woff2",

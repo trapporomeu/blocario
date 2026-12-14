@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="js/i18n-strings.js?v=1"></script><script src="js/i18n.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings · CoalLauncher</title>
 <!-- seo -->
@@ -60,6 +61,15 @@
             <button type="button" class="bgopt themeopt oled" data-theme-id="oled"><span class="tprev"><i></i><b></b></span><span>OLED</span></button>
           </div>
           <p id="themeNote"></p></div>
+      </div>
+      <div class="panel">
+        <div class="field" style="margin-bottom:0"><span class="lab" id="langLab">Language</span>
+          <div class="seg" id="langPick" role="group" aria-labelledby="langLab" translate="no">
+            <button type="button" data-lang="en" lang="en">English</button>
+            <button type="button" data-lang="pt" lang="pt-BR">Português</button>
+            <button type="button" data-lang="es" lang="es">Español</button>
+          </div>
+          <p>The language of the launcher's pages. Game menus keep their own language.</p></div>
       </div>
       <div class="panel">
         <div class="field" style="margin-bottom:0"><span class="lab" id="perfLab">Performance mode</span>
@@ -172,6 +182,12 @@ $("#perfPick").addEventListener("click", e => {
   window.L.applyPerf(); renderPerf(); toast("Performance mode saved");
 });
 renderPerf();
+/* Language (this device; the page reloads in the new language) */
+$$("#langPick [data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === (window.I18N ? window.I18N.lang : "en")));
+$("#langPick").addEventListener("click", e => {
+  const t = e.target.closest("[data-lang]"); if (!t || !window.I18N || t.dataset.lang === window.I18N.lang) return;
+  window.I18N.set(t.dataset.lang);
+});
 /* Background picker */
 function renderBgPick(){
   const cur = store.get("eag.bg") || "classic";
