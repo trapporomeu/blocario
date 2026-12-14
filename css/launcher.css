@@ -1068,7 +1068,7 @@ html[data-theme="oled"] .gb-quit:hover{background:var(--mint2);color:var(--minti
 .legal .panel li{margin:6px 0;color:var(--mute)}
 .legal .panel li b{color:var(--ink)}
 /* phone and tablet: the nav bar floats over the page, rounded and see-through like the panels */
-@media(max-width:1024px){
+@media(max-width:1199.98px){
   .rail{background:var(--pill);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px #0008}
   .rgroup,html[data-theme="oled"] .rgroup{background:transparent}
 }
@@ -1077,21 +1077,47 @@ html[data-theme="oled"] .gb-quit:hover{background:var(--mint2);color:var(--minti
   .rgroup{padding:0;gap:2px}
   .app{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 }
-@media(min-width:721px) and (max-width:1024px){
+@media(min-width:721px) and (max-width:1199.98px){
   .app{grid-template-columns:86px minmax(0,1fr)}
   .rail{margin:12px 0 12px 12px;border-radius:26px}
   html[data-theme="oled"] .rail{border-right:1px solid var(--line)}
 }
-/* the current page's button gets an ember-tinted glass background, on desktop and phone */
+/* the current page's button gets an ember-colored background, on desktop and phone */
 .rail .ibtn[aria-current=page],.rail .ibtn[aria-current=true]{color:#fff3ea;
-  background:linear-gradient(180deg,rgba(255,179,128,.34),rgba(207,94,26,.26));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(255,179,128,.28),0 4px 14px rgba(207,94,26,.35)}
-.rail .ibtn[aria-current=page]:hover,.rail .ibtn[aria-current=true]:hover{background:linear-gradient(180deg,rgba(255,179,128,.42),rgba(207,94,26,.32))}
+  background:rgba(207,94,26,.42);box-shadow:none}
+.rail .ibtn[aria-current=page]:hover,.rail .ibtn[aria-current=true]:hover{background:rgba(207,94,26,.52)}
 html[data-theme="oled"] .rail .ibtn[aria-current=page],html[data-theme="oled"] .rail .ibtn[aria-current=true]{color:var(--mintink);
-  background:linear-gradient(180deg,#8ff0b9,#74e3a4);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(116,227,164,.3)}
+  background:#74e3a4;box-shadow:none}
 /* phone: round buttons that don't get squeezed, so the selected one is a circle */
 @media(max-width:720px){
   .rail{padding-left:6px;padding-right:6px}
   .rail .ibtn{flex:none;width:31px;height:31px;border-radius:50%}
   .rail .ibtn svg{width:18px;height:18px}
+}
+/* tablet: a bigger side bar */
+@media(min-width:721px) and (max-width:1199.98px){
+  .app{grid-template-columns:96px minmax(0,1fr)}
+  .rail{gap:14px}
+  .rgroup{gap:6px}
+  .rail .ibtn{width:54px;height:54px}
+  .rail .ibtn svg{width:24px;height:24px}
+  .logo{width:44px;height:44px}
+}
+/* tablet lying down (less height): a bit smaller so the bar still floats clear of the edges */
+@media(min-width:721px) and (max-width:1199.98px) and (max-height:820px){
+  .rail{gap:8px;padding-top:14px;padding-bottom:14px}
+  .rgroup{gap:3px}
+  .rail .ibtn{width:44px;height:44px}
+  .rail .ibtn svg{width:21px;height:21px}
+  .logo{width:38px;height:38px}
+}
+/* tablet: groups stacked in order (no absolute centering), so they never run into each other */
+@media(min-width:721px) and (max-width:1199.98px){
+  .rail .navg{position:static;transform:none}
+  .rail .bottom{margin-top:auto}
+}
+@media(min-width:721px) and (max-width:1199.98px) and (max-height:820px){
+  .rail{gap:4px;padding-top:10px;padding-bottom:10px}
+  .rgroup{padding:2px;gap:3px}
+  .rail .ibtn{width:42px;height:42px}
 }
