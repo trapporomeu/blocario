@@ -9,7 +9,7 @@
   const lista = $("#lista"), vazio = $("#vazio"), busca = $("#busca"), filtroVersao = $("#versao");
 
   // qual jogo abrir para cada versão
-  const JOGO_DA_VERSAO = { "26.3": "26-3", "1.12": "l-eaglercraft-1-12-2-wasm-gc", "1.8": "l-eaglercraft-1-8-8", "1.5.2": "l-eaglercraft-1-5-2", "Outra": "l-eaglercraft-1-8-8" };
+  const JOGO_DA_VERSAO = { "26.4": "26-4", "26.3": "26-3", "1.12": "l-eaglercraft-1-12-2-wasm-gc", "1.8": "l-eaglercraft-1-8-8", "1.5.2": "l-eaglercraft-1-5-2", "Outra": "l-eaglercraft-1-8-8" };
   const COR_MC = { 0: "#000", 1: "#00a", 2: "#0a0", 3: "#0aa", 4: "#a00", 5: "#a0a", 6: "#fa0", 7: "#aaa", 8: "#555", 9: "#55f", a: "#5f5", b: "#5ff", c: "#f55", d: "#f5f", e: "#ff5", f: "#fff" };
 
   let servidores = [], versoes = [];
@@ -156,7 +156,7 @@
     if (e.target.closest("[data-entrar-srv]")) {
       try { await navigator.clipboard.writeText(s.endereco); B.aviso("Endereço copiado! No jogo: Multiplayer › Direct Connect › cole.", "ok", 5000); }
       catch (err) { prompt((window.BlocarioIdioma ? window.BlocarioIdioma.t : (x) => x)("Copie o endereço do servidor:"), s.endereco); }
-      setTimeout(() => { location.href = "../play/jogo.html?id=" + encodeURIComponent(JOGO_DA_VERSAO[s.versao] || "26-3"); }, 1200);
+      setTimeout(() => { location.href = "../play/jogo.html?id=" + encodeURIComponent(JOGO_DA_VERSAO[s.versao] || "26-4"); }, 1200);
       return;
     }
     if (e.target.closest("[data-votar]")) {

@@ -33,15 +33,28 @@
 */
 window.BLOCARIO_JOGOS = [
   {
+    id: "26-4",
+    nome: "Eaglercraft 26.4",
+    titulo: "Eaglercraft 26.4",
+    descricao: "A versão mais nova do Eaglercraft, com os blocos, mobs e biomas mais recentes.",
+    pasta: "games/26.4/",
+    bioma: "nether",
+    selo: "Novo",
+    tipo: "Versão",
+    popularidade: 130,
+    adicionado: "2026-12-14",
+    nuvem: { bancos: "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_8_8_worlds$" }
+  },
+  {
     id: "26-3",
     nome: "Eaglercraft 26.3",
     titulo: "Eaglercraft 26.3",
     descricao: "Uma versão recente no navegador, com blocos, mobs e biomas novos em cima dos clássicos.",
     pasta: "games/26.3/",
     bioma: "nether",
-    selo: "Novo",
+    selo: "Versão",
     tipo: "Versão",            // grupo no filtro "Tipo" (sem ele, usa o selo)
-    popularidade: 120,
+    popularidade: 110,
     adicionado: "2026-12-12",
     nuvem: { bancos: "^_net_lax1dude_eaglercraft_v1_8_internal_PlatformFilesystem_1_8_8_worlds$" }   // regex com o nome dos bancos IndexedDB dos mundos
   }

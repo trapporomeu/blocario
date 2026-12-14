@@ -18,8 +18,8 @@
     return capas[j.id];
   }
 
-  // "Jogar agora" abre o último jogo escolhido na página Jogar (ou o 26.3)
-  const escolhido = porId(ler("selecionado", "")) || porId("26-3") || jogos[0];
+  // "Jogar agora" abre o último jogo escolhido na página Jogar (ou o 26.4)
+  const escolhido = porId(ler("selecionado", "")) || porId("26-4") || jogos[0];
   if (escolhido) document.querySelectorAll("[data-jogar-agora]").forEach((a) => a.href = linkJogo(escolhido));
   document.querySelectorAll("[data-total-jogos]").forEach((b) => b.textContent = jogos.length);
 
@@ -31,7 +31,7 @@
   biomas.forEach((b, i) => gf.drawImage(capa({ id: "fundo-" + b, bioma: b }), i * 320, 0));
 
   // ---------- leque com 3 jogos em destaque ----------
-  const destaques = ["l-eaglercraft-1-8-8", "26-3", "l-eaglercraft-1-12-2-wasm-gc"].map(porId).filter(Boolean);
+  const destaques = ["l-eaglercraft-1-8-8", "26-4", "l-eaglercraft-1-12-2-wasm-gc"].map(porId).filter(Boolean);
   const leque = $("#leque");
   destaques.forEach((j, i) => {
     const li = document.createElement("li");
@@ -74,7 +74,7 @@
     ["Indev", "2010", "Chegam o crafting e os mobs", "floresta"],
     ["Alpha", "2010", "Sobrevivência, redstone e o Nether", "deserto"],
     ["Beta", "2010–2011", "Camas, pistões, fome e vilas", "oceano"],
-    ["Versão", "2011 → hoje", "Do 1.0 ao 26.3, com o 1.8.8 do PvP", "neve"],
+    ["Versão", "2011 → hoje", "Do 1.0 ao 26.4, com o 1.8.8 do PvP", "neve"],
     ["Cliente", "comunidade", "Clientes PvP com mods e mais FPS", "nether"],
     ["Especial", "extras", "Mobile, 4k, Scratch e outros", "cerejeira"]
   ];

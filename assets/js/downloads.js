@@ -8,12 +8,12 @@
   const RAIZ = document.documentElement.dataset.raiz || "../";
   const url = (j) => RAIZ + j.pasta.replace(/\/?$/, "/") + (j.arquivo || "index.html");
   const arquivoBaixado = (j) => (j.titulo || j.nome).replace(/[\\/:*?"<>|]+/g, " ").trim() + ".html";
-  const mb = (j) => ((j.descricao || "").match(/\((\d+) MB\)\s*$/) || [])[1] || (j.id === "26-3" ? "76" : "");
+  const mb = (j) => ((j.descricao || "").match(/\((\d+) MB\)\s*$/) || [])[1] || (j.id === "26-4" ? "78" : j.id === "26-3" ? "76" : "");
   const semTamanho = (d) => String(d || "").replace(/\s*\(\d+ MB\)\s*$/, "");
 
   // os mais procurados primeiro
   const DESTAQUES = [
-    ["26-3", "A versão mais nova e mais completa, com blocos, mobs e biomas recentes."],
+    ["26-4", "A versão mais nova e mais completa, com blocos, mobs e biomas recentes."],
     ["l-eaglercraft-1-8-8", "A versão mais usada nos servidores e no PvP."],
     ["l-eaglercraft-1-12-2-wasm-gc", "A 1.12.2, rápida nos navegadores recentes."],
     ["l-eaglercraft-1-5-2", "A versão clássica do Eaglercraft, leve e estável."]

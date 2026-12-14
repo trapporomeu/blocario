@@ -9,7 +9,7 @@
   const lista = $("#lista"), vazio = $("#vazio"), busca = $("#busca"), filtroVersao = $("#versao"), filtroModo = $("#modo");
 
   // qual jogo abrir para cada versão (o mesmo da página Servidores)
-  const JOGO_DA_VERSAO = { "26.3": "26-3", "1.12": "l-eaglercraft-1-12-2-wasm-gc", "1.8": "l-eaglercraft-1-8-8", "1.5.2": "l-eaglercraft-1-5-2", "Outra": "l-eaglercraft-1-8-8" };
+  const JOGO_DA_VERSAO = { "26.4": "26-4", "26.3": "26-3", "1.12": "l-eaglercraft-1-12-2-wasm-gc", "1.8": "l-eaglercraft-1-8-8", "1.5.2": "l-eaglercraft-1-5-2", "Outra": "l-eaglercraft-1-8-8" };
   let mundos = [];
 
   function duracao(desde) {

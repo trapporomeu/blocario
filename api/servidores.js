@@ -8,7 +8,7 @@ import { q, um } from "./_lib/db.js";
 import { rota, metodo, ErroHttp, usuarioAtual, exigirUsuario } from "./_lib/http.js";
 import { garantirTabelas } from "./_lib/migracoes.js";
 
-export const VERSOES = ["26.3", "1.12", "1.8", "1.5.2", "Outra"];
+export const VERSOES = ["26.4", "26.3", "1.12", "1.8", "1.5.2", "Outra"];
 const MAX_POR_CONTA = 3;
 const ENDERECO = /^wss?:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?(\/[\w\-./~%]*)?$/i;
 

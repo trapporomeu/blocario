@@ -9,7 +9,7 @@ import { q, um } from "./_lib/db.js";
 import { rota, metodo, ErroHttp, usuarioAtual, exigirUsuario } from "./_lib/http.js";
 import { garantirTabelas } from "./_lib/migracoes.js";
 
-const VERSOES = ["26.3", "1.12", "1.8", "1.5.2", "Outra"];
+const VERSOES = ["26.4", "26.3", "1.12", "1.8", "1.5.2", "Outra"];
 const MODOS = ["Sobrevivência", "Criativo", "Aventura", "Hardcore"];
 const HORAS = 6;
 const MAX_POR_CONTA = 2;
