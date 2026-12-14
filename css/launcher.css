@@ -1067,3 +1067,8 @@ html[data-theme="oled"] .gb-quit:hover{background:var(--mint2);color:var(--minti
 .legal .panel ul{margin:8px 0 0;padding-left:20px}
 .legal .panel li{margin:6px 0;color:var(--mute)}
 .legal .panel li b{color:var(--ink)}
+/* phone and tablet: the nav bar is see-through like the panels */
+@media(max-width:1024px){
+  .rail{background:var(--pill);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+@media(max-width:720px){.rail{border-top:1px solid var(--line)}}
