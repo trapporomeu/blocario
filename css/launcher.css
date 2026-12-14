@@ -1067,8 +1067,18 @@ html[data-theme="oled"] .gb-quit:hover{background:var(--mint2);color:var(--minti
 .legal .panel ul{margin:8px 0 0;padding-left:20px}
 .legal .panel li{margin:6px 0;color:var(--mute)}
 .legal .panel li b{color:var(--ink)}
-/* phone and tablet: the nav bar is see-through like the panels */
+/* phone and tablet: the nav bar floats over the page, rounded and see-through like the panels */
 @media(max-width:1024px){
-  .rail{background:var(--pill);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .rail{background:var(--pill);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px #0008}
+  .rgroup,html[data-theme="oled"] .rgroup{background:transparent}
 }
-@media(max-width:720px){.rail{border-top:1px solid var(--line)}}
+@media(max-width:720px){
+  .rail{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px 8px;border-radius:26px;gap:2px}
+  .rgroup{padding:0;gap:2px}
+  .app{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+@media(min-width:721px) and (max-width:1024px){
+  .app{grid-template-columns:86px minmax(0,1fr)}
+  .rail{margin:12px 0 12px 12px;border-radius:26px}
+  html[data-theme="oled"] .rail{border-right:1px solid var(--line)}
+}
