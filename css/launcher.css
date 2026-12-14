@@ -1121,3 +1121,11 @@ html[data-theme="oled"] .rail .ibtn[aria-current=page],html[data-theme="oled"] .
   .rgroup{padding:2px;gap:3px}
   .rail .ibtn{width:42px;height:42px}
 }
+/* phone / small tablet bottom bar: buttons grow with the screen (31px on a small phone, up to 48px) */
+@media(max-width:720px){
+  .rail{gap:clamp(0px,calc(2vw - 6px),8px);padding:clamp(6px,1.2vw,9px) clamp(4px,1.5vw,12px)}
+  .rgroup{gap:clamp(1px,calc(1.6vw - 4px),6px)}
+  .rail .ibtn{width:clamp(30px,calc((100vw - 64px) / 11.6),48px);height:clamp(30px,calc((100vw - 64px) / 11.6),48px)}
+  .rail .ibtn svg{width:clamp(18px,3.4vw,23px);height:clamp(18px,3.4vw,23px)}
+  .app{padding-bottom:calc(clamp(30px,calc((100vw - 64px) / 11.6),48px) + 44px + env(safe-area-inset-bottom))}
+}
