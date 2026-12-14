@@ -1,0 +1,7 @@
+Chromium Client - offline version
+
+1. Unzip this whole folder (right-click > Extract All).
+2. Double-click "Chromium Launcher.html".
+3. Keep all the files together in the same folder.
+
+Works best in Chrome or Edge. Get the newest version any time at https://chromiumclient.com

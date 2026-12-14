@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#0e0e11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chromium Client</title>
+<style>
+  html,body{margin:0;height:100%;background:#0e0e11;color:#a9a7b4;font:14px system-ui,sans-serif}
+  body{display:grid;place-items:center}
+  .b{width:min(320px,70vw);height:6px;border-radius:3px;background:#24242b;overflow:hidden;margin-top:12px}
+  .b i{display:block;height:100%;width:0;background:#7c6cff;transition:width .2s}
+  h1{margin:0;font-size:18px;color:#f2f1f5;font-weight:600}
+</style>
+</head>
+<body>
+<div><h1>Chromium Client</h1><div id="t">Downloading the game...</div><div class="b"><i id="bar"></i></div></div>
+<script>
+/*feather-parts*/ /* FeatherLauncher: GitHub takes files up to 100 MB, so this client's page is stored in pieces
+   (PARTS below). They are downloaded, joined, and opened as one page, the same as the offline file. */
+(async function () {
+  "use strict";
+  var PARTS = ["Chromium-Client-vanilla.html.0", "Chromium-Client-vanilla.html.1", "Chromium-Client-vanilla.html.2", "Chromium-Client-vanilla.html.3", "Chromium-Client-vanilla.html.4"], TOTAL = 288172920;
+  var bar = document.getElementById("bar"), t = document.getElementById("t"), got = 0, bufs = [];
+  try {
+    for (var i = 0; i < PARTS.length; i++) {
+      var r = await fetch(PARTS[i]);
+      if (!r.ok) throw new Error(PARTS[i] + ": HTTP " + r.status);
+      var rd = r.body.getReader(), chunks = [];
+      for (;;) {
+        var x = await rd.read();
+        if (x.done) break;
+        chunks.push(x.value); got += x.value.length;
+        bar.style.width = (got / TOTAL * 100).toFixed(1) + "%";
+        t.textContent = "Downloading the game... " + Math.round(got / 1048576) + " of " + Math.round(TOTAL / 1048576) + " MB";
+      }
+      bufs.push(new Blob(chunks));
+    }
+    t.textContent = "Starting...";
+    var dir = location.href.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
+    var head = (await bufs[0].text()).replace('<base href="" data-feather-base>',
+      '<base href="' + dir.replace(/"/g, "%22") + '" data-feather-base><script data-feather-base>window.__featherSearch = ' +
+      JSON.stringify(location.search).replace(/</g, "\\u003c") + ';<\/script>');
+    var url = URL.createObjectURL(new Blob([head].concat(bufs.slice(1)), {type: "text/html"}));
+    location.replace(url + location.hash);
+  } catch (e) {
+    t.textContent = "Couldn't load the game: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>
