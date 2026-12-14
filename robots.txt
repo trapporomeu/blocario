@@ -4,4 +4,4 @@ Allow: /
 Disallow: /clients/
 Disallow: /api/
 
-Sitemap: https://blocario.vercel.app/sitemap.xml
+Sitemap: https://coal-launcher.vercel.app/sitemap.xml

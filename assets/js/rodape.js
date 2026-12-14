@@ -26,7 +26,7 @@
         </label>
       </div>
       ${coluna("Jogar", [["Jogar agora", R + "play/jogo.html?id=" + encodeURIComponent((() => { try { return localStorage.getItem("blocario.selecionado") || "26-4"; } catch (e) { return "26-4"; } })())], ["Todas as versões", R + "play/"], ["Versões antigas", R + "play/?tipo=Classic"], ["Downloads offline", R + "downloads/"], ["Skins", R + "skins/"]])}
-      ${coluna("Comunidade", [["Servidores", R + "servidores/"], ["Mundos compartilhados", R + "mundos/"], ["Notícias", R + "noticias/"], ["Como jogar", R + "guia/"], ["Perguntas frequentes", R + "#perguntas"], ["GitHub", "https://github.com/trapporomeu/blocario", true]])}
+      ${coluna("Comunidade", [["Servidores", R + "servidores/"], ["Mundos compartilhados", R + "mundos/"], ["Notícias", R + "noticias/"], ["Como jogar", R + "guia/"], ["Perguntas frequentes", R + "#perguntas"], ["GitHub", "https://github.com/trapporomeu/coal-launcher", true]])}
       ${coluna("Legal", [["Termos de uso", R + "termos/"], ["Privacidade", R + "privacidade.html"], ["Créditos", R + "creditos/"], ["Contato", R + "privacidade.html#contato"]])}
     </div>
     <div class="rodape-base">

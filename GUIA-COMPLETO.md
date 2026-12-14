@@ -7,7 +7,7 @@ qualquer etapa e continuar outro dia.
 **O que já está pronto (eu fiz):** o site inteiro (páginas Jogar e Skins, os 149
 jogos, login, amigos, mensagens, backup dos mundos, espaços de anúncio) e o
 servidor multiplayer que roda no seu PC. Tudo isso já está guardado no GitHub em
-https://github.com/trapporomeu/blocario.
+https://github.com/trapporomeu/coal-launcher.
 
 **O que falta (você faz):** criar as contas nos serviços (banco de dados e
 hospedagem), colar algumas chaves e ligar o servidor quando quiser jogar com
@@ -155,7 +155,7 @@ enviar uma mudança para o GitHub, ela atualiza o site sozinha.
 5. Clique em **Deploy** e espere. Pode demorar alguns minutos, porque os jogos
    são grandes (cerca de 3 GB no total).
 6. No fim aparece uma tela de parabéns com o endereço do seu site, algo como
-   **https://blocario.vercel.app** (ou parecido). Esse é o seu site no ar.
+   **https://coal-launcher.vercel.app** (ou parecido). Esse é o seu site no ar.
    Mande para os amigos!
 
 ### 3.3 Se o deploy der erro
@@ -322,7 +322,7 @@ Sem isso, o login por e-mail e senha já funciona. Com isso, aparece o botão
 3. Preencha:
    - nome do app: `Blocário`;
    - e-mail de suporte: o seu;
-   - domínio do site: o endereço da Vercel (ex.: `blocario.vercel.app`);
+   - domínio do site: o endereço da Vercel (ex.: `coal-launcher.vercel.app`);
    - link da política de privacidade: `https://SEU-SITE/privacidade.html`;
    - e-mail de contato do desenvolvedor: o seu.
 4. Escopos: só os básicos (`openid`, `email`, `profile`). Não adicione outros.
