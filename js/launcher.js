@@ -132,6 +132,9 @@ $(".main").insertAdjacentHTML("afterbegin", `
     ${APP ? "" : `<button class="inst" type="button" id="instApp" data-tip="Installs CoalLauncher as an app on this device.&#10;&#10;It opens in its own window, like a normal app. Every version you play is saved, so it works without the internet next time." aria-label="Install app: CoalLauncher in its own window, and versions you've played work offline">${ICON.app}<div><small>Own window, plays offline</small><b>Install app</b></div></button>`}
     <a class="user" href="settings#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden></span></a>
   </header>`);
+/* credit at the end of every page (not over the game) */
+if (document.body.dataset.page !== "play")
+  $(".main").insertAdjacentHTML("beforeend", `<p class="createdby">Created by <a href="https://trapporomeu.github.io" target="_blank" rel="noopener">Romeu Carvalho</a></p>`);
 document.body.insertAdjacentHTML("beforeend", `
   <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
     <div class="bar"><strong id="pTitle"></strong><a class="btn play" id="pNew" target="_blank" rel="noopener">Open in new tab</a><button class="btn ghost" type="button" id="pFull">Fullscreen</button><button class="btn ghost" type="button" id="pReport" data-report="">Report a problem</button><button class="btn ghost" type="button" id="pClose">Close</button></div>
