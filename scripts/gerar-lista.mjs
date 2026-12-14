@@ -26,7 +26,7 @@ const GRUPOS = [
     desc: "Minecraft Beta (2010–2011): camas, pistões, fome e vilas foram chegando." },
   { selo: "Cliente", bioma: "nether", teste: /client|precision|eaglymc|n0va|novix|eaglercraftz/i,
     desc: "Cliente feito em cima do Eaglercraft, com mods de interface e ajustes de desempenho." },
-  { selo: "Especial", bioma: "cerejeira", teste: /scratch|4k|minicraft|mobile|eaglet|koneclient/i,
+  { selo: "Especial", bioma: "cerejeira", teste: /scratch|4k|minicraft|mobile|pocket|eaglet|koneclient/i,
     desc: "Um jogo diferente no estilo Minecraft." },
   { selo: "Versão", bioma: "neve", teste: /./,
     desc: null }   // descrição montada com o número da versão

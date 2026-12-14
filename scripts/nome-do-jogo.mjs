@@ -13,7 +13,9 @@ const CASOS_ESPECIAIS = {
   "mc4k": "Minecraft 4k",
   "eagler-indev": "Eaglercraft Indev",
   "Eaglercraft Mobile": "Eaglercraft Mobile",
-  "eaglercraft-26.3": "Eaglercraft 26.3 Zeus"        // o 26.3 principal fica em games/jogos.js
+  "eaglercraft-26.3": "Eaglercraft 26.3 Zeus",       // o 26.3 principal fica em games/jogos.js
+  "Eaglercraft-Indev-20100218-0016-JS": "Eaglercraft Indev 20100218-0016 (JS)",
+  "Eaglercraft-Indev-20100218-0016-WASM-GC": "Eaglercraft Indev 20100218-0016 (WASM-GC)"
 };
 
 // palavras com a grafia certa (o resto ganha a primeira letra maiúscula)
