@@ -1082,3 +1082,16 @@ html[data-theme="oled"] .gb-quit:hover{background:var(--mint2);color:var(--minti
   .rail{margin:12px 0 12px 12px;border-radius:26px}
   html[data-theme="oled"] .rail{border-right:1px solid var(--line)}
 }
+/* the current page's button gets an ember-tinted glass background, on desktop and phone */
+.rail .ibtn[aria-current=page],.rail .ibtn[aria-current=true]{color:#fff3ea;
+  background:linear-gradient(180deg,rgba(255,179,128,.34),rgba(207,94,26,.26));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(255,179,128,.28),0 4px 14px rgba(207,94,26,.35)}
+.rail .ibtn[aria-current=page]:hover,.rail .ibtn[aria-current=true]:hover{background:linear-gradient(180deg,rgba(255,179,128,.42),rgba(207,94,26,.32))}
+html[data-theme="oled"] .rail .ibtn[aria-current=page],html[data-theme="oled"] .rail .ibtn[aria-current=true]{color:var(--mintink);
+  background:linear-gradient(180deg,#8ff0b9,#74e3a4);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(116,227,164,.3)}
+/* phone: round buttons that don't get squeezed, so the selected one is a circle */
+@media(max-width:720px){
+  .rail{padding-left:6px;padding-right:6px}
+  .rail .ibtn{flex:none;width:31px;height:31px;border-radius:50%}
+  .rail .ibtn svg{width:18px;height:18px}
+}
