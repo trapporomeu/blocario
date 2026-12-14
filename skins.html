@@ -115,6 +115,11 @@ body[data-page="skins"] .page{margin-inline:auto;width:100%;max-width:1100px}
             <p class="lead" style="font-size:15px;margin-bottom:14px">Pick one to start with. Or upload your own: any 64x64 or 64x32 skin works.</p>
             <div class="skpre" id="skPre"></div>
           </div>
+          <div class="panel">
+            <h2>CoalLauncher skins</h2>
+            <p class="lead" style="font-size:15px;margin-bottom:14px">50 skins drawn for this site, from knights and ninjas to a capoeira player and a gaúcho.</p>
+            <div class="skpre" id="skOurs"></div>
+          </div>
           <div class="panel skwhere" id="skWhere">
             <h2>Where your skin shows up</h2>
           </div>
@@ -125,6 +130,7 @@ body[data-page="skins"] .page{margin-inline:auto;width:100%;max-width:1100px}
 </div>
 <script src="js/clients.js"></script>
 <script src="js/skins.js?v=2"></script>
+<script src="assets/js/skins-gerador.js?v=3"></script>
 <script src="js/launcher.js?v=44"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script>
@@ -164,7 +170,11 @@ const STARTERS = [
   {id: "noor", name: "Noor", slim: true}, {id: "sunny", name: "Sunny"}, {id: "zuri", name: "Zuri"}
 ];
 const starterSrc = s => `images/skins/${s.id}.png`;
-const starter = (s, slim) => S.fromSrc(starterSrc(s, slim));
+/* our own skins (ex-Blocário) are drawn by code from a recipe: assets/js/skins-gerador.js */
+const OUR_NAMES = ["Knight", "Ninja", "Robot", "Pirate", "Wizard", "Farmer", "Astronaut", "Zombie", "Skeleton", "Doctor", "Chef", "Explorer", "Neon hacker", "Firefighter", "Police officer", "King", "Queen", "Vampire", "Ghost", "Goalkeeper", "Surfer", "Capoeira player", "Gaúcho", "Cangaceiro", "Fisher", "Lumberjack", "Miner", "Scientist", "Teacher", "Student", "Skater", "Gamer", "DJ", "Detective", "Soldier", "Sailor", "Pilot", "Secret agent", "Princess", "Witch", "Elf", "Blacksmith", "Viking", "Samurai", "Cowboy", "Diver", "Santa", "Clown", "Superhero", "Mail carrier"];
+const B = window.BlocarioSkins;
+const OURS = B ? B.lista.map((r, i) => ({id: "c-" + i, name: OUR_NAMES[i] || r.nome, gen: r})) : [];
+const starter = (s, slim) => s.gen ? Promise.resolve(B.gerar(s.gen)) : S.fromSrc(starterSrc(s, slim));
 
 /* ---------- the page ---------- */
 /* slim (3px) arm skins leave the last 2 columns of the right arm's back (x 54-55) empty */
@@ -187,7 +197,7 @@ async function show() {
   $("#skSave").hidden = $("#skDel").hidden = !cur;
   if (cur) { $("#skSave").href = cur.png; $("#skSave").download = (cur.name || "skin").replace(/[^\w.-]+/g, "_").replace(/(\.png)?$/i, ".png"); }
   $$("#skModel [data-slim]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.slim === "1") === !!(cur && cur.slim))));
-  $$("#skPre [data-id]").forEach(b => b.setAttribute("aria-pressed", String(!!cur && cur.starter === b.dataset.id)));
+  $$("#skPre [data-id], #skOurs [data-id]").forEach(b => b.setAttribute("aria-pressed", String(!!cur && cur.starter === b.dataset.id)));
 }
 async function use(canvas, opt, msg) {
   try {
@@ -241,11 +251,13 @@ $("#skLook").addEventListener("submit", async e => {
 /* starter skin buttons */
 $("#skPre").innerHTML = STARTERS.map(s => `<button type="button" data-id="${s.id}" aria-pressed="false"><canvas width="16" height="32"></canvas><span>${esc(s.name)}</span></button>`).join("");
 STARTERS.forEach(async s => { const b = $(`#skPre [data-id="${s.id}"]`); drawSkin(b.querySelector("canvas"), await starter(s, s.slim), s.slim, false); });
-$("#skPre").addEventListener("click", async e => {
+$("#skOurs").innerHTML = OURS.map(s => `<button type="button" data-id="${s.id}" aria-pressed="false"><canvas width="16" height="32"></canvas><span>${esc(s.name)}</span></button>`).join("");
+OURS.forEach(async s => drawSkin($(`#skOurs [data-id="${s.id}"]`).querySelector("canvas"), await starter(s), false, false));
+[$("#skPre"), $("#skOurs")].forEach(grid => grid.addEventListener("click", async e => {
   const b = e.target.closest("[data-id]"); if (!b) return;
-  const s = STARTERS.find(x => x.id === b.dataset.id);
+  const s = STARTERS.concat(OURS).find(x => x.id === b.dataset.id);
   use(await starter(s, !!s.slim), {slim: !!s.slim, name: s.name, starter: s.id}, `${s.name} skin saved`);
-});
+}));
 
 /* ---------- which clients get the skin ---------- */
 /* No skins at all in these old versions; these keep skins in their own way the launcher can't write yet */
