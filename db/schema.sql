@@ -130,3 +130,6 @@ create table if not exists mundos (
   expira_em   timestamptz not null
 );
 create index if not exists mundos_expira on mundos (expira_em);
+
+-- ---------- v5: CoalLauncher world backups ----------
+alter table saves add column if not exists meta text;

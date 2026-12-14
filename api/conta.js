@@ -12,17 +12,17 @@ const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function validarNome(nome) {
   nome = String(nome || "").trim();
-  if (!/^[A-Za-z0-9_]{3,16}$/.test(nome)) throw new ErroHttp(400, "O nome precisa ter de 3 a 16 letras, números ou _ (sem espaço).");
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(nome)) throw new ErroHttp(400, "The name needs 3 to 16 letters, numbers or _ (no spaces).");
   return nome;
 }
 function validarEmail(email) {
   email = String(email || "").trim().toLowerCase();
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ErroHttp(400, "Digite um e-mail válido.");
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ErroHttp(400, "Type a valid email address.");
   return email;
 }
 function validarSenha(senha) {
   senha = String(senha || "");
-  if (senha.length < 6 || senha.length > 200) throw new ErroHttp(400, "A senha precisa ter pelo menos 6 caracteres.");
+  if (senha.length < 6 || senha.length > 200) throw new ErroHttp(400, "The password needs at least 6 characters.");
   return senha;
 }
 
@@ -49,8 +49,8 @@ export default rota(async (req, res, corpo) => {
     const nome = validarNome(corpo.nome);
     const email = validarEmail(corpo.email);
     const senha = validarSenha(corpo.senha);
-    if (await um("select 1 from usuarios where lower(email) = $1", [email])) throw new ErroHttp(409, "Já existe uma conta com esse e-mail. Use \"Entrar\".");
-    if (await um("select 1 from usuarios where lower(nome) = lower($1)", [nome])) throw new ErroHttp(409, "Esse nome de jogador já está em uso.");
+    if (await um("select 1 from usuarios where lower(email) = $1", [email])) throw new ErroHttp(409, "There is already an account with that email. Use \"Sign in\".");
+    if (await um("select 1 from usuarios where lower(nome) = lower($1)", [nome])) throw new ErroHttp(409, "That player name is taken.");
     const u = await um("insert into usuarios (nome, email, senha_hash) values ($1, $2, $3) returning id", [nome, email, await gerarHash(senha)]);
     await criarSessao(req, res, u.id);
     return { usuario: await perfil(u.id) };
@@ -62,10 +62,10 @@ export default rota(async (req, res, corpo) => {
     const u = login.includes("@")
       ? await um("select id, senha_hash, google_id from usuarios where lower(email) = lower($1)", [login])
       : await um("select id, senha_hash, google_id from usuarios where lower(nome) = lower($1)", [login]);
-    if (u && !u.senha_hash && u.google_id) throw new ErroHttp(400, "Essa conta foi criada com o Google. Use \"Continuar com Google\".");
+    if (u && !u.senha_hash && u.google_id) throw new ErroHttp(400, "This account was made with Google. Use \"Continue with Google\".");
     if (!u || !(await conferirSenha(senha, u.senha_hash))) {
       await esperar(600);                       // atrasa quem tenta adivinhar senha
-      throw new ErroHttp(401, "E-mail ou senha incorretos.");
+      throw new ErroHttp(401, "Wrong email/name or password.");
     }
     await criarSessao(req, res, u.id);
     return { usuario: await perfil(u.id) };
@@ -74,10 +74,10 @@ export default rota(async (req, res, corpo) => {
   if (corpo.acao === "nome") {
     const eu = await exigirUsuario(req);
     const nome = validarNome(corpo.nome);
-    if (await um("select 1 from usuarios where lower(nome) = lower($1) and id <> $2", [nome, eu.id])) throw new ErroHttp(409, "Esse nome de jogador já está em uso.");
+    if (await um("select 1 from usuarios where lower(nome) = lower($1) and id <> $2", [nome, eu.id])) throw new ErroHttp(409, "That player name is taken.");
     await q("update usuarios set nome = $1 where id = $2", [nome, eu.id]);
     return { usuario: await perfil(eu.id) };
   }
 
-  throw new ErroHttp(400, "Ação desconhecida.");
+  throw new ErroHttp(400, "Unknown action.");
 });

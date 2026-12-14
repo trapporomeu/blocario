@@ -14,7 +14,7 @@ function redirecionar(res, url) {
   res.setHeader("Cache-Control", "no-store");
   res.end();
 }
-const voltaSegura = (v) => (typeof v === "string" && /^\/(?!\/)/.test(v) ? v : "/play/");
+const voltaSegura = (v) => (typeof v === "string" && /^\/(?!\/)/.test(v) ? v : "/");
 const comAviso = (url, aviso) => url + (url.includes("?") ? "&" : "?") + "login=" + aviso;
 
 // Gera um nome de jogador válido e livre a partir do nome do Google.

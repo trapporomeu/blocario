@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open worlds · CoalLauncher</title>
+<!-- seo -->
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1816">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=52">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+<style>
+.ctop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.ctop .grow{flex:1 1 220px;min-height:46px;border-radius:12px;border:1px solid #ffffff22;background:#12100f;padding:0 14px;font-size:16px;color:inherit}
+.ctop select{min-height:46px;border-radius:12px;border:1px solid #ffffff22;background:#12100f;padding:0 12px;color:inherit;font-size:15px}
+.crow{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.crow:first-child{border-top:0}
+.cico{width:56px;height:56px;flex:none;border-radius:12px;image-rendering:pixelated;display:grid;place-items:center;font:700 24px "Silkscreen",monospace;color:#fff}
+.ctxt{flex:1;min-width:0}
+.ctxt b{font-size:18px;font-weight:800}
+.ctxt .tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.ctxt .tags span{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#ffffff14;color:#dad7d4}
+.ctxt .tags span.live{background:#4ade8022;color:#4ade80}
+.ctxt p{margin:4px 0 0;color:#dad7d4;font-size:15px;overflow-wrap:anywhere}
+.ctxt code{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.cbtns2{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.cbtns2 .votes{font-weight:800;font-variant-numeric:tabular-nums;text-align:center;min-width:52px;line-height:1.1}
+.cbtns2 .votes small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
+.cform{display:grid;gap:12px}
+.cform label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.cform input,.cform select,.cform textarea{min-height:44px;border-radius:12px;border:1px solid #ffffff22;background:#12100f;padding:8px 12px;font-size:15px;color:inherit;font-family:inherit}
+.cform textarea{min-height:70px;resize:vertical}
+.cmsg2{margin:0;font-size:14px}
+.cmsg2.bad{color:#ffb4b4}.cmsg2.ok{color:#86efac}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.cgrid .panel{margin-bottom:0}
+@media (max-width:860px){.cgrid{grid-template-columns:1fr}.crow{flex-wrap:wrap}.cbtns2{width:100%;justify-content:flex-start}}
+</style>
+</head>
+<body data-page="open-worlds" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page">
+      <h1 class="h">Open worlds</h1>
+      <p class="lead">Worlds players opened to friends right now. Grab the code, then in the game: Multiplayer › Direct Connect › Join Shared World. Each world leaves the list by itself after a few hours.</p>
+      <div class="cgrid">
+        <div class="panel">
+          <div class="ctop"><input class="grow" id="q" type="search" placeholder="Search worlds" aria-label="Search worlds"><select id="ver" aria-label="Version"><option value="">All versions</option></select><select id="mode" aria-label="Game mode"><option value="">All modes</option></select></div>
+          <div id="list" aria-live="polite"><p class="fempty">Loading...</p></div>
+        </div>
+        <div class="panel">
+          <h2>Share your world</h2>
+          <p style="margin-bottom:14px">In the game, pause and press Shared World, then Start Shared World. Put the code it shows here.</p>
+          <form class="cform" id="add" autocomplete="off">
+            <label>World name<input id="fNome" maxlength="40" required></label>
+            <label>Version<select id="fVer"></select></label>
+            <label>Game mode<select id="fModo"></select></label>
+            <label>Code<input id="fCod" maxlength="16" placeholder="abcde" spellcheck="false" required></label>
+            <label>Relay (optional)<input id="fRel" maxlength="120" placeholder="wss://relay.deev.is/" spellcheck="false"></label>
+            <label>Description<textarea id="fDesc" maxlength="200" placeholder="What are you building?"></textarea></label>
+            <p class="cmsg2" id="fMsg" role="status" hidden></p>
+            <button class="btn play sm" type="submit">Share world</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js?v=44"></script>
+<script src="js/dropdown.js?v=1"></script>
+<script>
+{
+const {$, $$, esc, toast, buildSlug} = window.L;
+const api = (p, b) => window.CoalAPI ? window.CoalAPI(p, b) : fetch("/api/" + p, {credentials: "same-origin"}).then(r => r.json());
+/* which game to open for each version on the list */
+const GAME = {"26.4": "26-4", "26.3": "26-3", "1.12": "l-eaglercraft-1-12-2-wasm-gc", "1.8": "l-eaglercraft-1-8-8", "1.5.2": "l-eaglercraft-1-5-2", "Outra": "l-eaglercraft-1-8-8"};
+const verName = v => v === "Outra" ? "Other" : v;
+function playLink(ver, join){
+  const gid = GAME[ver] || GAME["1.8"];
+  for (const v of window.VERSIONS) for (const b of v.builds) if (b.gid === gid) return "play.html" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, b);
+  return "versions.html";
+}
+/* a little pixel picture from the name, so every row has its own icon */
+function icon(name, seed){
+  const c = document.createElement("canvas"); c.width = c.height = 8; const g = c.getContext("2d");
+  let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const n = (x * 7 + y * 13 + (seed || 0) * 5 + h) % 5;
+    g.fillStyle = y < 3 ? `hsl(${200 + h % 30} 60% ${62 + n * 3}%)` : y < 4 ? `hsl(${95 + h % 25} 50% ${38 + n * 3}%)` : `hsl(28 35% ${26 + n * 3}%)`;
+    g.fillRect(x, y, 1, 1);
+  }
+  return c.toDataURL();
+}
+const signedIn = () => !!(window.EAG_ACCOUNT && window.EAG_ACCOUNT.user);
+const needSignIn = why => { toast(why); window.EAG_ACCOUNT && window.EAG_ACCOUNT.signIn(); };
+function formMsg(el, text, ok){ el.hidden = !text; el.textContent = text || ""; el.className = "cmsg2 " + (ok ? "ok" : "bad"); }
+
+const MODE = {"Sobrevivência": "Survival", "Criativo": "Creative", "Aventura": "Adventure", "Hardcore": "Hardcore"};
+const modeName = m => MODE[m] || m;
+let all = [], filled = false;
+const since = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)), h = Math.floor(m / 60); return h ? `${h} h${m % 60 ? " " + (m % 60) + " min" : ""}` : `${m} min`; };
+function render(){
+  const q = $("#q").value.trim().toLowerCase(), ver = $("#ver").value, mode = $("#mode").value;
+  const rows = all.filter(w => (!ver || w.versao === ver) && (!mode || w.modo === mode) && (!q || (w.nome + " " + (w.descricao || "") + " " + w.dono).toLowerCase().includes(q)));
+  $("#list").innerHTML = rows.length ? rows.map(w => `<div class="crow">
+      <img class="cico" src="${icon(w.nome, w.id)}" alt="">
+      <span class="ctxt"><b>${esc(w.nome)}</b>
+        <span class="tags"><span>${esc(verName(w.versao))}</span><span>${esc(modeName(w.modo))}</span><span class="live">open ${since(w.criado)}</span></span>
+        ${w.descricao ? `<p>${esc(w.descricao)}</p>` : ""}<code>Code: ${esc(w.codigo)}${w.servidor ? " · relay " + esc(w.servidor) : ""}</code><br><small style="color:var(--mute)">Shared by ${esc(w.dono)}</small></span>
+      <span class="cbtns2"><button class="btn ghost sm" type="button" data-copy="${esc(w.codigo)}">Copy code</button>
+        <a class="btn play sm" href="${esc(playLink(w.versao))}">Open game</a>
+        ${w.meu ? `<button class="btn ghost sm" type="button" data-renew="${w.id}" title="Keep it on the list for longer">Still open</button><button class="xbtn" type="button" data-del="${w.id}" aria-label="Remove ${esc(w.nome)}" title="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>` : ""}</span>
+    </div>`).join("") : `<p class="fempty">${all.length ? "No worlds match that." : "No open worlds right now. Share yours!"}</p>`;
+}
+async function load(){
+  try {
+    const d = await api("mundos"); all = d.mundos || [];
+    if (!filled){ filled = true;
+      const vo = (d.versoes || []).map(v => `<option value="${esc(v)}">${esc(verName(v))}</option>`).join(""), mo = (d.modos || []).map(m => `<option value="${esc(m)}">${esc(modeName(m))}</option>`).join("");
+      $("#ver").insertAdjacentHTML("beforeend", vo); $("#fVer").innerHTML = vo; $("#mode").insertAdjacentHTML("beforeend", mo); $("#fModo").innerHTML = mo; }
+    render();
+  } catch (e) { $("#list").innerHTML = `<p class="fempty">Couldn't load the worlds: ${esc(e.message || e)}</p>`; }
+}
+["#q", "#ver", "#mode"].forEach(s => $(s).addEventListener(s === "#q" ? "input" : "change", render));
+$("#list").addEventListener("click", async e => {
+  const c = e.target.closest("[data-copy]"), r = e.target.closest("[data-renew]"), d = e.target.closest("[data-del]");
+  if (c) Promise.resolve().then(() => navigator.clipboard.writeText(c.dataset.copy)).then(() => toast("Code copied. In the game: Multiplayer › Direct Connect › Join Shared World"), () => toast("Code: " + c.dataset.copy));
+  if (r) try { await api("mundos", {acao: "renovar", id: +r.dataset.renew}); toast("It stays on the list for longer"); load(); } catch (er) { toast(er.message); }
+  if (d){ if (!confirm("Take this world off the list?")) return; try { await api("mundos", {acao: "apagar", id: +d.dataset.del}); toast("World removed"); load(); } catch (er) { toast(er.message); } }
+});
+$("#add").addEventListener("submit", async e => {
+  e.preventDefault(); const m = $("#fMsg");
+  if (!signedIn()) return needSignIn("Sign in to share a world");
+  formMsg(m, "");
+  try {
+    await api("mundos", {acao: "criar", nome: $("#fNome").value, versao: $("#fVer").value, modo: $("#fModo").value, codigo: $("#fCod").value.trim(), servidor: $("#fRel").value.trim(), descricao: $("#fDesc").value});
+    e.target.reset(); formMsg(m, "Your world is on the list!", true); load();
+  } catch (er) { formMsg(m, er.message); }
+});
+document.addEventListener("eag-account", load);
+load(); setInterval(() => { if (!document.hidden) load(); }, 60000);
+}
+</script>
+</body>
+</html>

@@ -22,13 +22,13 @@ export function rota(fn) {
     } catch (e) {
       const status = e.status || 500;
       if (status === 500) console.error(e);
-      res.status(status).json({ erro: status === 500 ? "Erro no servidor." : e.message });
+      res.status(status).json({ erro: status === 500 ? "Server error." : e.message });
     }
   };
 }
 
 export function metodo(req, ...permitidos) {
-  if (!permitidos.includes(req.method)) throw new ErroHttp(405, "Método não permitido.");
+  if (!permitidos.includes(req.method)) throw new ErroHttp(405, "Method not allowed.");
 }
 
 // ---------- senhas ----------
@@ -99,13 +99,13 @@ export async function usuarioAtual(req) {
 
 export async function exigirUsuario(req) {
   const u = await usuarioAtual(req);
-  if (!u) throw new ErroHttp(401, "Entre na sua conta primeiro.");
+  if (!u) throw new ErroHttp(401, "Sign in first.");
   return u;
 }
 
 // Jogo/sala: só letras, números, ponto, hífen e sublinhado.
 export function idValido(v, nome = "jogo") {
   const s = String(v || "");
-  if (!/^[a-z0-9._-]{1,40}$/i.test(s)) throw new ErroHttp(400, `Campo "${nome}" inválido.`);
+  if (!/^[a-z0-9._-]{1,40}$/i.test(s)) throw new ErroHttp(400, `Invalid field "${nome}".`);
   return s;
 }

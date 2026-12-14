@@ -18,8 +18,8 @@ const RELAY = /^wss?:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z
 
 const texto = (v, min, max, nome) => {
   const t = String(v ?? "").replace(/\s+/g, " ").trim();
-  if (t.length < min) throw new ErroHttp(400, `${nome} muito curto.`);
-  if (t.length > max) throw new ErroHttp(400, `${nome} pode ter até ${max} letras.`);
+  if (t.length < min) throw new ErroHttp(400, `${nome} is too short.`);
+  if (t.length > max) throw new ErroHttp(400, `${nome} can have up to ${max} characters.`);
   return t;
 };
 
@@ -48,16 +48,16 @@ export default rota(async (req, res, corpo) => {
   const id = Number(corpo.id) || 0;
 
   if (corpo.acao === "criar") {
-    const nome = texto(corpo.nome, 3, 40, "Nome");
-    const codigo = texto(corpo.codigo, 3, 16, "Código").replace(/\s/g, "");
-    if (!CODIGO.test(codigo)) throw new ErroHttp(400, "O código do mundo tem só letras e números (o jogo mostra, por exemplo, abcde).");
+    const nome = texto(corpo.nome, 3, 40, "Name");
+    const codigo = texto(corpo.codigo, 3, 16, "Code").replace(/\s/g, "");
+    if (!CODIGO.test(codigo)) throw new ErroHttp(400, "The world code is only letters and numbers (the game shows it, for example abcde).");
     const servidor = texto(corpo.servidor, 0, 120, "Relay").replace(/\s/g, "");
-    if (servidor && !RELAY.test(servidor)) throw new ErroHttp(400, "O relay precisa começar com wss://, como wss://relay.deev.is/");
+    if (servidor && !RELAY.test(servidor)) throw new ErroHttp(400, "The relay has to start with wss://, like wss://relay.deev.is/");
     const versao = VERSOES.includes(corpo.versao) ? corpo.versao : "Outra";
     const modo = MODOS.includes(corpo.modo) ? corpo.modo : MODOS[0];
-    const descricao = texto(corpo.descricao, 0, 200, "Descrição");
+    const descricao = texto(corpo.descricao, 0, 200, "Description");
     const n = await um("select count(*)::int as n from mundos where dono_id = $1 and expira_em > now()", [eu.id]);
-    if (n.n >= MAX_POR_CONTA) throw new ErroHttp(400, `Cada conta pode divulgar até ${MAX_POR_CONTA} mundos ao mesmo tempo.`);
+    if (n.n >= MAX_POR_CONTA) throw new ErroHttp(400, `Each account can share up to ${MAX_POR_CONTA} worlds at a time.`);
     const m = await um(
       `insert into mundos (nome, versao, modo, codigo, servidor, descricao, dono_id, expira_em)
        values ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(hours => $8)) returning id`,
@@ -71,15 +71,15 @@ export default rota(async (req, res, corpo) => {
       "update mundos set expira_em = now() + make_interval(hours => $3) where id = $1 and dono_id = $2 returning id",
       [id, eu.id, HORAS]
     );
-    if (!r.length) throw new ErroHttp(404, "Mundo não encontrado (ou não é seu).");
+    if (!r.length) throw new ErroHttp(404, "World not found (or it isn't yours).");
     return { ok: true };
   }
 
   if (corpo.acao === "apagar") {
     const r = await q("delete from mundos where id = $1 and dono_id = $2 returning id", [id, eu.id]);
-    if (!r.length) throw new ErroHttp(404, "Mundo não encontrado (ou não é seu).");
+    if (!r.length) throw new ErroHttp(404, "World not found (or it isn't yours).");
     return { ok: true };
   }
 
-  throw new ErroHttp(400, "Ação desconhecida.");
+  throw new ErroHttp(400, "Unknown action.");
 });

@@ -36,7 +36,9 @@ const COMANDOS = [
      criado_em   timestamptz not null default now(),
      expira_em   timestamptz not null
    )`,
-  `create index if not exists mundos_expira on mundos (expira_em)`
+  `create index if not exists mundos_expira on mundos (expira_em)`,
+  // v5: CoalLauncher world backups (one world per backup, with its name and version in meta)
+  `alter table saves add column if not exists meta text`
 ];
 
 let pronto = null;

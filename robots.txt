@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# game files are huge single pages with nothing to index
+Disallow: /clients/
+Disallow: /api/
+
+Sitemap: https://blocario.vercel.app/sitemap.xml

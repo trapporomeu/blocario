@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Eaglercraft Versions: 26.4, 1.21.11, 1.12.2, 1.8.8 and More · CoalLauncher</title>
+<!-- seo -->
+<meta name="description" content="Every Eaglercraft version in one list: Eaglercraft 26.4, 26.3, 1.21.11, 1.20.6, 1.19.4, 1.16.5, 1.12.2, 1.8.8, 1.5.2, Beta, Alpha, Indev, Classic, Pocket Edition and community clients. Pick one and play free in your browser.">
+<link rel="canonical" href="https://blocario.vercel.app/versions.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoalLauncher">
+<meta property="og:title" content="All Eaglercraft Versions: 26.4, 1.21.11, 1.12.2, 1.8.8 and More · CoalLauncher">
+<meta property="og:description" content="Every Eaglercraft version in one list: Eaglercraft 26.4, 26.3, 1.21.11, 1.20.6, 1.19.4, 1.16.5, 1.12.2, 1.8.8, 1.5.2, Beta, Alpha, Indev, Classic, Pocket Edition and community clients. Pick one and play free in your browser.">
+<meta property="og:url" content="https://blocario.vercel.app/versions.html">
+<meta property="og:image" content="https://blocario.vercel.app/images/app/icon-512.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="760">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All Eaglercraft Versions: 26.4, 1.21.11, 1.12.2, 1.8.8 and More · CoalLauncher">
+<meta name="twitter:description" content="Every Eaglercraft version in one list: Eaglercraft 26.4, 26.3, 1.21.11, 1.20.6, 1.19.4, 1.16.5, 1.12.2, 1.8.8, 1.5.2, Beta, Alpha, Indev, Classic, Pocket Edition and community clients. Pick one and play free in your browser.">
+<meta name="twitter:image" content="https://blocario.vercel.app/images/app/icon-512.png">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1816">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=52">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+</head>
+<body data-page="versions" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page vpage">
+      <h1 class="sr">All Eaglercraft versions</h1>
+      <div class="vgrid">
+        <div class="vlist">
+          <div class="vtools">
+            <label class="vsort vedition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span class="sr">Edition</span><select id="ed"></select></label>
+            <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search versions</span><input id="q" type="search" placeholder="Search versions..." autocomplete="off"></label>
+            <label class="vsort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg><span class="sr">Sort</span><select id="sort"><option value="pop">Popular</option><option value="new">Newest</option><option value="old">Oldest</option></select></label>
+            <a class="vinst" href="installations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Installations</a>
+          </div>
+          <div class="edintro" id="edIntro" hidden></div>
+          <div class="gcards" id="gcards"></div>
+        </div>
+        <aside class="dpanel fcard va" id="dpanel" aria-live="polite">
+          <div class="dart"><canvas id="dArt"></canvas><img id="dImg" alt=""><span class="dtag" id="dTag"></span><span class="dfav" id="dFav"></span>
+            <div class="fcap"><span class="fkick" id="dKick"></span><h2 id="dTitle"></h2></div></div>
+          <div class="fbody">
+            <p class="ddesc" id="dDesc"></p>
+            <p class="credit" id="dCredit" hidden></p>
+            <dl class="ffacts">
+              <div><dt>Edition</dt><dd id="fEd"></dd></div>
+              <div><dt>Builds</dt><dd id="fBuilds"></dd></div>
+              <div><dt>Offline</dt><dd id="fOff"></dd></div>
+            </dl>
+            <div class="ffield" id="verRow" hidden><label class="flab" for="ver">Game version</label><div class="dselect"><select id="ver"></select></div></div>
+            <div class="ffield"><span class="flab" id="rtLab">Runtime</span><div class="fseg" id="rtSeg" role="radiogroup" aria-labelledby="rtLab"></div></div>
+            <div class="ffield"><span class="flab" id="modeLab">Opens in</span><div class="fseg" id="modeSeg" role="radiogroup" aria-labelledby="modeLab">
+              <button type="button" role="radio" data-mode="tab">New tab</button><button type="button" role="radio" data-mode="page">This window</button></div></div>
+            <div class="fspace" aria-hidden="true"></div>
+            <a class="fplay" id="launch" target="_blank" rel="noopener"><img src="images/logo.png" alt=""><span><b>PLAY</b><small id="fPlaySub"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <div class="flinks"><a id="details">Details and downloads</a><button type="button" id="dDl">Download offline</button><button type="button" id="dCopy">Copy play link</button><button type="button" id="dRm" hidden>Uninstall</button></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <!-- Plain-text list so search engines can read which versions are here (the cards above are drawn by JavaScript).
+         Keep it in step with js/clients.js when versions are added. -->
+    <section class="page vseo" aria-labelledby="vseoH">
+      <h2 class="vseoh" id="vseoH">Every Eaglercraft version in CoalLauncher</h2>
+      <p class="lead">Play any of these free in your browser. Most run right inside the launcher; pick WASM for speed or JS for older browsers.</p>
+      <div class="panels">
+        <div class="panel"><h3>Eaglercraft Java versions</h3><p>Eaglercraft 26.4, 26.3, 26.2, 1.21.11, 1.20.6, 1.19.4, 1.17, 1.16.5, 1.15.2, 1.14.4, 1.13.2, 1.12.2, 1.11.2, 1.9.4, 1.8.8, 1.7.10, 1.6.4, 1.5.2, 1.4.7, 1.2.5, 1.0, Beta 1.8.1, Beta 1.7.3, Alpha 1.2.6, Infdev and Indev. More on the <a href="installations.html">Installations page</a>: the other Beta, Alpha, Indev and Classic builds, and Pre-Classic.</p></div>
+        <div class="panel"><h3>Eaglercraft clients</h3><p>Clients made by the community: Tuff Client, Eclipse Client, Precision, Myven Client, EB Client, Aero Client, Huzzium Client, Prism Client, N0VA Client, Water Client, Koneclient, PixelClient, EaglyMC, EaglercraftZ and Novix.</p></div>
+        <div class="panel"><h3>Wispcraft and more</h3><p>Wispcraft builds that join regular Java servers, plus Minecraft Pocket Edition, Minecraft 4k, Minicraft, Eaglet and other blocky games.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js?v=44"></script>
+<script src="js/dropdown.js?v=1"></script>
+<script src="js/client-sizes.js"></script>
+<script src="js/offline.js"></script>
+<script>
+{
+const {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups, installs, shown} = window.L;
+let sel = [byId(store.get("eag.sel")), state.home, list[0]].find(v => v && shown(v));
+const order = new Map(list.map((v, i) => [v, i]));
+/* sort key for a vanilla version from its id: era (release 5, Beta 4, Alpha 3, Indev 2, Classic 1, Pre-Classic 0), then the numbers */
+function vkey(v){
+  if (v.group !== "vanilla") return null;
+  const id = v.id.toLowerCase(), nums = (id.match(/\d+/g) || []).map(Number);
+  if (id === "pre-classic") return [0];
+  if (id === "classic") return [1];
+  if (id.startsWith("indev")) return [2];
+  if (/^(a|alpha-)\d/.test(id)) return [3, ...nums];
+  if (/^b\d/.test(id)) return [4, ...nums];
+  if (/^\d/.test(id)) return [5, ...nums];
+  return null;
+}
+function sorted(){
+  const q = $("#q").value.trim().toLowerCase(), s = $("#sort").value;
+  const ed = $("#ed").value;
+  const out = list.filter(v => shown(v) && (v.edition || "java") === ed && (!q || (v.title + " " + v.name + " " + v.desc).toLowerCase().includes(q)));
+  /* "Newest" puts the vanilla versions in game-version order (26.3 first, Pre-Classic last); other clients
+     follow the order in js/clients.js (newest first), so put a new client at the top of its group there */
+  const byVer = (a,b) => { const x = vkey(a), y = vkey(b);
+    if (!x || !y) return order.get(a) - order.get(b);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0);
+    return order.get(a) - order.get(b); };
+  const f = {pop:(a,b) => (a.pop || 99) - (b.pop || 99), new:byVer, old:(a,b) => byVer(b, a)}[s] || ((a,b) => (a.pop || 99) - (b.pop || 99));
+  return out.sort(f);
+}
+/* a version installed from the Installations page gets an "Installed" badge */
+const tagOf = v => v.catalog ? "Installed" : v.tag;
+const short = v => v.title.replace(/^BETA/, "Beta");
+/* a game version with no files and no link yet */
+const soon = (v, ver) => v.builds.filter(b => b.ver === ver).every(b => !b.local && !b.play);
+/* edition dropdown and names come from window.EDITIONS in js/clients.js */
+const EDS = window.EDITIONS || [{id:"java", name:"Java"}, {id:"bedrock", name:"Bedrock"}, {id:"modded", name:"Modded"}];
+const ED_NAME = Object.fromEntries(EDS.map(e => [e.id, e.name]));
+const edCount = id => list.filter(v => shown(v) && (v.edition || "java") === id).length;
+$("#ed").innerHTML = EDS.map(e => { const n = edCount(e.id); return `<option value="${esc(e.id)}" data-hint="${n ? n + (n === 1 ? " client" : " clients") : "Coming soon"}">${esc(e.name)}</option>`; }).join("");
+const creditHTML = o => `${o.credit ? "By " + esc(o.credit) : ""}${o.credit && o.site ? " · " : ""}${o.site ? `<a href="${esc(o.site)}" target="_blank" rel="noopener">${esc(o.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}`;
+function renderIntro(){
+  const e = EDS.find(x => x.id === $("#ed").value), box = $("#edIntro");
+  box.hidden = !(e && e.intro);
+  box.innerHTML = e && e.intro ? `${e.heading ? `<h2>${esc(e.heading)}</h2>` : ""}<p>${esc(e.intro)}</p>${e.credit || e.site ? `<p class="credit">${creditHTML(e)}</p>` : ""}` : "";
+}
+function emptyNote(){
+  const ed = $("#ed").value;
+  if (!list.some(v => (v.edition || "java") === ed))
+    return `<div class="vempty"><strong>${ED_NAME[ed]} clients are coming soon</strong><p>There aren't any ${ED_NAME[ed]} clients in the launcher yet. Switch back to Java to play the versions that are here now.</p></div>`;
+  return '<p class="lead">No versions match that search.</p>';
+}
+/* Lists with byVersion (see EDITIONS in js/clients.js) are split under Minecraft version headings (26.x, 1.14.x...).
+   A client with builds for several versions shows up under each of them, and that card opens that version. */
+const fam = ver => { const m = String(ver || "").match(/(\d+)\.(\d+)/); if (!m) return null;
+  const a = +m[1], b = +m[2]; return a === 1 ? {id: "1." + b + ".x", rank: 1000 + b} : {id: a + ".x", rank: a * 10000}; };
+const playable = (v, ver) => v.builds.filter(b => b.ver === ver && (b.local || b.play));
+const buildAt = (v, ver) => { const ok = playable(v, ver); return ok.find(b => b.label === state.pref) || ok[0]; };
+function card(v, ver){
+  const on = v === sel && (!ver || verOf(v) === ver), b = ver ? buildAt(v, ver) : build(v), dv = ver ? ` data-ver="${esc(ver)}"` : "";
+  return `
+    <div class="gcard${on ? " on" : ""}">${L.starBtn({k: "v", id: v.id}, "gfav")}
+      <button class="gart" type="button" data-sel="${esc(v.id)}"${dv} aria-pressed="${on}" aria-label="Select ${esc(v.name)}${ver ? " " + esc(ver) : ""}">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy" decoding="async">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${tagOf(v) ? `<span class="gtag${v.catalog ? " ginst" : ""}">${esc(tagOf(v))}</span>` : ""}</button>
+      <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}"${dv} aria-label="Play ${esc(v.name)}${ver ? " " + esc(ver) : ""}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
+    </div>`;
+}
+function renderCards(){
+  renderIntro();
+  const vs = sorted(), ed = EDS.find(x => x.id === $("#ed").value);
+  let html;
+  if (!vs.length) html = emptyNote();
+  else if (!(ed && ed.byVersion)) html = vs.map(v => card(v)).join("");
+  else {
+    const groups = new Map();
+    for (const v of vs){
+      const seen = new Set();
+      for (const ver of vers(v)){
+        const f = fam(ver);
+        if (!f || seen.has(f.id) || !playable(v, ver).length) continue;
+        seen.add(f.id);
+        if (!groups.has(f.id)) groups.set(f.id, {f, items: []});
+        groups.get(f.id).items.push([v, ver]);
+      }
+      if (!seen.size){ /* no game version given (e.g. a link to another site) */
+        if (!groups.has("other")) groups.set("other", {f: {id: "Other", rank: -1}, items: []});
+        groups.get("other").items.push([v, null]);
+      }
+    }
+    const old = $("#sort").value === "old";
+    html = [...groups.values()].sort((x, y) => x.f.rank < 0 ? 1 : y.f.rank < 0 ? -1 : old ? x.f.rank - y.f.rank : y.f.rank - x.f.rank)
+      .map(g => `<h2 class="vfam"><span>${esc(g.f.id)}</span><small>${g.items.length} client${g.items.length === 1 ? "" : "s"}</small></h2>` + g.items.map(([v, ver]) => card(v, ver)).join("")).join("");
+  }
+  $("#gcards").innerHTML = html;
+  requestAnimationFrame(() => $$("#gcards [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 5)));
+}
+function renderPanel(fade){
+  const v = sel, b = build(v);
+  $("#dTitle").textContent = v.name;
+  $("#dDesc").textContent = v.desc;
+  $("#dCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#dCredit").hidden = !(v.credit || v.site);
+  $("#dTag").textContent = tagOf(v) || ""; $("#dTag").hidden = !tagOf(v);
+  $("#dFav").innerHTML = L.starBtn({k: "v", id: v.id});
+  const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
+  $("#verRow").hidden = vs.length < 2;
+  $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${soon(v, x) ? ' data-hint="Coming soon"' : ""}${x === verOf(v) ? " selected" : ""}>${esc(x)}</option>`).join("");
+  $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
+    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label)}" aria-checked="${x === b}">${x.label === "WASM" ? "WebAssembly" : "JavaScript"}<small>${x.label === "WASM" ? "fastest" : "works everywhere"}</small></button>`).join("");
+  $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));
+  $("#dKick").textContent = ED_NAME[v.edition || "java"] + (["java", "bedrock"].includes(v.edition || "java") ? " edition" : " client");
+  $("#fEd").textContent = ED_NAME[v.edition || "java"];
+  $("#fBuilds").textContent = v.builds.length;
+  $("#fOff").textContent = L_offline.can(b) ? "Download" : "Online only";
+  $("#dDl").hidden = !L_offline.can(b);
+  $("#fPlaySub").textContent = v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha") + (one ? "" : " · " + (b.label === "WASM" ? "WebAssembly" : "JavaScript"));
+  $("#dCopy").hidden = !b.play;
+  $("#dRm").hidden = !v.catalog;
+  $("#launch").href = playHref(v, b);
+  $("#details").href = "client.html#" + slug(v.id);
+  $("#dImg").hidden = !v.image; $("#dArt").hidden = !!v.image;
+  if (v.image){
+    const img = $("#dImg"), src = v.banner || v.image;
+    img.classList.toggle("banner", !!v.banner);
+    if (img.getAttribute("src") !== src){
+      /* hide the old picture straight away, and show the new one as soon as it's ready (they're preloaded below) */
+      img.style.opacity = "0"; img.onload = () => { img.style.opacity = ""; }; img.src = src;
+      if (img.complete) img.style.opacity = "";
+    }
+  } else paint($("#dArt"), v.scene, 6);
+  setStatus(v, b);
+  if (fade) setBg(v.scene, true);
+}
+/* save the selected build for offline play (multi-file clients are zipped in the browser) */
+async function offlineDl(v, b, btn){
+  if (btn.disabled) return;
+  const label = btn.textContent; btn.disabled = true;
+  try { await L_offline.get(v, b, (i, n) => { btn.textContent = n > 1 ? `Zipping ${i} of ${n} files...` : "Downloading..."; }); toast("Download started"); }
+  catch (e) { toast("Download failed, try again"); }
+  btn.textContent = label; btn.disabled = false;
+}
+function select(id){ sel = byId(id); store.set("eag.sel", sel.id); renderCards(); renderPanel(true); }
+$("#q").addEventListener("input", renderCards);
+$("#ed").addEventListener("change", () => { store.set("eag.edition", $("#ed").value); renderCards(); });
+$("#sort").addEventListener("change", () => { store.set("eag.sort", $("#sort").value); renderCards(); });
+$("#ver").addEventListener("change", e => { setVer(sel, e.target.value); renderCards(); renderPanel(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.ver) setVer(byId(t.dataset.sel || t.dataset.go), t.dataset.ver);
+  if (t.dataset.sel) select(t.dataset.sel);
+  if (t.id === "dRm"){ const v = sel; installs.remove(v.id); toast(v.name + " uninstalled. Install it again from Installations"); return; }
+  if (t.id === "dDl") offlineDl(sel, build(sel), t);
+  if (t.dataset.go){ const v = byId(t.dataset.go); if (v !== sel || t.dataset.ver) select(v.id); launch(v, build(v), e); }
+  if (t.id === "launch") launch(sel, build(sel), e);
+  if (t.dataset.rt){ state.pref = t.dataset.rt; store.set("eag.build", state.pref); renderCards(); renderPanel(); }
+  if (t.dataset.mode && t.dataset.mode !== state.mode){ state.mode = t.dataset.mode; store.set("eag.mode", state.mode); renderCards(); renderPanel(); toast(state.mode === "page" ? "Games open inside the launcher" : "Games open in a new tab"); }
+  if (t.id === "dCopy"){ const u = new URL(build(sel).play, location.href).href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Play link copied"), () => toast(u)); }
+});
+/* an installation added or removed (here, or synced from the account): redraw, and move off a removed one */
+document.addEventListener("eag-installs", () => { if (!shown(sel)){ sel = sorted()[0] || [state.home, list[0]].find(shown); store.set("eag.sel", sel.id); } renderCards(); renderPanel(true); });
+/* versions.html?ed=official opens that list (modpacks.html links here) */
+const edq = new URLSearchParams(location.search).get("ed"), ev = edq || store.get("eag.edition"); if (ED_NAME[ev]) $("#ed").value = ev;
+if (ED_NAME[edq] && (sel.edition || "java") !== edq){ const first = sorted()[0]; if (first) sel = first; }
+const sv = store.get("eag.sort"); if (sv && sv !== "az") $("#sort").value = sv;
+renderCards(); renderPanel();
+/* preload every info-card picture so switching cards shows the new one instantly */
+const preload = () => list.forEach(v => { const u = v.banner || v.image; if (u){ const i = new Image(); i.src = u; } });
+if (!window.L.isLite()){ if (document.readyState === "complete") preload(); else addEventListener("load", preload); }
+}
+</script>
+</body>
+</html>

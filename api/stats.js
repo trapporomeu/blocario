@@ -51,5 +51,5 @@ export default rota(async (req, res, corpo) => {
     await q("update partidas set segundos = greatest(segundos, $2), visto_em = null where id = $1 and inicio > now() - interval '1 day'", [Number(corpo.id) || 0, seg]);
     return { ok: true };
   }
-  throw new ErroHttp(400, "Ação desconhecida.");
+  throw new ErroHttp(400, "Unknown action.");
 });

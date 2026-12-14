@@ -14,8 +14,8 @@ const ENDERECO = /^wss?:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[
 
 const texto = (v, min, max, nome) => {
   const t = String(v ?? "").replace(/\s+/g, " ").trim();
-  if (t.length < min) throw new ErroHttp(400, `${nome} muito curto.`);
-  if (t.length > max) throw new ErroHttp(400, `${nome} pode ter até ${max} letras.`);
+  if (t.length < min) throw new ErroHttp(400, `${nome} is too short.`);
+  if (t.length > max) throw new ErroHttp(400, `${nome} can have up to ${max} characters.`);
   return t;
 };
 
@@ -51,15 +51,15 @@ export default rota(async (req, res, corpo) => {
   const id = Number(corpo.id) || 0;
 
   if (corpo.acao === "criar") {
-    const nome = texto(corpo.nome, 3, 40, "Nome");
-    const endereco = texto(corpo.endereco, 6, 120, "Endereço").replace(/\s/g, "");
-    if (!ENDERECO.test(endereco)) throw new ErroHttp(400, "O endereço precisa começar com wss:// (ou ws://), como wss://meuservidor.com");
+    const nome = texto(corpo.nome, 3, 40, "Name");
+    const endereco = texto(corpo.endereco, 6, 120, "Address").replace(/\s/g, "");
+    if (!ENDERECO.test(endereco)) throw new ErroHttp(400, "The address has to start with wss:// (or ws://), like wss://myserver.com");
     const versao = VERSOES.includes(corpo.versao) ? corpo.versao : "Outra";
-    const descricao = texto(corpo.descricao, 0, 200, "Descrição");
+    const descricao = texto(corpo.descricao, 0, 200, "Description");
     const n = await um("select count(*)::int as n from servidores where dono_id = $1", [eu.id]);
-    if (n.n >= MAX_POR_CONTA) throw new ErroHttp(400, `Cada conta pode cadastrar até ${MAX_POR_CONTA} servidores.`);
+    if (n.n >= MAX_POR_CONTA) throw new ErroHttp(400, `Each account can add up to ${MAX_POR_CONTA} servers.`);
     const igual = await um("select 1 from servidores where lower(endereco) = lower($1)", [endereco]);
-    if (igual) throw new ErroHttp(409, "Esse endereço já está na lista.");
+    if (igual) throw new ErroHttp(409, "That address is already on the list.");
     const s = await um(
       "insert into servidores (nome, endereco, versao, descricao, dono_id) values ($1, $2, $3, $4, $5) returning id",
       [nome, endereco, versao, descricao, eu.id]
@@ -69,20 +69,20 @@ export default rota(async (req, res, corpo) => {
 
   if (corpo.acao === "votar") {
     const s = await um("select id from servidores where id = $1", [id]);
-    if (!s) throw new ErroHttp(404, "Servidor não encontrado.");
+    if (!s) throw new ErroHttp(404, "Server not found.");
     const r = await q(
       "insert into votos_servidor (servidor_id, usuario_id) values ($1, $2) on conflict do nothing returning servidor_id",
       [id, eu.id]
     );
-    if (!r.length) throw new ErroHttp(409, "Você já votou neste servidor hoje. Volte amanhã!");
+    if (!r.length) throw new ErroHttp(409, "You already voted for this server today. Come back tomorrow!");
     return { ok: true };
   }
 
   if (corpo.acao === "apagar") {
     const r = await q("delete from servidores where id = $1 and dono_id = $2 returning id", [id, eu.id]);
-    if (!r.length) throw new ErroHttp(404, "Servidor não encontrado (ou não é seu).");
+    if (!r.length) throw new ErroHttp(404, "Server not found (or it isn't yours).");
     return { ok: true };
   }
 
-  throw new ErroHttp(400, "Ação desconhecida.");
+  throw new ErroHttp(400, "Unknown action.");
 });

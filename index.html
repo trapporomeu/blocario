@@ -1,244 +1,264 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="escuro" data-raiz="./">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0d0c">
-  <title>Blocário: jogue Minecraft no navegador, grátis</title>
-  <meta name="description" content="150 versões de Minecraft para jogar direto no navegador, sem instalar nada: Classic, Alpha, Beta, 1.8.8, 1.12, 1.21, 26.4 e clientes PvP. Funciona em Chromebook, celular e PC.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/pixel-bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/play.css?v=13">
-  <link rel="stylesheet" href="assets/css/skins.css?v=2">
-  <link rel="stylesheet" href="assets/css/inicio.css?v=3">
-  <script>
-    (function () {
-      var t = "escuro";
-      try { t = localStorage.getItem("blocario.tema") || "escuro"; } catch (e) {}
-      var r = t === "sistema" ? (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro") : t;
-      document.documentElement.dataset.tema = r;
-      document.documentElement.dataset.temaEscolhido = t;
-    })();
-  </script>
-  <script src="assets/js/traducoes.js?v=3"></script>
-  <script src="assets/js/idioma.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoalLauncher: Play Eaglercraft Free in Your Browser</title>
+<!-- seo -->
+<meta name="description" content="CoalLauncher is a free Eaglercraft launcher. Play every Eaglercraft version, from 26.4 and 1.21.11 to 1.12.2, 1.8.8, Beta and Indev, plus clients like Tuff and Eclipse, right in your browser. No downloads, works on Chromebooks.">
+<meta name="keywords" content="eaglercraft, coal launcher, coallauncher, eaglercraft launcher, eaglercraft launchers, minecraft eaglercraft, eaglercraft 1.8.8, eaglercraft 1.12.2, eaglercraft 1.21, eaglercraft servers, play eaglercraft, minecraft in browser, minecraft free browser">
+<link rel="canonical" href="https://blocario.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoalLauncher">
+<meta name="application-name" content="CoalLauncher">
+<meta property="og:title" content="CoalLauncher: Play Eaglercraft Free in Your Browser">
+<meta property="og:description" content="CoalLauncher is a free Eaglercraft launcher. Play every Eaglercraft version, from 26.4 and 1.21.11 to 1.12.2, 1.8.8, Beta and Indev, plus clients like Tuff and Eclipse, right in your browser. No downloads, works on Chromebooks.">
+<meta property="og:url" content="https://blocario.vercel.app/">
+<meta property="og:image" content="https://blocario.vercel.app/images/app/icon-512.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="760">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoalLauncher: Play Eaglercraft Free in Your Browser">
+<meta name="twitter:description" content="CoalLauncher is a free Eaglercraft launcher. Play every Eaglercraft version, from 26.4 and 1.21.11 to 1.12.2, 1.8.8, Beta and Indev, plus clients like Tuff and Eclipse, right in your browser. No downloads, works on Chromebooks.">
+<meta name="twitter:image" content="https://blocario.vercel.app/images/app/icon-512.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "CoalLauncher",
+ "alternateName": [
+  "Coal Launcher",
+  "Blocário"
+ ],
+ "url": "https://blocario.vercel.app/"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "CoalLauncher",
+ "alternateName": "Coal Launcher",
+ "url": "https://blocario.vercel.app/",
+ "image": "https://blocario.vercel.app/images/app/icon-512.png",
+ "description": "CoalLauncher is a free Eaglercraft launcher. Play every Eaglercraft version, from 26.4 and 1.21.11 to 1.12.2, 1.8.8, Beta and Indev, plus clients like Tuff and Eclipse, right in your browser. No downloads, works on Chromebooks.",
+ "applicationCategory": "GameApplication",
+ "operatingSystem": "Any (runs in a web browser)",
+ "browserRequirements": "Requires JavaScript. WASM builds need a recent Chrome, Edge or Firefox.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ }
+}
+</script>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1816">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=52">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
-<body>
-  <script src="assets/js/icones.js?v=9"></script>
-
-  <header class="topo">
-    <div class="topo-barra">
-      <button type="button" class="botao-icone so-celular" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular">
-        <svg class="i abrir"><use href="#i-menu"/></svg>
-        <svg class="i fechar"><use href="#i-x"/></svg>
-      </button>
-      <a class="marca" href="./" aria-label="Blocário, página inicial">
-        <img class="marca-logo" src="assets/logo.png" alt="Blocário" width="153" height="24">
-      </a>
-      <nav class="menu" aria-label="Principal">
-        <a href="./" aria-current="page">Início</a>
-        <a href="play/">Jogar</a>
-        <a href="skins/">Skins</a>
-        <a href="servidores/">Servidores</a>
-        <a href="mundos/">Mundos</a>
-        <a href="noticias/">Notícias</a>
-      </nav>
-      <div class="acoes">
-        <button type="button" class="botao-icone so-largo" id="tema" aria-label="Mudar tema">
-          <svg class="i tema-claro"><use href="#i-sun"/></svg>
-          <svg class="i tema-escuro"><use href="#i-moon"/></svg>
-        </button>
-        <a class="btn btn-laranja so-largo" href="play/jogo.html?id=26-4" data-jogar-agora>Jogar agora</a>
-        <div class="conta-area" data-conta-area></div>
-      </div>
-    </div>
-
-    <div class="menu-celular" id="menu-celular" hidden>
-      <a class="btn btn-laranja btn-cheio" href="play/jogo.html?id=26-4" data-jogar-agora>
-        <svg class="i"><use href="#i-play-filled"/></svg> Jogar agora
-      </a>
-      <a class="item" href="./" aria-current="page">
-        <span class="item-icone"><svg class="i"><use href="#i-home"/></svg></span>
-        <span><b>Início</b><small>Página inicial do Blocário</small></span>
-      </a>
-      <a class="item" href="play/">
-        <span class="item-icone"><svg class="i"><use href="#i-play"/></svg></span>
-        <span><b>Jogar</b><small>Todos os jogos, direto no navegador</small></span>
-      </a>
-      <a class="item" href="skins/">
-        <span class="item-icone"><svg class="i"><use href="#i-shirt"/></svg></span>
-        <span><b>Skins</b><small>Veja em 3D e baixe o PNG</small></span>
-      </a>
-      <a class="item" href="servidores/">
-        <span class="item-icone"><svg class="i"><use href="#i-server"/></svg></span>
-        <span><b>Servidores</b><small>Jogue com outras pessoas</small></span>
-      </a>
-      <a class="item" href="mundos/">
-        <span class="item-icone"><svg class="i"><use href="#i-world"/></svg></span>
-        <span><b>Mundos</b><small>Mundos compartilhados ao vivo</small></span>
-      </a>
-      <a class="item" href="noticias/">
-        <span class="item-icone"><svg class="i"><use href="#i-news"/></svg></span>
-        <span><b>Notícias</b><small>O que há de novo no Blocário</small></span>
-      </a>
-      <div class="menu-rodape">
-        <span>Tema</span>
-        <div class="segmento" role="radiogroup" aria-label="Tema">
-          <button type="button" role="radio" data-tema="claro" aria-label="Claro"><svg class="i"><use href="#i-sun"/></svg></button>
-          <button type="button" role="radio" data-tema="escuro" aria-label="Escuro"><svg class="i"><use href="#i-moon"/></svg></button>
-          <button type="button" role="radio" data-tema="sistema" aria-label="Igual ao sistema"><svg class="i"><use href="#i-desktop"/></svg></button>
+<body data-page="home" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="hhero">
+      <div class="hcopy">
+        <h1 class="hh">COALLAUNCHER <span class="hh-sub">EVERY EAGLERCRAFT VERSION, ONE CLICK AWAY</span></h1>
+        <p class="hp">Pick any version from the newest update back to Indev and start playing straight from your browser. No downloads, no installs, and it runs on Chromebooks, phones and pretty much anything with a browser.</p>
+        <div class="hacts">
+          <a class="hplay" id="playNow" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1 11 6 2 11z"/></svg>PLAY NOW</a>
+          <a class="hlink" href="versions.html">All versions →</a>
         </div>
+        <p class="hnote" id="playNote"></p>
       </div>
-    </div>
-  </header>
-
-  <!-- ---------- topo da página ---------- -->
-  <section class="heroi">
-    <canvas class="heroi-fundo" id="heroi-fundo" aria-hidden="true"></canvas>
-    <div class="heroi-texto">
-      <h1>Jogue Minecraft no navegador</h1>
-      <p><b data-total-jogos>150</b> versões para jogar de graça, sem instalar nada: do Classic de 2009 ao 26.4, passando pelo 1.8.8 do PvP e pelos clientes da comunidade. Funciona em Chromebook, celular e em qualquer computador com navegador.</p>
-      <a class="btn btn-laranja btn-heroi" href="play/jogo.html?id=26-4" data-jogar-agora>
-        <svg class="i"><use href="#i-play-filled"/></svg> Jogar agora
-      </a>
-    </div>
-    <ul class="leque" id="leque" aria-label="Jogos em destaque"></ul>
-  </section>
-
-  <main class="inicio">
-    <!-- números -->
-    <section class="numeros" aria-label="Números do Blocário">
-      <div class="numero"><span class="numero-icone"><svg class="i"><use href="#i-box"/></svg></span><b data-total-jogos>—</b><small>Jogos para escolher</small></div>
-      <div class="numero"><span class="numero-icone"><svg class="i"><use href="#i-play"/></svg></span><b id="n-partidas">—</b><small>Partidas nos últimos 30 dias</small></div>
-      <div class="numero"><span class="numero-icone"><svg class="i"><use href="#i-user"/></svg></span><b id="n-jogadores">—</b><small>Contas criadas</small></div>
-      <div class="numero numero-agora"><span class="numero-icone"><span class="ponto-vivo"></span></span><b id="n-agora">—</b><small>Jogando agora</small></div>
-    </section>
-
-    <div class="anuncio" data-slot="lista" hidden></div>
-
-    <!-- mais jogados -->
-    <section class="secao">
-      <div class="secao-topo">
-        <div>
-          <h2>Mais jogados</h2>
-          <p>Os jogos que a galera mais abriu no Blocário.</p>
-        </div>
-        <a class="link-seta" href="play/">Ver todos os jogos <svg class="i"><use href="#i-arrow-left"/></svg></a>
-      </div>
-      <ol class="ranking" id="ranking"></ol>
-    </section>
-
-    <!-- servidores mais votados (só aparece se houver) -->
-    <section class="secao" id="secao-servidores" hidden>
-      <div class="secao-topo">
-        <div>
-          <h2>Servidores em destaque</h2>
-          <p>Os mais votados do mês para jogar com outras pessoas.</p>
-        </div>
-        <a class="link-seta" href="servidores/">Ver todos os servidores <svg class="i"><use href="#i-arrow-left"/></svg></a>
-      </div>
-      <ol class="ranking" id="ranking-servidores"></ol>
-    </section>
-
-    <!-- épocas -->
-    <section class="secao">
-      <div class="secao-topo">
-        <div>
-          <h2>Escolha a sua época</h2>
-          <p>Toda a história do Minecraft, de 2009 até hoje, cada uma do jeito que era.</p>
-        </div>
-      </div>
-      <ul class="epocas" id="epocas"></ul>
-    </section>
-
-    <!-- skins -->
-    <section class="secao chamada-skins">
-      <div class="chamada-visor" id="chamada-visor" title="Arraste para girar"></div>
-      <div class="chamada-texto">
-        <h2>Skins para o seu boneco</h2>
-        <p>Dezenas de skins feitas pelo Blocário para ver em 3D e baixar em PNG. Dá também para ver a skin de qualquer jogador do Minecraft pelo nome, ou abrir a sua.</p>
-        <div class="chamada-acoes">
-          <a class="btn btn-verde btn-grande" href="skins/"><svg class="i"><use href="#i-shirt"/></svg> Ver as skins</a>
-          <button type="button" class="botao-icone contorno" id="outra-skin" title="Outra skin" aria-label="Mostrar outra skin"><svg class="i"><use href="#i-refresh"/></svg></button>
-        </div>
+      <div class="hfeather" aria-hidden="true">
+        <span class="hf-ring"></span><span class="hf-ring r2"></span>
+        <i class="hf-p" style="--x:18%;--y:30%;--d:0s"></i><i class="hf-p" style="--x:80%;--y:22%;--d:1.4s"></i><i class="hf-p" style="--x:72%;--y:78%;--d:2.6s"></i><i class="hf-p" style="--x:26%;--y:74%;--d:3.8s"></i><i class="hf-p" style="--x:50%;--y:12%;--d:5s"></i>
+        <img class="hf-img" src="images/coal-hero.svg" alt="">
       </div>
     </section>
 
-    <!-- recursos -->
-    <section class="secao">
-      <div class="secao-topo">
-        <div>
-          <h2>Mais que só abrir o jogo</h2>
-          <p>Crie uma conta grátis e o Blocário cuida do resto.</p>
-        </div>
-      </div>
-      <ul class="recursos">
-        <li><span class="numero-icone"><svg class="i"><use href="#i-cloud-upload"/></svg></span><b>Mundos na nuvem</b><p>Faça backup dos seus mundos e continue em outro computador.</p></li>
-        <li><span class="numero-icone"><svg class="i"><use href="#i-user"/></svg></span><b>Amigos</b><p>Adicione amigos pelo nome de jogador e veja quem está online.</p></li>
-        <li><span class="numero-icone"><svg class="i"><use href="#i-message"/></svg></span><b>Mensagens</b><p>Converse com os amigos sem sair do jogo, pela barra do menu principal.</p></li>
-        <li><span class="numero-icone"><svg class="i"><use href="#i-maximize"/></svg></span><b>Tela cheia e atalhos</b><p>Jogue em tela cheia, recarregue ou abra numa aba nova com um clique.</p></li>
-      </ul>
+    <section class="hstats" aria-label="Launcher stats">
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><div><b id="sVersions"></b><small>Versions available</small></div></div>
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><div><b id="sBuilds"></b><small>Builds to choose from</small></div></div>
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b id="sLast"></b><small>Last played</small></div></div>
     </section>
 
-    <!-- perguntas -->
-    <section class="secao" id="perguntas">
-      <div class="secao-topo">
-        <div>
-          <h2>Perguntas frequentes</h2>
-        </div>
+    <section class="hsec hmine" id="hmine" aria-label="Pinned and recently played">
+      <div class="mhalf" id="favBox">
+        <div class="hsechead"><div><h2>PINNED</h2><p>Your favourite versions and servers. Tap the star on any of them to pin it here.</p></div></div>
+        <div class="mrow" id="favRow"></div>
       </div>
-      <div class="perguntas">
-        <details>
-          <summary>Precisa instalar alguma coisa?</summary>
-          <p>Não. Os jogos rodam direto no navegador. Na primeira vez o jogo é baixado (de 1 a 80 MB, dependendo da versão) e depois abre bem mais rápido.</p>
-        </details>
-        <details>
-          <summary>É grátis?</summary>
-          <p>Sim. Todos os jogos, as skins e a conta são de graça. O site se mantém com anúncios.</p>
-        </details>
-        <details>
-          <summary>Funciona em Chromebook e celular?</summary>
-          <p>Funciona em Chromebook, Windows, Mac, Linux, Android e iPhone. No celular, prefira as versões marcadas como WASM ou a "Eaglercraft Mobile", e use um navegador atualizado. As versões mais novas pedem um aparelho mais forte.</p>
-        </details>
-        <details>
-          <summary>Qual a diferença entre JS e WASM?</summary>
-          <p>São dois jeitos de rodar o mesmo jogo. WASM costuma ser mais rápido e dar mais FPS em navegadores recentes. JS (JavaScript) roda em mais navegadores, inclusive os antigos. Se um não abrir, tente o outro.</p>
-        </details>
-        <details>
-          <summary>Onde ficam os meus mundos?</summary>
-          <p>Ficam guardados no próprio navegador. Se você limpar os dados do navegador, eles somem. Por isso, entre na sua conta e use o botão de nuvem na tela do jogo para fazer backup.</p>
-        </details>
-        <details>
-          <summary>Como jogar com os amigos?</summary>
-          <p>No jogo, vá em Multiplayer e entre no endereço de um servidor Eaglercraft. Cada servidor aceita versões específicas; o mais comum é o 1.8.8. O Blocário também tem um servidor próprio para a versão 26.3, quando ele estiver ligado.</p>
-        </details>
-        <details>
-          <summary>Isso é o Minecraft oficial?</summary>
-          <p>Não. São versões feitas pela comunidade (como o Eaglercraft) que rodam no navegador. O Blocário não é afiliado à Mojang nem à Microsoft. Se você gosta do jogo, apoie os criadores comprando o Minecraft original.</p>
-        </details>
+      <div class="mhalf" id="recBox">
+        <div class="hsechead"><div><h2>RECENTLY PLAYED</h2><p>Jump back in where you left off.</p></div><button class="sdet mclear" type="button" id="recClear" hidden>Clear</button></div>
+        <div class="mrow" id="recRow"></div>
       </div>
     </section>
 
-    <!-- sobre -->
-    <section class="sobre">
-      <p>O Minecraft é um jogo de quebrar e colocar blocos. No começo, as pessoas construíam abrigos para se proteger dos monstros da noite; com o tempo, passaram a criar juntas cidades, máquinas e mundos inteiros. Também pode ser sobre explorar cavernas com os amigos ou ver o sol nascer sobre um oceano quadrado.</p>
-      <p>O Blocário junta num lugar só as versões que rodam no navegador, das mais antigas às mais novas, para você jogar sem instalar nada, até no Chromebook da escola. Escolha um jogo na página <a href="play/">Jogar</a> ou monte o seu boneco na página <a href="skins/">Skins</a>.</p>
+    <section class="hsec">
+      <div class="hsechead"><div><h2>POPULAR SERVERS</h2><p>The busiest servers right now, ranked by players.</p></div></div>
+      <div class="sgrid" id="sgrid"></div>
     </section>
-  </main>
 
-  <footer class="rodape">Blocário não é afiliado à Mojang ou à Microsoft. · <a href="privacidade.html">Privacidade</a> · Criado por <a href="https://trapporomeu.github.io" target="_blank" rel="noopener">Romeu Carvalho</a></footer>
+    <section class="hsec habout" aria-labelledby="aboutH">
+      <div class="hsechead"><div><h2 id="aboutH">ABOUT COALLAUNCHER</h2><p>A free Eaglercraft launcher that runs in your browser.</p></div></div>
+      <div class="panels">
+        <div class="panel"><h3>What is Eaglercraft?</h3><p>Eaglercraft is a fan-made port of Minecraft Java Edition that runs in a web browser. You can build in singleplayer worlds and join Eaglercraft servers without installing anything. It's free to play, works on school Chromebooks and older laptops, and keeps your worlds saved in your browser.</p></div>
+        <div class="panel"><h3>What is CoalLauncher?</h3><p>CoalLauncher is an Eaglercraft launcher: one site with every Eaglercraft version, including Eaglercraft 26.4, 26.3, 1.21.11, 1.20.6, 1.19.4, 1.16.5, 1.12.2, 1.8.8, 1.5.2, Beta 1.7.3, Indev, Classic, Pre-Classic and Pocket Edition. Pick a version on <a href="versions.html">All versions</a> and it starts in seconds.</p></div>
+        <div class="panel"><h3>Friends, servers and worlds</h3><p>Make a free account to add friends, send messages and see what they're playing. Vote for servers on <a href="servers.html">Servers</a>, join worlds other players opened on <a href="open-worlds.html">Open worlds</a>, play clients like Tuff, Eclipse and Precision, and back up your worlds to your account.</p></div>
+        <div class="panel"><h3>Is it free? Is it official?</h3><p>CoalLauncher is free, with nothing to download, and you only need an account for friends, servers and backups. It's a fan project, not official Minecraft: it isn't made by or affiliated with Mojang or Microsoft. If you enjoy it, think about buying Minecraft.</p></div>
+      </div>
+    </section>
 
-  <script src="games/jogos.js?v=10"></script>
-  <script src="games/lista.js?v=4"></script>
-  <script src="assets/js/capas.js?v=5"></script>
-  <script src="assets/js/anuncios-config.js?v=5"></script>
-  <script src="assets/js/anuncios.js?v=5"></script>
-  <script src="assets/js/conta.js?v=8"></script>
-  <script src="assets/js/skins-gerador.js?v=2"></script>
-  <script src="assets/js/skin3d.js?v=1"></script>
-  <script src="assets/js/topo.js?v=1"></script>
-  <script src="assets/js/rodape.js?v=4"></script>
-  <script src="assets/js/inicio.js?v=4"></script>
+    <p class="official"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>CoalLauncher is built on <a href="https://github.com/eaglercraftlaunchers/featherlauncher">FeatherLauncher</a>'s open launcher, with its own games, accounts and community. Made by <a href="https://trapporomeu.github.io">Romeu Carvalho</a>. Not affiliated with Mojang or Microsoft.</span></p>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/servers.js"></script>
+<script src="js/launcher.js?v=44"></script>
+<script src="js/dropdown.js?v=1"></script>
+<script src="js/scramble.js?v=4" defer></script>
+<script>
+{
+const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
+const byPop = list.slice().sort((a, b) => (a.pop || 99) - (b.pop || 99));
+const nice = v => v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha").replace(/^INDEV$/, "Indev");
+function card(v, cls){
+  const b = build(v);
+  return `<div class="${cls}">
+    <a class="hart" href="client.html#${slug(v.id)}" aria-label="${esc(v.name)} details">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas>`}</a>
+    <span class="hver">${esc(nice(v))}</span>
+    <a class="hpbtn" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a>
+  </div>`;
+}
+function render(){
+  const home = state.home, b = build(home);
+  $("#playNow").href = playHref(home, b);
+  $("#playNote").textContent = `Plays ${home.name}${L.bName(b) ? " (" + L.bName(b) + ")" : ""}. Change it in Settings.`;
+  $("#sVersions").textContent = list.length;
+  $("#sBuilds").textContent = list.reduce((n, v) => n + v.builds.length, 0);
+  const lv = byId(state.last);
+  $("#sLast").textContent = lv ? nice(lv) : "Nothing yet";
+  requestAnimationFrame(() => $$("[data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 5)));
+  setStatus(home, b);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("a"); if (!t) return;
+  if (t.id === "playNow") launch(state.home, build(state.home), e);
+  if (t.dataset.go){ const v = byId(t.dataset.go); launch(v, build(v), e); setTimeout(() => { render(); renderMine(); }, 50); }
+});
+render();
+/* ---------- pinned and recently played (eag.favs / eag.recent, see launcher.js) ---------- */
+const {favs, recent, starBtn, buildSlug: bslug} = L;
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
+const EDN = Object.fromEntries((window.EDITIONS || []).map(e => [e.id, e.name]));
+/* a server opens in the client you last joined it with (or last joined any server with), else EaglercraftX 1.8.8 */
+function joinTarget(via){
+  const [id, ver = ""] = String(via || store.get("eag.joinver") || "1.8.8|").split("|");
+  const v = byId(id) || byId("1.8.8") || list[0];
+  const bs = v.builds.filter(b => b.local && (b.ver || "") === ver), ok = bs.length ? bs : v.builds.filter(b => b.local);
+  return {v, b: ok.find(b => b.label === state.pref) || ok[0] || build(v)};
+}
+const joinHref = sv => { const {v, b} = joinTarget(sv.via);
+  return b.local ? (state.mode === "page" ? "play.html" : "launch.html") + "?join=" + encodeURIComponent(sv.address) + "#" + bslug(v, b)
+    : "discover.html?q=" + encodeURIComponent(sv.name) + "#servers"; };
+function tile(it, rec){
+  if (it.k === "s"){
+    const {v} = joinTarget(it.via), ico = it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:${esc(JSON.stringify(it.name.charAt(0)))}}))">` : `<span>${esc(it.name.charAt(0))}</span>`;
+    return `<article class="mtile">
+      <span class="mthumb srv">${ico}</span>
+      <div class="mtxt"><b>${esc(it.name)}</b><small>${rec ? "Server · " + ago(it.t) : "Server · joins with " + esc(v.title.replace(/^BETA/, "Beta"))}</small></div>
+      ${starBtn(it)}
+      <a class="mgo" href="${esc(joinHref(it))}"${state.mode === "page" ? "" : ' target="_blank" rel="noopener"'} data-mjoin="${esc(it.address)}" aria-label="Join ${esc(it.name)}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg></a>
+    </article>`;
+  }
+  const v = byId(it.id), b = build(v);
+  return `<article class="mtile">
+    <a class="mthumb" href="client.html#${slug(v.id)}" aria-label="${esc(v.name)} details">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy">` : `<canvas data-art="${esc(v.id)}"></canvas>`}</a>
+    <div class="mtxt"><b>${esc(nice(v))}</b><small>${esc(rec ? (EDN[v.edition || "java"] || "Java") + " · " + ago(it.t) : v.name)}</small></div>
+    ${starBtn(it)}
+    <a class="mgo" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5 10 6 3 10.5z"/></svg></a>
+  </article>`;
+}
+function renderMine(){
+  const f = favs.all(), r = recent.all().slice(0, 6);
+  $("#favRow").innerHTML = f.length ? f.map(x => tile(x)).join("")
+    : `<p class="mempty2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Nothing pinned yet. Star a version on <a href="versions.html">All versions</a> or a server in <a href="discover.html#servers">Discover</a>.</p>`;
+  $("#recRow").innerHTML = r.length ? r.map(x => tile(x, true)).join("") : `<p class="mempty2">Games and servers you play show up here.</p>`;
+  $("#recClear").hidden = !r.length;
+  requestAnimationFrame(() => $$("#hmine [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 4)));
+}
+renderMine();
+document.addEventListener("eag-favs", renderMine);
+document.addEventListener("eag-account", renderMine);   /* pins and history synced from your account */
+$("#recClear").addEventListener("click", () => { store.set("eag.recent", "[]"); renderMine(); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-mjoin]"); if (!a) return;
+  const it = [...favs.all(), ...recent.all()].find(x => x.k === "s" && x.address === a.dataset.mjoin); if (!it) return;
+  const {v, b} = joinTarget(it.via);
+  if (b.local){ state.last = v.id; store.set("eag.last", v.id); renderUser(); recent.add(Object.assign({}, it, {via: v.id + "|" + (b.ver || "")})); setTimeout(renderMine, 50);
+    navigator.clipboard && navigator.clipboard.writeText(it.address).then(() => toast(`Joining ${it.name}... (address copied too)`), () => toast(`Joining ${it.name}...`)); }
+});
+/* ---------- popular servers ---------- */
+const SERVERS = window.SERVERS || [];
+const joinURL = sv => { const v = byId(sv.version) || list[0]; return build(v).play + (build(v).play.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(sv.address); };
+function renderServers(){
+  $("#sgrid").innerHTML = SERVERS.map((sv, i) => {
+    const v = byId(sv.version);
+    const ico = sv.icon ? `<img src="${esc(sv.icon)}" alt="">` : `<span style="background:${esc(sv.color || "#4c8b2b")}">${esc(sv.name.charAt(0))}</span>`;
+    return `<article class="scard">
+      <div class="shead"><span class="srank">#${i + 1}</span><span class="sicon">${ico}</span>
+        <div class="sinfo"><h3>${esc(sv.name)}</h3><p>${esc(sv.desc)}</p>
+          <div class="schips"><span class="schip" data-count="${i}" hidden></span><span class="schip">${esc(sv.versions || (v ? v.title.replace(/^BETA/, "Beta") : sv.version))}</span></div></div></div>
+      <div class="sacts">${sv.address ? `<a class="sjoin" href="${esc(joinURL(sv))}" target="_blank" rel="noopener" data-join="${i}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg>JOIN</a>` : `<span class="sjoin off" title="Server address not added yet">JOIN</span>`}
+        <button class="sdet" type="button" data-det="${i}" aria-expanded="false">Details</button>${sv.address ? L.starBtn({k: "s", name: sv.name, address: sv.address, icon: sv.icon || ""}) : ""}</div>
+      <div class="sdetail" id="sd${i}" hidden><div><small>Address</small>${sv.address ? `<code>${esc(sv.address)}</code>` : "Not added yet"}</div><div><small>Versions</small>${esc(sv.versions || (v ? v.name : sv.version))}</div><div><small>Joins with</small>${esc(v ? v.name : sv.version)}</div>${sv.address ? `<button class="sdet" type="button" data-copy="${esc(sv.address)}">Copy address</button>` : ""}</div>
+    </article>`;
+  }).join("");
+  SERVERS.forEach((sv, i) => sv.address && queryServer(sv.address).then(r => {
+    const el = $(`[data-count="${i}"]`); if (!el || !r) return;
+    el.textContent = `${r.online}/${r.max} online`; el.hidden = false;
+  }));
+}
+/* Eaglercraft servers answer "Accept: MOTD" over their WebSocket with a small status message.
+   This only works where the page is allowed to open WebSockets to other sites (not in the preview). */
+function queryServer(addr){
+  return new Promise(res => {
+    let ws, done = false;
+    const end = r => { if (done) return; done = true; try { ws && ws.close(); } catch (e) {} res(r); };
+    try { ws = new WebSocket(addr); } catch (e) { return end(null); }
+    const t = setTimeout(() => end(null), 6000);
+    ws.onopen = () => { try { ws.send("Accept: MOTD"); } catch (e) { end(null); } };
+    ws.onmessage = m => {
+      clearTimeout(t);
+      try { const j = JSON.parse(m.data), d = j.data || j; const on = +d.online, mx = +d.max;
+        end(Number.isFinite(on) && Number.isFinite(mx) ? {online: on, max: mx} : null); } catch (e) { end(null); }
+    };
+    ws.onerror = () => { clearTimeout(t); end(null); };
+  });
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.det){ const d = $("#sd" + t.dataset.det); d.hidden = !d.hidden; t.setAttribute("aria-expanded", !d.hidden); }
+  if (t.dataset.join){ const sv = SERVERS[+t.dataset.join], v = byId(sv.version); if (v){ state.last = v.id; store.set("eag.last", v.id); renderUser(); }
+    L.recent.add({k: "s", name: sv.name, address: sv.address, icon: sv.icon || "", via: v ? v.id + "|" : ""}); renderMine(); }
+});
+renderServers();
+
+}
+/* line the Popular servers heading up with the hero text (the hero group is centred, so its left edge moves with the window size) */
+function alignHead(){
+  const t = document.querySelector(".hhero > :first-child"), h = document.querySelector("#sgrid").previousElementSibling;
+  if (!t || !h) return;
+  h.style.paddingLeft = "0px";
+  const d = Math.round(t.getBoundingClientRect().left - h.getBoundingClientRect().left);
+  h.style.paddingLeft = Math.max(0, d) + "px";
+}
+alignHead(); addEventListener("resize", alignHead); document.fonts && document.fonts.ready.then(alignHead);
+</script>
 </body>
 </html>

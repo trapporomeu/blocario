@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · CoalLauncher</title>
+<!-- seo -->
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1816">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=52">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+</head>
+<body data-page="settings" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page">
+      <h1 class="h">Settings</h1>
+      <p class="lead" id="lead">Saved in this browser only.</p>
+      <div class="itabs" id="setTabs" role="tablist" aria-label="Settings">
+        <button type="button" role="tab" id="tabL" aria-controls="paneL" aria-selected="true" data-tab="launcher">Launcher</button>
+        <button type="button" role="tab" id="tabG" aria-controls="paneG" aria-selected="false" data-tab="game" tabindex="-1">In-game</button>
+      </div>
+      <div id="paneL" role="tabpanel" aria-labelledby="tabL">
+      <div class="panel acct" id="acct" hidden>
+        <div class="acctRow">
+          <span class="pfpPrev" id="acctPic"></span>
+          <div class="acctTxt"><b id="acctName">Your account</b><small id="acctSub">Sign in for friends, world backups and servers.</small></div>
+          <button class="btn play sm" type="button" id="acctIn"><svg class="g" hidden viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in</button>
+          <button class="btn ghost sm" type="button" id="acctRen" hidden>Change name</button><button class="btn danger sm" type="button" id="acctOut" hidden>Sign out</button>
+        </div>
+        <p class="acctMsg" id="acctMsg" role="status" hidden></p>
+        <button class="btn ghost sm acctAlt" type="button" id="acctAlt" hidden>Try another way</button>
+      </div>
+      <div class="panel" id="profile">
+        <div class="field"><span class="lab">Profile picture</span>
+          <div class="pfp"><span class="pfpPrev" id="pfpPrev"></span>
+            <label class="btn ghost sm" for="pfpIn">Upload picture</label><input id="pfpIn" type="file" accept="image/*" class="sr">
+            <button class="btn ghost sm" type="button" id="pfpDel">Remove</button></div>
+          <p>PNG, JPG or GIF. It's cropped to a square and saved in this browser (and to your account when you're signed in).</p></div>
+        <div class="field"><label for="nameIn">Player name</label><input id="nameIn" maxlength="16" autocomplete="off" spellcheck="false"><p>Shown in the launcher. Set your in-game name inside the game itself.</p></div>
+      </div>
+      <div class="panel">
+        <div class="field" style="margin-bottom:0"><label class="lab" for="homeQ">Home version</label>
+          <div class="hpick">
+            <div class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="homeQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="homeList" autocomplete="off" spellcheck="false" placeholder="Search versions..."></div>
+            <ul class="hlist" id="homeList" role="listbox" aria-label="Versions" hidden></ul>
+          </div>
+          <p>What Play Now on the Home page launches. Type to search, then pick one.</p></div>
+      </div>
+      <div class="panel">
+        <div class="field" style="margin-bottom:0"><span class="lab" id="themeLab">Theme</span>
+          <div class="bgpick" id="themePick" role="group" aria-labelledby="themeLab">
+            <button type="button" class="bgopt themeopt" data-theme-id="default"><span class="tprev"><i></i><b></b></span><span>Default</span></button>
+            <button type="button" class="bgopt themeopt oled" data-theme-id="oled"><span class="tprev"><i></i><b></b></span><span>OLED</span></button>
+          </div>
+          <p id="themeNote"></p></div>
+      </div>
+      <div class="panel">
+        <div class="field" style="margin-bottom:0"><span class="lab" id="perfLab">Performance mode</span>
+          <div class="seg" id="perfPick" role="group" aria-labelledby="perfLab">
+            <button type="button" data-perf="auto">Auto</button>
+            <button type="button" data-perf="on">On</button>
+            <button type="button" data-perf="off">Off</button>
+          </div>
+          <p id="perfNote"></p></div>
+      </div>
+      <div class="panel">
+        <div class="field" style="margin-bottom:0"><span class="lab" id="bgLab">Background</span>
+          <div class="bgpick" id="bgPick" role="group" aria-labelledby="bgLab"></div>
+          <p>The picture behind the launcher on every page.</p></div>
+      </div>
+      </div>
+      <div id="paneG" role="tabpanel" aria-labelledby="tabG" hidden>
+      <div class="panel gset" id="game">
+        <h2>Game settings</h2>
+        <p>Mouse, video, sound and keybinds for every client. Change them here or in any game's Options menu, and every other client picks them up the next time it starts.</p>
+        <p class="gsNote" id="gsNote"></p>
+        <h3>Mouse and controls</h3>
+        <div class="gsGrid" id="gsMouse"></div>
+        <h3>Video</h3>
+        <div class="gsGrid" id="gsVideo"></div>
+        <h3>Sound</h3>
+        <div class="gsGrid" id="gsSound"></div>
+        <h3>Keybinds</h3>
+        <p class="gsHint">Click a key, then press the new key or mouse button. Esc puts it back to how it was.</p>
+        <div class="gsKeys" id="gsKeys"></div>
+        <div class="gsFoot"><button class="btn ghost sm" type="button" id="gsReset">Reset to defaults</button></div>
+      </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js?v=44"></script>
+<script src="js/dropdown.js?v=1"></script>
+<script>
+{
+const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
+function render(){
+
+}
+/* Home version: a search box. Type to filter, arrow keys + Enter or a click to pick, Esc to cancel. */
+{
+  const q = $("#homeQ"), ul = $("#homeList");
+  const ED = Object.fromEntries((window.EDITIONS || []).map(e => [e.id, e.name]));
+  let shown = [], active = -1;
+  const show = () => { q.value = state.home.name; };
+  function draw(){
+    const t = q.value.trim().toLowerCase(), typed = t && t !== state.home.name.toLowerCase();
+    shown = list.filter(v => L.shown(v) && (!typed || (v.name + " " + v.title + " " + (ED[v.edition || "java"])).toLowerCase().includes(t)));
+    let last = "";
+    ul.innerHTML = shown.length ? shown.map((v, i) => {
+      const g = ED[v.edition || "java"], head = g !== last ? `<li class="hgroup" role="presentation">${g}</li>` : ""; last = g;
+      return head + `<li role="option" id="hopt${i}" data-i="${i}" aria-selected="${i === active}"${v === state.home ? ' class="cur"' : ""}>${esc(v.name)}${v === state.home ? '<small>Current</small>' : ""}</li>`;
+    }).join("") : '<li class="hnone" role="presentation">No versions match that search.</li>';
+    q.setAttribute("aria-activedescendant", active >= 0 ? "hopt" + active : "");
+    const a = ul.querySelector('[aria-selected="true"]'); if (a) a.scrollIntoView({block: "nearest"});
+  }
+  function open(){ ul.hidden = false; q.setAttribute("aria-expanded", "true"); draw(); }
+  function close(){ ul.hidden = true; q.setAttribute("aria-expanded", "false"); active = -1; show(); }
+  function pick(v){
+    state.home = v; store.set("eag.home", v.id); setBg(v.scene, true); setStatus(v, build(v)); toast("Saved");
+    close(); q.blur();
+  }
+  q.addEventListener("focus", () => { setTimeout(() => q.select()); active = shown.indexOf(state.home); open(); });
+  q.addEventListener("input", () => { active = 0; open(); });
+  q.addEventListener("click", () => { if (ul.hidden){ setTimeout(() => q.select()); active = shown.indexOf(state.home); open(); } });
+  q.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); if (ul.hidden) open(); const n = shown.length; if (!n) return; active = ((active < 0 ? (e.key === "ArrowDown" ? -1 : 0) : active) + (e.key === "ArrowDown" ? 1 : -1) + n) % n; draw(); }
+    else if (e.key === "Enter"){ e.preventDefault(); if (shown[active]) pick(shown[active]); }
+    else if (e.key === "Escape"){ close(); q.select(); }
+  });
+  ul.addEventListener("mousedown", e => e.preventDefault()); /* keep focus in the box while clicking a choice */
+  ul.addEventListener("click", e => { const li = e.target.closest("[data-i]"); if (li) pick(shown[+li.dataset.i]); });
+  q.addEventListener("blur", () => close());
+  show();
+}
+/* Theme picker */
+function renderTheme(){
+  const cur = store.get("eag.theme") === "oled" ? "oled" : "default";
+  $$("#themePick [data-theme-id]").forEach(b => b.setAttribute("aria-pressed", b.dataset.themeId === cur));
+  $("#themeNote").textContent = cur === "oled"
+    ? "OLED: pure black with a mint accent. Your background picture shows dark and glitched instead of blurred."
+    : "Default: the launcher's normal look, with the background picture you pick below.";
+}
+$("#themePick").addEventListener("click", e => {
+  const t = e.target.closest("[data-theme-id]"); if (!t) return;
+  store.set("eag.theme", t.dataset.themeId); window.L.applyTheme(); renderTheme(); toast("Theme saved");
+});
+document.addEventListener("eag-account", renderTheme);
+renderTheme();
+/* Performance mode (this device only, so it isn't synced to your account) */
+function renderPerf(){
+  const cur = window.L.perfPref(), lite = window.L.isLite();
+  $$("#perfPick [data-perf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.perf === cur));
+  $("#perfNote").textContent = (cur === "auto"
+    ? `Auto turns it on for slower devices, like budget Chromebooks and phones. Right now it's ${lite ? "on" : "off"} for this device.`
+    : cur === "on" ? "On: no blur or moving effects, so the launcher stays smooth on slower devices."
+    : "Off: the full look with blur and animations, even on a slower device.")
+    + " Saved on this device only. Games run the same either way; for more speed in a game, lower its Render Distance.";
+}
+$("#perfPick").addEventListener("click", e => {
+  const t = e.target.closest("[data-perf]"); if (!t) return;
+  store.set("featherapp.perf", t.dataset.perf);
+  if (t.dataset.perf !== "auto") ["featherapp.slow", "featherapp.slowcount"].forEach(k => localStorage.removeItem(k));  /* picking yourself resets what Auto measured */
+  window.L.applyPerf(); renderPerf(); toast("Performance mode saved");
+});
+renderPerf();
+/* Background picker */
+function renderBgPick(){
+  const cur = store.get("eag.bg") || "classic";
+  $("#bgPick").innerHTML = window.L.BGS.map(b => `<button type="button" class="bgopt" data-bg="${esc(b.id)}" aria-pressed="${b.id === cur}"><img src="${esc(b.thumb)}" alt="" loading="lazy"><span>${esc(b.name)}</span></button>`).join("");
+}
+$("#bgPick").addEventListener("click", e => {
+  const t = e.target.closest("[data-bg]"); if (!t) return;
+  store.set("eag.bg", t.dataset.bg); window.L.applyBgPick(); renderBgPick(); toast("Background saved");
+});
+document.addEventListener("eag-account", renderBgPick);
+renderBgPick();
+$("#nameIn").value = state.name;
+$("#nameIn").addEventListener("input", e => { state.name = e.target.value.trim() || "Player"; store.set("eag.name", state.name); renderUser(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  render();
+});
+function renderPfp(){
+  const pic = store.get("eag.avatar");
+  $("#pfpPrev").innerHTML = pic ? `<img src="${pic.replace(/"/g, "")}" alt="Your profile picture">` : "";
+  if (!pic){ const c = $("#ava").cloneNode(); c.removeAttribute("id"); c.getContext("2d").drawImage($("#ava"), 0, 0); $("#pfpPrev").appendChild(c); }
+  $("#pfpDel").hidden = !pic;
+}
+$("#pfpIn").addEventListener("change", e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!f.type.startsWith("image/")) { toast("Please pick an image file"); return; }
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const S = 160, c = document.createElement("canvas"); c.width = c.height = S;
+    const side = Math.min(im.width, im.height);
+    c.getContext("2d").drawImage(im, (im.width - side) / 2, (im.height - side) / 2, side, side, 0, 0, S, S);
+    URL.revokeObjectURL(url);
+    try { localStorage.setItem("eag.avatar", c.toDataURL("image/jpeg", .85)); toast("Profile picture saved"); }
+    catch (err) { toast("Couldn't save the picture in this browser"); }
+    renderUser(); renderPfp();
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); toast("That image couldn't be opened"); };
+  im.src = url;
+});
+$("#pfpDel").addEventListener("click", () => { try { localStorage.removeItem("eag.avatar"); } catch (e) {} renderUser(); renderPfp(); toast("Profile picture removed"); });
+renderPfp();
+/* Two pages: Launcher and In-game (settings.html#game opens the second) */
+{
+  const tabs = $$("#setTabs [role=tab]");
+  function showTab(name, focus){
+    tabs.forEach(t => { const on = t.dataset.tab === name; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !on; if (on && focus) t.focus(); });
+    history.replaceState(null, "", name === "game" ? "#game" : location.pathname + location.search);
+  }
+  $("#setTabs").addEventListener("click", e => { const t = e.target.closest("[role=tab]"); if (t) showTab(t.dataset.tab); });
+  $("#setTabs").addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const i = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+    showTab(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length].dataset.tab, true);
+  });
+  if (location.hash === "#game") showTab("game");
+  addEventListener("hashchange", () => showTab(location.hash === "#game" ? "game" : "launcher"));
+}
+/* Game settings: shared by every client (js/gamesettings.js) */
+{
+  const G = () => window.FGame;
+  const pct = v => Math.round(v * 100) + "%";
+  /* [setting, label, min, max, step, how the value reads] */
+  const SLIDERS = {
+    gsMouse: [["mouseSensitivity", "Sensitivity", 0, 1, .01, v => v === 0 ? "*yawn*" : v === 1 ? "HYPERSPEED!!!" : pct(v * 2)]],
+    gsVideo: [["fov", "FOV", 30, 110, 1, v => v === 70 ? "Normal" : v === 110 ? "Quake Pro" : String(v)],
+      ["gamma", "Brightness", 0, 1, .01, v => v === 0 ? "Moody" : v === 1 ? "Bright" : "+" + Math.round(v * 100) + "%"],
+      ["renderDistance", "Render distance", 2, 32, 1, v => v + " chunks"],
+      ["maxFps", "Max framerate", 10, 260, 10, v => v >= 260 ? "Unlimited" : v + " fps"]],
+    gsSound: null
+  };
+  const TOGGLES = {
+    gsMouse: [["invertYMouse", "Invert mouse"], ["autoJump", "Auto-jump (1.12 and newer)"]],
+    gsVideo: [["vsync", "VSync"], ["bobView", "View bobbing"], ["smoothLighting", "Smooth lighting"], ["entityShadows", "Entity shadows"]]
+  };
+  const CHOICES = {
+    gsVideo: [["guiScale", "GUI scale", [[0, "Auto"], [1, "Small"], [2, "Normal"], [3, "Large"]]],
+      ["fancyGraphics", "Graphics", [[false, "Fast"], [true, "Fancy"]]],
+      ["clouds", "Clouds", [["off", "Off"], ["fast", "Fast"], ["fancy", "Fancy"]]],
+      ["particles", "Particles", [[0, "All"], [1, "Decreased"], [2, "Minimal"]]]]
+  };
+  const SOUND_NAMES = {master: "Master volume", music: "Music", record: "Jukebox / note blocks", weather: "Weather", block: "Blocks", hostile: "Hostile creatures",
+    neutral: "Friendly creatures", player: "Players", ambient: "Ambient / environment", voice: "Voice / speech"};
+  let busy = 0;
+  const save = (k, v) => { clearTimeout(busy); const ch = {[k]: v}; G().set(ch).then(note); busy = setTimeout(() => toast("Game settings saved"), 400); };
+  function draw(){
+    const v = G().get();
+    for (const id of ["gsMouse", "gsVideo", "gsSound"]) {
+      const sl = id === "gsSound" ? G().SOUNDS.map(s => ["vol_" + s, SOUND_NAMES[s] || s, 0, 1, .01, x => x === 0 ? "Off" : pct(x)]) : SLIDERS[id];
+      let h = sl.map(([k, lab, min, max, step, fmt]) => `<label class="gsRow"><span>${esc(lab)}: <b data-out="${k}">${esc(fmt(v[k]))}</b></span>
+        <input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v[k]}"></label>`).join("");
+      h += (CHOICES[id] || []).map(([k, lab, opts]) => `<div class="gsRow"><span>${esc(lab)}</span><div class="seg" role="group" aria-label="${esc(lab)}">${opts.map(([val, t]) =>
+        `<button type="button" data-k="${k}" data-v='${JSON.stringify(val)}' aria-pressed="${v[k] === val}">${esc(t)}</button>`).join("")}</div></div>`).join("");
+      h += (TOGGLES[id] || []).map(([k, lab]) => `<div class="gsRow gsTog"><span>${esc(lab)}</span><button type="button" class="tog" role="switch" data-k="${k}" aria-checked="${!!v[k]}" aria-label="${esc(lab)}"><span></span></button></div>`).join("");
+      const el = $("#" + id); el.innerHTML = h;
+      el._fmt = Object.fromEntries(sl.map(r => [r[0], r[5]]));
+    }
+    $("#gsKeys").innerHTML = G().KEYBINDS.map(([k, lab]) => `<div class="gsKey"><span>${esc(lab)}</span><button type="button" class="btn ghost sm" data-key="${k}">${esc(G().keyLabel(v[k]))}</button></div>`).join("");
+  }
+  function note(r){
+    r = r || {};
+    $("#gsNote").textContent = r.places ? "These stay in step with every client that has saved its options in this browser. A client you haven't opened yet gets them once it has saved its own options (most do the first time they start)."
+      : "No client has saved its options in this browser yet. Open any client once, and from then on it shares these settings.";
+  }
+  const grid = $("#game");
+  grid.addEventListener("input", e => {
+    const t = e.target; if (t.type !== "range") return;
+    const k = t.dataset.k, box = t.closest(".gsGrid"), out = grid.querySelector(`[data-out="${k}"]`);
+    if (out && box._fmt[k]) out.textContent = box._fmt[k](+t.value);
+  });
+  grid.addEventListener("change", e => { const t = e.target; if (t.type === "range") save(t.dataset.k, +t.value); });
+  grid.addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]"); if (!b) return;
+    if (b.classList.contains("tog")) { const on = b.getAttribute("aria-checked") !== "true"; b.setAttribute("aria-checked", on); save(b.dataset.k, on); return; }
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    save(b.dataset.k, JSON.parse(b.dataset.v));
+  });
+  /* key picker: the next key or mouse button pressed becomes the keybind */
+  let picking = null;
+  function stopPick(){ if (!picking) return; picking.classList.remove("picking"); picking.textContent = G().keyLabel(G().get()[picking.dataset.key]); picking = null; }
+  $("#gsKeys").addEventListener("click", e => {
+    const b = e.target.closest("[data-key]"); if (!b || picking === b || b.dataset.just) return;
+    stopPick(); picking = b; b.classList.add("picking"); b.textContent = "Press a key...";
+  });
+  addEventListener("keydown", e => {
+    if (!picking) return;
+    e.preventDefault(); e.stopPropagation();
+    const b = picking;
+    if (e.key === "Escape") { stopPick(); return; }
+    const name = G().keyFromEvent(e); if (!name) return;
+    picking = null; b.classList.remove("picking"); b.textContent = G().keyLabel(name); save(b.dataset.key, name);
+  }, true);
+  /* while picking, a mouse button on the same box becomes the keybind; a click anywhere else cancels */
+  addEventListener("mousedown", e => {
+    if (!picking) return;
+    if (e.target.closest("[data-key]") !== picking) { stopPick(); return; }
+    e.preventDefault();
+    const b = picking, name = G().keyFromEvent(e);
+    picking = null; b.classList.remove("picking"); b.textContent = G().keyLabel(name); save(b.dataset.key, name);
+    b.dataset.just = "1"; setTimeout(() => { delete b.dataset.just; }, 400);
+  }, true);
+  $("#gsKeys").addEventListener("contextmenu", e => { if (e.target.closest("[data-key]")) e.preventDefault(); });
+  $("#gsReset").addEventListener("click", () => { G().reset().then(r => { draw(); note(r); toast("Game settings reset"); }); });
+  const go = () => { draw(); G().ready.then(r => { draw(); note(r); }); document.addEventListener("feather-gamesettings", draw); };
+  if (window.FGame) go(); else { const sc = document.querySelector('script[src^="js/gamesettings.js"]'); (sc || document.head).addEventListener("load", go, {once: true}); if (!sc) { const s2 = document.createElement("script"); s2.src = "js/gamesettings.js?v=1"; s2.onload = go; document.head.appendChild(s2); } }
+}
+/* your CoalLauncher account (js/account.js) */
+function renderAcct(){
+  const a = window.EAG_ACCOUNT; if (!a || !a.enabled) return;
+  const u = a.user;
+  $("#acct").hidden = false;
+  $("#acctIn").hidden = !!u || !a.ready; $("#acctOut").hidden = !u; $("#acctRen").hidden = !u;
+  $("#acctName").textContent = u ? (u.name || "Signed in") : "Your account";
+  $("#acctSub").textContent = u ? [u.email, u.google ? "Google" : ""].filter(Boolean).join(" · ") || "Signed in" : a.error ? "Sign-in isn't working right now." : "Sign in for friends, world backups and servers.";
+  $("#acctPic").innerHTML = u && u.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">` : "";
+  const r = a.result, m = $("#acctMsg");
+  m.hidden = !r; if (r){ m.textContent = (r.ok ? "✓ " : r.ok === false ? "✗ " : "") + r.text; m.className = "acctMsg " + (r.ok ? "ok" : r.ok === false ? "bad" : "wait"); }
+  $("#acctAlt").hidden = !!u || !a.offerRedirect;
+  $("#lead").textContent = "Saved in this browser.";
+}
+document.addEventListener("eag-account", () => { renderAcct(); renderPfp(); $("#nameIn").value = state.name; });
+$("#acctIn").addEventListener("click", () => window.EAG_ACCOUNT.signIn());
+$("#acctAlt").addEventListener("click", () => window.EAG_ACCOUNT.signInRedirect());
+$("#acctOut").addEventListener("click", () => window.EAG_ACCOUNT.signOut());
+/* the account's player name: other players see it (friends, servers, open worlds) */
+$("#acctRen").addEventListener("click", async () => {
+  const a = window.EAG_ACCOUNT, name = prompt("New player name (3 to 16 letters, numbers or _):", a.user ? a.user.name : "");
+  if (!name || !a.user || name === a.user.name) return;
+  try { await a.rename(name.trim()); toast("Name changed to " + a.user.name); } catch (e) { toast(e.message); }
+});
+renderAcct();
+if (location.hash === "#profile") $("#nameIn").focus();
+render();
+}
+</script>
+</body>
+</html>

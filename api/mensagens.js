@@ -9,7 +9,7 @@ async function exigirAmizade(eu, outro) {
     "select 1 from amizades where aceita and ((de_id = $1 and para_id = $2) or (de_id = $2 and para_id = $1))",
     [eu, outro]
   );
-  if (!a) throw new ErroHttp(403, "Vocês precisam ser amigos para trocar mensagens.");
+  if (!a) throw new ErroHttp(403, "You need to be friends to send messages.");
 }
 
 export default rota(async (req, res, corpo) => {
@@ -33,9 +33,9 @@ export default rota(async (req, res, corpo) => {
   const para = Number(corpo.para);
   await exigirAmizade(eu.id, para);
   const texto = String(corpo.texto || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 500);
-  if (!texto) throw new ErroHttp(400, "Mensagem vazia.");
+  if (!texto) throw new ErroHttp(400, "The message is empty.");
   const ultima = await um("select criado_em from mensagens where de_id = $1 order by id desc limit 1", [eu.id]);
-  if (ultima && Date.now() - new Date(ultima.criado_em).getTime() < 800) throw new ErroHttp(429, "Calma! Espere um pouquinho.");
+  if (ultima && Date.now() - new Date(ultima.criado_em).getTime() < 800) throw new ErroHttp(429, "Slow down! Wait a moment.");
   const m = await um(
     "insert into mensagens (de_id, para_id, texto) values ($1, $2, $3) returning id, texto, criado_em",
     [eu.id, para, texto]

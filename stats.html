@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play stats · CoalLauncher</title>
+<!-- seo -->
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1816">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=52">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+<style>
+.srow{display:grid;grid-template-columns:2.2em minmax(140px,1.2fr) 3fr 4.5em;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow .rk{color:var(--mute);font-weight:700;text-align:right}
+.srow .nm{font-weight:800}
+.srow .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.srow .bar{height:12px;border-radius:999px;background:#ffffff10;overflow:hidden}
+.srow .bar i{display:block;height:100%;border-radius:999px;background:var(--acc2);min-width:2px}
+.srow .ct{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.srow.zero .bar i{background:transparent}
+.srow.zero .ct{color:var(--mute)}
+@media (max-width:560px){.srow{grid-template-columns:2em 1fr 3.5em}.srow .bar{grid-column:2/4}}
+</style>
+</head>
+<body data-page="stats" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page">
+      <h1 class="h">Play stats</h1>
+      <p class="lead" id="sLead">How many times each version has been played on CoalLauncher.</p>
+      <div class="panel" id="sList" aria-live="polite"><p>Loading...</p></div>
+      <p class="lead" style="font-size:14px">Counts are for the last 30 days. A launch counts once per browser tab.</p>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js?v=44"></script>
+<script src="js/dropdown.js?v=1"></script>
+<script>
+(async () => {
+const {$, esc, slug, list} = window.L;
+const box = $("#sList");
+try {
+  /* our play counter (api/stats.js): plays of each game in the last 30 days, and who's playing right now */
+  const r = await fetch("/api/stats", {credentials: "same-origin"});
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const d = await r.json(), games = d.jogos || {};
+  /* add up the builds of each version; versions with no plays yet show 0 */
+  const rows = list.map(v => {
+    const builds = v.builds.map(b => ({b: b.label, n: (games[b.gid] || {}).partidas || 0, now: (games[b.gid] || {}).agora || 0}));
+    return {v, builds, n: builds.reduce((t, x) => t + x.n, 0), now: builds.reduce((t, x) => t + x.now, 0)};
+  }).sort((a, b) => b.n - a.n || a.v.pop - b.v.pop);
+  const top = Math.max(1, rows[0] ? rows[0].n : 1), total = rows.reduce((t, c) => t + c.n, 0), now = (d.total || {}).agora || 0;
+  $("#sLead").textContent = `${total.toLocaleString()} launch${total === 1 ? "" : "es"} in the last 30 days${now ? `, ${now} playing right now` : ""}. Most played first.`;
+  box.innerHTML = rows.map((c, i) => {
+    const split = c.v.builds.length > 1 && c.n ? c.builds.filter(x => x.n).sort((a, b) => b.n - a.n).map(x => `${esc(x.b || "Standard")} ${x.n.toLocaleString()}`).join(" · ") : "";
+    return `<div class="srow${c.n ? "" : " zero"}">
+      <span class="rk">${i + 1}</span>
+      <a class="nm" href="client.html#${slug(c.v.id)}">${esc(c.v.name)}${split || c.now ? `<small>${[c.now ? c.now + " playing now" : "", split].filter(Boolean).join(" · ")}</small>` : ""}</a>
+      <span class="bar" role="img" aria-label="${c.n} plays"><i style="width:${(c.n / top * 100).toFixed(1)}%"></i></span>
+      <span class="ct">${c.n.toLocaleString()}</span>
+    </div>`;
+  }).join("");
+} catch (e) {
+  box.innerHTML = `<p>Couldn't load the stats: ${esc(e.message || e)}.</p>`;
+}
+})();
+</script>
+</body>
+</html>
