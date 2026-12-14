@@ -155,9 +155,12 @@ writeFileSync("js/clients.js", cabeca + JSON.stringify(versoes, null, 1) + ";\n"
 
 /* sizes (loading screen), file lists (offline downloads) and join support, with our links */
 const tamanhos = {};
+const original = Object.fromEntries(Object.entries(novoLink).map(([de, para]) => [para, de]));
 for (const v of versoes) for (const b of v.builds) {
   if (!b.local || /^https?:/.test(b.local)) continue;
-  try { tamanhos[b.local] = statSync(arquivo(b.local)).size; } catch (e) { console.warn("missing file:", b.local); }
+  // Feather's own number when it has one (for games split into several files it is the whole download)
+  const doFeather = (FS.CLIENT_SIZES || {})[original[b.local]];
+  try { tamanhos[b.local] = doFeather || statSync(arquivo(b.local)).size; } catch (e) { console.warn("missing file:", b.local); }
 }
 const troca = (obj) => Object.fromEntries(Object.entries(obj || {}).map(([k, x]) => [novoLink[k] || k, x]));
 const join = Array.isArray(FS.CLIENT_JOIN) ? FS.CLIENT_JOIN.map((k) => novoLink[k] || k) : troca(FS.CLIENT_JOIN);
